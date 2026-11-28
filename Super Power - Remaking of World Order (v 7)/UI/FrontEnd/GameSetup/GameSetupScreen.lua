@@ -383,7 +383,16 @@ end
 ---------------------------------------------------------------- 
 bScenarioSettingsLoaded = false;
 function SetMapTypeSizeForMap(mapScriptFileName)
-	local mapInfo = UI.GetMapPreview(mapScriptFileName);
+	-- vp64: UI.GetMapPreview builds a whole map through the game DLL. With the 64-bit patch (the DLL in its own
+	-- process) one call blocked the setup screen for about 33 s. A normal map script's name and size come from
+	-- GameInfo.Map_Sizes and from the script itself, so only a scenario needs the preview.
+	local mapInfo = nil;
+	if(UI.IsMapScenario(mapScriptFileName)) then
+		mapInfo = UI.GetMapPreview(mapScriptFileName);
+	end
+	if(mapInfo == nil) then
+		mapInfo = { Name = "", Description = "" };
+	end
 	if(mapInfo ~= nil) then	
 	
 		local mapType, mapName, mapDescription;
