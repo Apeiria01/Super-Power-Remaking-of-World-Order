@@ -320,6 +320,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_IFE_ALLY</Type>
+			<HolySiteMinSpreadsLeft>2</HolySiteMinSpreadsLeft>
 			<Help>TXT_KEY_EFFECT_CSUA_IFE_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -533,6 +534,7 @@
 		<Row>
 			<Type>EFFECT_CSUA_MONACO_ALLY</Type>
 			<GoldenAgeBuildingMaintenanceMod>-50</GoldenAgeBuildingMaintenanceMod>
+			<GoldDonationAidPointDivisor>500</GoldDonationAidPointDivisor>
 			<Help>TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP</Help>
 			<GoldGiftTooltip>TXT_KEY_CSUA_MONACO_DONATION_TT</GoldGiftTooltip>
 		</Row>
@@ -2211,30 +2213,6 @@
 		</Row>
 	 </CityStateUAEffect_FaithGPClassCostModifier>
 	<CityStateUAEffect_GreatWorkYieldModifiers>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_ART</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_ARTIFACT</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_LITERATURE</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_MUSIC</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_UR_ALLY</EffectType>
 			<GreatWorkClassType>GREAT_WORK_ART</GreatWorkClassType>

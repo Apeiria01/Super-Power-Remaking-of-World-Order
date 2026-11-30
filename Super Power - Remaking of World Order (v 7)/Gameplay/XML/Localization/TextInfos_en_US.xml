@@ -9343,7 +9343,7 @@
 			<Text>Delphic Oracle</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DELPHI_ORACLE">
-			<Text>+1 [ICON_SPY] Spy Point per turn for the owner of each city following this Religion, +1 [ICON_CULTURE] Culture from Temples</Text>
+			<Text>+1 [ICON_SPY] Spy Point per city, +1 [ICON_PEACE] Faith from Caravansaries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CONFESSION_SHORT">
 			<Text>Confession</Text>
@@ -19517,7 +19517,7 @@
 		<Text>
 			Ally Effects:
 			[NEWLINE][ICON_BULLET]Faith-buying Great Artists, Writers, and Musicians costs 30% less [ICON_PEACE]Faith
-			[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work or Artifact owned grants +2% [ICON_PEACE]Faith empire-wide
+			[NEWLINE][ICON_BULLET]The ally's Great Prophet may construct a Holy Site while it still has more than 1 spread charge left
 			[NEWLINE][ICON_BULLET]During a [ICON_GOLDEN_AGE]Golden Age, generate +25% [ICON_PEACE]Faith empire-wide
 			[NEWLINE]
 			[NEWLINE]Friend Effects:
@@ -19528,7 +19528,7 @@
 		<Text>
 			Ally Effects:
 			[NEWLINE][ICON_BULLET]Faith-buying Great Artists, Writers, and Musicians costs 30% less [ICON_PEACE]Faith
-			[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work or Artifact owned grants +2% [ICON_PEACE]Faith empire-wide
+			[NEWLINE][ICON_BULLET]The ally's Great Prophet may construct a Holy Site while it still has more than 1 spread charge left
 			[NEWLINE][ICON_BULLET]During a [ICON_GOLDEN_AGE]Golden Age, generate +25% [ICON_PEACE]Faith empire-wide
 		</Text>
 	</Row>
@@ -20748,16 +20748,16 @@
 			<Text>This unit takes less damage because of a City-State's unique ability</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_HELP">
-			<Text>[ICON_CITY_STATE]Monaco[NEWLINE][NEWLINE]Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%[NEWLINE][NEWLINE]Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
+			<Text>[ICON_CITY_STATE]Monaco[NEWLINE][NEWLINE]Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold; also grants 1 [ICON_AID_POINT] Aid Point per 500 [ICON_GOLD] Gold wagered[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%[NEWLINE][NEWLINE]Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP">
-			<Text>Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%</Text>
+			<Text>Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold; also grants 1 [ICON_AID_POINT] Aid Point per 500 [ICON_GOLD] Gold wagered[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_FRIEND_HELP">
 			<Text>Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_DONATION_TT">
-			<Text>[COLOR_POSITIVE_TEXT]Wager:[ENDCOLOR] your first [ICON_GOLD] Gold gift to Monaco each turn is a bet.[NEWLINE]20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Wager:[ENDCOLOR] your first [ICON_GOLD] Gold gift to Monaco each turn is a bet.[NEWLINE]20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold.[NEWLINE]Every 500 [ICON_GOLD] Gold wagered grants 1 [ICON_AID_POINT] Aid Point.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GOLD_GAMBLE_NOT_PLACED">
 			<Text>[COLOR_POSITIVE_TEXT]Wager this turn:[ENDCOLOR] not yet placed.</Text>

@@ -8416,7 +8416,7 @@
 			<Text>德爾斐神諭</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DELPHI_ORACLE">
-			<Text>每座信仰該宗教的城市為其擁有者+1[ICON_SPY]間諜點數，神廟+1[ICON_CULTURE]文化</Text>
+			<Text>城市+1[ICON_SPY]間諜點數，客棧+1[ICON_PEACE]信仰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CONFESSION_SHORT">
 			<Text>告解聖事</Text>
@@ -17793,7 +17793,7 @@
 		<Text>
 			盟友效果：
 			[NEWLINE][ICON_BULLET]盟友信仰購買大美術家、大文學家、大音樂家所需的[ICON_PEACE]信仰降低30%
-			[NEWLINE][ICON_BULLET]盟友每擁有一件[ICON_GREAT_WORK]傑作或文物，全國+2%[ICON_PEACE]信仰
+			[NEWLINE][ICON_BULLET]盟友的大先知剩餘傳教次數大於1時，即可建造[ICON_PEACE]宗教聖地
 			[NEWLINE][ICON_BULLET]盟友在[ICON_GOLDEN_AGE]黃金時代內，全國額外+25%[ICON_PEACE]信仰
 			[NEWLINE]
 			[NEWLINE]朋友效果：
@@ -17804,7 +17804,7 @@
 		<Text>
 			盟友效果：
 			[NEWLINE][ICON_BULLET]盟友信仰購買大美術家、大文學家、大音樂家所需的[ICON_PEACE]信仰降低30%
-			[NEWLINE][ICON_BULLET]盟友每擁有一件[ICON_GREAT_WORK]傑作或文物，全國+2%[ICON_PEACE]信仰
+			[NEWLINE][ICON_BULLET]盟友的大先知剩餘傳教次數大於1時，即可建造[ICON_PEACE]宗教聖地
 			[NEWLINE][ICON_BULLET]盟友在[ICON_GOLDEN_AGE]黃金時代內，全國額外+25%[ICON_PEACE]信仰
 		</Text>
 	</Row>
@@ -19024,16 +19024,16 @@
 			<Text>該單位因其城邦的獨特能力而減免受到的傷害</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_HELP">
-			<Text>[ICON_CITY_STATE]摩納哥[NEWLINE][NEWLINE]盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力將轉化為城市的[ICON_GOLD]金錢產出[NEWLINE][ICON_BULLET]盟友每回合對摩納哥的首次[ICON_GOLD]金錢饋贈視為下注——20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還[NEWLINE][ICON_BULLET]盟友黃金時代內來自建築的維護費-50%[NEWLINE][NEWLINE]朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力將轉化為城市的[ICON_GOLD]金錢產出</Text>
+			<Text>[ICON_CITY_STATE]摩納哥[NEWLINE][NEWLINE]盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力將轉化為城市的[ICON_GOLD]金錢產出[NEWLINE][ICON_BULLET]盟友每回合對摩納哥的首次[ICON_GOLD]金錢饋贈視為下注——20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還；並獲得下注金額/500的[ICON_AID_POINT]援建點數[NEWLINE][ICON_BULLET]盟友黃金時代內來自建築的維護費-50%[NEWLINE][NEWLINE]朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力將轉化為城市的[ICON_GOLD]金錢產出</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP">
-			<Text>盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力將轉化為城市的[ICON_GOLD]金錢產出[NEWLINE][ICON_BULLET]盟友每回合對摩納哥的首次[ICON_GOLD]金錢饋贈視為下注——20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還[NEWLINE][ICON_BULLET]盟友黃金時代內來自建築的維護費-50%</Text>
+			<Text>盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力將轉化為城市的[ICON_GOLD]金錢產出[NEWLINE][ICON_BULLET]盟友每回合對摩納哥的首次[ICON_GOLD]金錢饋贈視為下注——20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還；並獲得下注金額/500的[ICON_AID_POINT]援建點數[NEWLINE][ICON_BULLET]盟友黃金時代內來自建築的維護費-50%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_FRIEND_HELP">
 			<Text>朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力將轉化為城市的[ICON_GOLD]金錢產出</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_DONATION_TT">
-			<Text>[COLOR_POSITIVE_TEXT]下注：[ENDCOLOR]你每回合對摩納哥的首次[ICON_GOLD]金錢饋贈即為一注。[NEWLINE]20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]下注：[ENDCOLOR]你每回合對摩納哥的首次[ICON_GOLD]金錢饋贈即為一注。[NEWLINE]20% 無收益、25% 返還一半、35% 全額返還、15% 雙倍、4% 三倍返還、1% 十倍返還。[NEWLINE]每 500[ICON_GOLD]金下注獲得 1[ICON_AID_POINT]援建點數。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GOLD_GAMBLE_NOT_PLACED">
 			<Text>[COLOR_POSITIVE_TEXT]本回合下注：[ENDCOLOR]尚未下注。</Text>
