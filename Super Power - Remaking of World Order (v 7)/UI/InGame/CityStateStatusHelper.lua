@@ -13,51 +13,6 @@ local kNegBarRange = 81;
 local kBarIconAtlas = "CITY_STATE_INFLUENCE_METER_ICON_ATLAS";
 local kBarIconNeutralIndex = 4;
 
--- The order of precedence in which the quest icons and tooltip points are displayed
-ktQuestsDisplayOrder = {
-	-- Global quests are first
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_INVEST,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP,
-	-- Then personal support quests
-	MinorCivQuestTypes.MINOR_CIV_QUEST_GIVE_GOLD,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_PLEDGE_TO_PROTECT,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_DENOUNCE_MAJOR,
-	-- Then other pesonal quests
-	MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE_TO_CITY,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_RELIGION,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_BULLY_CITY_STATE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_NATURAL_WONDER,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_PLAYER,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CITY_STATE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_GREAT_PERSON,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_WONDER,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONNECT_RESOURCE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_ROUTE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_TECH,
-	-- SP extended quests
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_NATIONAL_WONDER,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_BUILDING,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_CITY_STATE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_DISCONNECT_TRADE_ROUTE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_BECOME_ALLY,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_RIG_ELECTION,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_DECLARE_WAR,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_CAPTURE_ORIGINAL_CAPITAL,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_PROTECT_CITY_STATE,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_SANCTION,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_REPEAL_EMBARGO,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_DONATE_GOLD,
-	MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_AGREEMENT,
-}
 
 ------------------------------------------------------
 
@@ -610,151 +565,228 @@ function GetAllyToolTip(iActivePlayer, iMinor)
 	return sToolTip;
 end
 
-function GetActiveQuestText(iMajor, iMinor)
-	local iMajor = iMajor;
-	local pMinor = Players[iMinor];
+-- =====================================================================
+-- City-state quests: icons/tooltips are fully driven by the Quests table
+--   The Icon/Tooltip columns support three forms:
+--     [ICON_XXX]   -> used directly as the glyph
+--     TXT_KEY_...  -> text key; dynamic args come from tQuestTooltipArgs
+--     function name -> call the hook in tQuestIconHooks / tQuestTooltipHooks
+-- =====================================================================
 
+local tQuestIconHooks = {};
+local tQuestTooltipHooks = {};
+local tQuestTooltipArgs = {};
+local tQuestOrderCache = nil;
+
+-- Fetch a quest row by database row ID
+local function GetQuestRow(eType)
+	if GameInfo.Quests == nil then
+		return nil;
+	end
+	return GameInfo.Quests[eType];
+end
+
+-- Display order: Priority ascending, then ID; result is cached
+local function GetQuestDisplayList()
+	if tQuestOrderCache == nil then
+		local tList = {};
+		if GameInfo.Quests ~= nil then
+			for row in GameInfo.Quests() do
+				table.insert(tList, row);
+			end
+		end
+		table.sort(tList, function(a, b)
+			local iPriorityA = a.Priority or 100;
+			local iPriorityB = b.Priority or 100;
+			if iPriorityA ~= iPriorityB then
+				return iPriorityA < iPriorityB;
+			end
+			return (a.ID or 0) < (b.ID or 0);
+		end);
+		tQuestOrderCache = tList;
+	end
+	return tQuestOrderCache;
+end
+
+-- Icon: read the Icon column
+function GetQuestIconText(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local row = GetQuestRow(eType);
+	if row == nil or row.Icon == nil or row.Icon == "" then
+		return "[ICON_BULLET]";
+	end
+
+	local s = row.Icon;
+	if string.sub(s, 1, 1) == "[" then
+		return s;
+	end
+
+	local fHook = tQuestIconHooks[s];
+	if fHook ~= nil then
+		return fHook(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+	end
+
+	print("SP quest: unknown icon entry '" .. tostring(s) .. "' for " .. tostring(row.Type));
+	return "[ICON_BULLET]";
+end
+
+-- Tooltip: read the Tooltip column
+function GetQuestTooltipText(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local row = GetQuestRow(eType);
+	if row == nil then
+		return "";
+	end
+
+	-- Contests: standings and scores come from the generic flow
+	if row.Contest ~= nil and row.Contest ~= 0 and row.Contest ~= false then
+		return GetContestQuestTooltip(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+	end
+
+	local s = row.Tooltip;
+	if s == nil or s == "" then
+		return "";
+	end
+
+	if string.sub(s, 1, 4) == "TXT_" then
+		local fArgs = tQuestTooltipArgs[row.Type];
+		if fArgs ~= nil then
+			local tArgs = fArgs(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+			if tArgs == nil then
+				return "";
+			end
+			return Locale.Lookup(s, unpack(tArgs));
+		end
+		return Locale.Lookup(s);
+	end
+
+	local fHook = tQuestTooltipHooks[s];
+	if fHook ~= nil then
+		return fHook(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+	end
+
+	print("SP quest: unknown tooltip entry '" .. tostring(s) .. "' for " .. tostring(row.Type));
+	return "";
+end
+
+function GetActiveQuestText(iMajor, iMinor)
+	local pMinor = Players[iMinor];
 	local sIconText = "";
 	local iNumQuests = 0;
 
-	if (pMinor == nil) then
+	if pMinor == nil then
 		return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE");
 	end
 
-	for i, eType in ipairs(ktQuestsDisplayOrder) do
-		if (pMinor:IsMinorCivDisplayedQuestForPlayer(iMajor, eType)) then
-
+	for _, row in ipairs(GetQuestDisplayList()) do
+		local eType = row.ID or GameInfoTypes[row.Type];
+		if eType ~= nil and pMinor:IsMinorCivDisplayedQuestForPlayer(iMajor, eType) then
 			iNumQuests = iNumQuests + 1;
-
-			-- This data is not pertinent for all quest types, but grab it here for readability
 			local iQuestData1 = pMinor:GetQuestData1(iMajor, eType);
 			local iQuestData2 = pMinor:GetQuestData2(iMajor, eType);
-
-			if (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_ROUTE) then
-				sIconText = sIconText .. "[ICON_CONNECTED]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP) then
-				sIconText = sIconText .. "[ICON_WAR]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONNECT_RESOURCE) then
-				sIconText = sIconText .. GameInfo.Resources[iQuestData1].IconString;
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_WONDER) then
-				sIconText = sIconText .. "[ICON_GOLDEN_AGE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_GREAT_PERSON) then
-				sIconText = sIconText .. GetGreatPersonQuestIconText(iQuestData1);
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CITY_STATE) then
-				sIconText = sIconText .. "[ICON_RAZING]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_PLAYER) then
-				if (Players[iQuestData1]:IsMinorCiv()) then
-					sIconText = sIconText .. "[ICON_CITY_STATE]";
-				else
-					sIconText = sIconText .. "[ICON_CAPITAL]";
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_NATURAL_WONDER) then
-				sIconText = sIconText .. "[ICON_HAPPINESS_1]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_GIVE_GOLD) then
-				sIconText = sIconText .. "[ICON_GOLD]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_PLEDGE_TO_PROTECT) then
-				sIconText = sIconText .. "[ICON_STRENGTH]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE) then
-				sIconText = sIconText .. "[ICON_CULTURE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH) then
-				sIconText = sIconText .. "[ICON_PEACE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS) then
-				sIconText = sIconText .. "[ICON_RESEARCH]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS) then
-				sIconText = sIconText .. "[ICON_GOLDEN_AGE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS) then
-				sIconText = sIconText .. "[ICON_PEACE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE) then
-				sIconText = sIconText .. "[ICON_GREAT_PEOPLE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED) then
-				sIconText = sIconText .. "[ICON_FOOD]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED) then
-				sIconText = sIconText .. "[ICON_WAR]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_INVEST) then
-				sIconText = sIconText .. "[ICON_INVEST]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_BULLY_CITY_STATE) then
-				sIconText = sIconText .. "[ICON_PIRATE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DENOUNCE_MAJOR) then
-				sIconText = sIconText .. "[ICON_DENOUNCE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_RELIGION) then
-				sIconText = sIconText .. GameInfo.Religions[iQuestData1].IconString;
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE) then
-				sIconText = sIconText .. "[ICON_INTERNATIONAL_TRADE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE_TO_CITY) then
-				sIconText = sIconText .. "[ICON_QUEST_TRADE_ROUTE_TO_CITY]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_TECH) then
-				sIconText = sIconText .. "[ICON_RESEARCH]";
-			-- SP extended quests
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_NATIONAL_WONDER) then
-				sIconText = sIconText .. "[ICON_GOLDEN_AGE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_BUILDING) then
-				sIconText = sIconText .. "[ICON_INVEST]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_CITY_STATE) then
-				sIconText = sIconText .. "[ICON_CITY_STATE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DISCONNECT_TRADE_ROUTE) then
-				sIconText = sIconText .. "[ICON_TRADE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_BECOME_ALLY) then
-				sIconText = sIconText .. "[ICON_QUEST_BECOME_ALLY]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RIG_ELECTION) then
-				sIconText = sIconText .. "[ICON_SPY]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DECLARE_WAR) then
-				sIconText = sIconText .. "[ICON_WAR]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CAPTURE_ORIGINAL_CAPITAL) then
-				sIconText = sIconText .. "[ICON_CAPITAL]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_PROTECT_CITY_STATE) then
-				sIconText = sIconText .. "[ICON_QUEST_LEAGUE_PROTECT]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_SANCTION) then
-				sIconText = sIconText .. "[ICON_DENOUNCE]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_REPEAL_EMBARGO) then
-				sIconText = sIconText .. "[ICON_QUEST_LEAGUE_REPEAL_EMBARGO]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DONATE_GOLD) then
-				sIconText = sIconText .. "[ICON_QUEST_DONATE_GOLD]";
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_AGREEMENT) then
-				sIconText = sIconText .. "[ICON_QUEST_RESEARCH_AGREEMENT]";
-			end
+			sIconText = sIconText .. GetQuestIconText(eType, iMajor, iMinor, iQuestData1, iQuestData2);
 		end
 	end
 
 	-- Threatening Barbarians event
-	if (pMinor:IsThreateningBarbariansEventActiveForPlayer(iMajor)) then
+	if pMinor:IsThreateningBarbariansEventActiveForPlayer(iMajor) then
 		iNumQuests = iNumQuests + 1;
 		sIconText = sIconText .. "[ICON_RAZING]";
 	end
 
 	-- Proxy War event
-	if (pMinor:IsProxyWarActiveForMajor(iMajor)) then
+	if pMinor:IsProxyWarActiveForMajor(iMajor) then
 		iNumQuests = iNumQuests + 1;
 		sIconText = sIconText .. "[ICON_RESISTANCE]";
 	end
 
-	if (iNumQuests <= 0) then
+	if iNumQuests <= 0 then
 		sIconText = Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE");
 	end
 
 	return sIconText;
 end
 
--- 自定义任务图标（FontIcons_SPCityBanners.dds），用作任务提示框每行的项目符号
-function GetQuestIconText(eType)
-	if (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE_TO_CITY) then
-		return "[ICON_QUEST_TRADE_ROUTE_TO_CITY]";
-	elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_AGREEMENT) then
-		return "[ICON_QUEST_RESEARCH_AGREEMENT]";
-	elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_BECOME_ALLY) then
-		return "[ICON_QUEST_BECOME_ALLY]";
-	elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_PROTECT_CITY_STATE) then
-		return "[ICON_QUEST_LEAGUE_PROTECT]";
-	elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_REPEAL_EMBARGO) then
-		return "[ICON_QUEST_LEAGUE_REPEAL_EMBARGO]";
-	elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DONATE_GOLD) then
-		return "[ICON_QUEST_DONATE_GOLD]";
+function GetActiveQuestToolTip(iMajor, iMinor)
+	local iMajor = Game.GetActivePlayer();
+	local pMinor = Players[iMinor];
+	local sToolTipText = "";
+	local iNumQuests = 0;
+
+	if pMinor == nil then
+		return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE_FORMAL");
 	end
 
-	return "[ICON_BULLET]";
+	for _, row in ipairs(GetQuestDisplayList()) do
+		local eType = row.ID or GameInfoTypes[row.Type];
+		if eType ~= nil and pMinor:IsMinorCivDisplayedQuestForPlayer(iMajor, eType) then
+			iNumQuests = iNumQuests + 1;
+
+			if sToolTipText ~= "" then
+				sToolTipText = sToolTipText .. "[NEWLINE]";
+			end
+
+			local iQuestData1 = pMinor:GetQuestData1(iMajor, eType);
+			local iQuestData2 = pMinor:GetQuestData2(iMajor, eType);
+			local iTurnsRemaining = pMinor:GetQuestTurnsRemaining(iMajor, eType, Game.GetGameTurn() - 1);
+
+			sToolTipText = sToolTipText .. GetQuestIconText(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+			sToolTipText = sToolTipText .. GetQuestTooltipText(eType, iMajor, iMinor, iQuestData1, iQuestData2);
+
+			if iTurnsRemaining >= 0 then
+				sToolTipText = sToolTipText .. " " .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_TURNS_REMAINING_FORMAL", iTurnsRemaining);
+			end
+		end
+	end
+
+	-- Threatening Barbarians event
+	if pMinor:IsThreateningBarbariansEventActiveForPlayer(iMajor) then
+		iNumQuests = iNumQuests + 1;
+		if sToolTipText ~= "" then
+			sToolTipText = sToolTipText .. "[NEWLINE]";
+		end
+		sToolTipText = sToolTipText .. "[ICON_BULLET]";
+		sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_INVADING_BARBS_FORMAL");
+	end
+
+	-- Proxy War event
+	if pMinor:IsProxyWarActiveForMajor(iMajor) then
+		iNumQuests = iNumQuests + 1;
+		if sToolTipText ~= "" then
+			sToolTipText = sToolTipText .. "[NEWLINE]";
+		end
+		sToolTipText = sToolTipText .. "[ICON_BULLET]";
+		sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_GIFT_UNIT_FORMAL");
+	end
+
+	if iNumQuests <= 0 then
+		sToolTipText = Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE_FORMAL");
+	end
+
+	return sToolTipText;
 end
 
-function GetGreatPersonQuestIconText(iUnitType)
-	sIconText = "[ICON_GREAT_PEOPLE]";
+-----------------------------------------------------------------------
+-- Hooks: icons
+-----------------------------------------------------------------------
+local function QuestIcon_Resource(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Resources[iQuestData1];
+	return (kInfo ~= nil and kInfo.IconString) or "[ICON_BULLET]";
+end
+
+local function QuestIcon_FindPlayer(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pTarget = Players[iQuestData1];
+	if pTarget ~= nil and pTarget:IsMinorCiv() then
+		return "[ICON_CITY_STATE]";
+	end
+	return "[ICON_CAPITAL]";
+end
+
+local function QuestIcon_Religion(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Religions[iQuestData1];
+	return (kInfo ~= nil and kInfo.IconString) or "[ICON_BULLET]";
+end
+
+function GetGreatPersonQuestIconText(eType, iMajor, iMinor, iUnitType, iQuestData2)
+	local sIconText = "[ICON_GREAT_PEOPLE]";
 
 	if (GameInfo.Units["UNIT_ENGINEER"] ~= nil and GameInfo.Units["UNIT_ENGINEER"].ID == iUnitType) then
 		sIconText = "[ICON_GREAT_ENGINEER]";
@@ -779,194 +811,142 @@ function GetGreatPersonQuestIconText(iUnitType)
 	return sIconText;
 end
 
-function GetActiveQuestToolTip(iMajor, iMinor)
-	local iMajor = Game.GetActivePlayer();
-	local pMinor = Players[iMinor];
-
-	local sToolTipText = "";
-	local iNumQuests = 0;
-
-	if (pMinor == nil) then
-		return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE_FORMAL");
-	end
-
-	for i, eType in ipairs(ktQuestsDisplayOrder) do
-		if (pMinor:IsMinorCivDisplayedQuestForPlayer(iMajor, eType)) then
-
-			iNumQuests = iNumQuests + 1;
-			if (sToolTipText ~= "") then
-				sToolTipText = sToolTipText .. "[NEWLINE]"
-			end
-			sToolTipText = sToolTipText .. GetQuestIconText(eType);
-
-			-- This data is not pertinent for all quest types, but grab it here for readability
-			local iQuestData1 = pMinor:GetQuestData1(iMajor, eType);
-			local iQuestData2 = pMinor:GetQuestData2(iMajor, eType);
-			local iTurnsRemaining = pMinor:GetQuestTurnsRemaining(iMajor, eType, Game.GetGameTurn() - 1); -- add 1 since began on CS's turn (1 before), and avoids "0 turns remaining"
-
-			if (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_ROUTE) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_ROUTE_FORMAL" );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_KILL_CAMP_FORMAL" );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONNECT_RESOURCE) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONNECT_RESOURCE_FORMAL", GameInfo.Resources[iQuestData1].Description );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_WONDER) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONSTRUCT_WONDER_FORMAL", GameInfo.Buildings[iQuestData1].Description );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_GREAT_PERSON) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_GREAT_PERSON_FORMAL", GameInfo.Units[iQuestData1].Description );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CITY_STATE) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_KILL_CITY_STATE_FORMAL", Players[iQuestData1]:GetNameKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_PLAYER) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_FIND_PLAYER_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_NATURAL_WONDER) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_FIND_NATURAL_WONDER_FORMAL" );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_GIVE_GOLD) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_GIVE_GOLD_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_PLEDGE_TO_PROTECT) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_PLEDGE_TO_PROTECT_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CULTURE)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CULTURE_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CULTURE_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_FAITH)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_FAITH_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_FAITH_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_TECHS)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_TECHS_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_TECHS_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_WORLD_WONDERS)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_WORLD_WONDERS_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_WORLD_WONDERS_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CONVERTS)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CONVERTS_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CONVERTS_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_GREAT_PEOPLE)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_GREAT_PEOPLE_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_GREAT_PEOPLE_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_FOUNDED)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CITIES_FOUNDED_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CITIES_FOUNDED_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED) then
-				local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED);
-				local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED);
-				if (pMinor:IsMinorCivContestLeader(iMajor, MinorCivQuestTypes.MINOR_CIV_QUEST_CONTEST_CITIES_CAPTURED)) then
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CITIES_CAPTURED_WINNING_FORMAL", iMajorScore );
-				else
-					sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_CONTEST_CITIES_CAPTURED_LOSING_FORMAL", iLeaderScore, iMajorScore );
-				end
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_INVEST) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_INVEST_FORMAL" );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_BULLY_CITY_STATE) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_BULLY_CITY_STATE_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DENOUNCE_MAJOR) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_DENOUNCE_MAJOR_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey() );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_RELIGION) then
-				sToolTipText = sToolTipText .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_SPREAD_RELIGION_FORMAL", Game.GetReligionName(iQuestData1) );
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_TRADE_ROUTE_FORMAL");
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE_TO_CITY) then
-				local pTargetPlot = Map.GetPlot(iQuestData1, iQuestData2);
-				local pTargetCity = pTargetPlot and pTargetPlot:GetPlotCity();
-				if pTargetCity then
-					sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_TRADE_ROUTE_TO_CITY_FORMAL", pTargetCity:GetName());
-				end
-			-- SP extended quests
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_TECH) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_RESEARCH_TECH_FORMAL", GameInfo.Technologies[iQuestData1].Description);
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CONSTRUCT_NATIONAL_WONDER) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_CONSTRUCT_NATIONAL_WONDER_FORMAL", GameInfo.Buildings[iQuestData1].Description);
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_SPREAD_BUILDING) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_SPREAD_BUILDING_FORMAL", GameInfo.Buildings[iQuestData1].Description, iQuestData2);
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_FIND_CITY_STATE) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_FIND_CITY_STATE_FORMAL", Players[iQuestData1]:GetNameKey());
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DISCONNECT_TRADE_ROUTE) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_DISCONNECT_TRADE_ROUTE_FORMAL", Players[iQuestData1]:GetNameKey());
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_BECOME_ALLY) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_BECOME_ALLY_FORMAL");
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RIG_ELECTION) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_RIG_ELECTION_FORMAL");
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DECLARE_WAR) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_DECLARE_WAR_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey());
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_CAPTURE_ORIGINAL_CAPITAL) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_CAPTURE_ORIGINAL_CAPITAL_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey());
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_PROTECT_CITY_STATE) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_LEAGUE_PROTECT_CITY_STATE_FORMAL");
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_SANCTION) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_LEAGUE_SANCTION_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey());
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_LEAGUE_REPEAL_EMBARGO) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_LEAGUE_REPEAL_EMBARGO_FORMAL");
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_DONATE_GOLD) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_DONATE_GOLD_FORMAL", iQuestData1);
-			elseif (eType == MinorCivQuestTypes.MINOR_CIV_QUEST_RESEARCH_AGREEMENT) then
-				sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_RESEARCH_AGREEMENT_FORMAL", Players[iQuestData1]:GetCivilizationShortDescriptionKey());
-			end
-
-			if (iTurnsRemaining >= 0) then
-				sToolTipText = sToolTipText .. " " .. Locale.Lookup( "TXT_KEY_CITY_STATE_QUEST_TURNS_REMAINING_FORMAL", iTurnsRemaining );
-			end
-		end
-	end
-
-	-- Threatening Barbarians event
-	if (pMinor:IsThreateningBarbariansEventActiveForPlayer(iMajor)) then
-		iNumQuests = iNumQuests + 1;
-		if (sToolTipText ~= "") then
-			sToolTipText = sToolTipText .. "[NEWLINE]";
-		end
-		sToolTipText = sToolTipText .. "[ICON_BULLET]";
-		sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_INVADING_BARBS_FORMAL");
-	end
-
-	-- Proxy War event
-	if (pMinor:IsProxyWarActiveForMajor(iMajor)) then
-		iNumQuests = iNumQuests + 1;
-		if (sToolTipText ~= "") then
-			sToolTipText = sToolTipText .. "[NEWLINE]";
-		end
-		sToolTipText = sToolTipText .. "[ICON_BULLET]";
-		sToolTipText = sToolTipText .. Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_GIFT_UNIT_FORMAL");
-	end
-
-	if (iNumQuests <= 0) then
-		sToolTipText = Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE_FORMAL");
-	end
-
-	return sToolTipText;
+-----------------------------------------------------------------------
+-- Hooks: tooltips
+-----------------------------------------------------------------------
+local function QuestTip_Resource(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Resources[iQuestData1];
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_CONNECT_RESOURCE_FORMAL", (kInfo ~= nil and kInfo.Description) or "");
 end
+
+local function QuestTip_Wonder(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Buildings[iQuestData1];
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_CONSTRUCT_WONDER_FORMAL", (kInfo ~= nil and kInfo.Description) or "");
+end
+
+local function QuestTip_GreatPerson(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Units[iQuestData1];
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_GREAT_PERSON_FORMAL", (kInfo ~= nil and kInfo.Description) or "");
+end
+
+local function QuestTip_KillCityState(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pTarget = Players[iQuestData1];
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_KILL_CITY_STATE_FORMAL", (pTarget ~= nil and pTarget:GetNameKey()) or "");
+end
+
+local function QuestTip_Religion(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_SPREAD_RELIGION_FORMAL", Game.GetReligionName(iQuestData1));
+end
+
+function GetContestQuestTooltip(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pMinor = Players[iMinor];
+	local row = GetQuestRow(eType);
+	if pMinor == nil or row == nil then
+		return "";
+	end
+
+	local iLeaderScore = pMinor:GetMinorCivContestValueForLeader(eType);
+	local iMajorScore = pMinor:GetMinorCivContestValueForPlayer(iMajor, eType);
+	local sBase = "TXT_KEY_CITY_STATE_QUEST_" .. string.gsub(row.Type, "^MINOR_CIV_QUEST_", "");
+
+	if pMinor:IsMinorCivContestLeader(iMajor, eType) then
+		return Locale.Lookup(sBase .. "_WINNING_FORMAL", iMajorScore);
+	end
+
+	return Locale.Lookup(sBase .. "_LOSING_FORMAL", iLeaderScore, iMajorScore);
+end
+
+-----------------------------------------------------------------------
+-- Hooks: text arguments
+-----------------------------------------------------------------------
+local function QuestArgs_CivShort(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pTarget = Players[iQuestData1];
+	return { (pTarget ~= nil and pTarget:GetCivilizationShortDescriptionKey()) or "" };
+end
+
+local function QuestArgs_PlayerName(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pTarget = Players[iQuestData1];
+	return { (pTarget ~= nil and pTarget:GetNameKey()) or "" };
+end
+
+local function QuestArgs_ResearchTech(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Technologies[iQuestData1];
+	return { (kInfo ~= nil and kInfo.Description) or "" };
+end
+
+local function QuestArgs_NationalWonder(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Buildings[iQuestData1];
+	return { (kInfo ~= nil and kInfo.Description) or "" };
+end
+
+local function QuestArgs_SpreadBuilding(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local kInfo = GameInfo.Buildings[iQuestData1];
+	return { (kInfo ~= nil and kInfo.Description) or "", iQuestData2 };
+end
+
+local function QuestArgs_DonateGold(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	return { iQuestData1 };
+end
+
+local function QuestArgs_TradeRouteToCity(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pPlot = Map.GetPlot(iQuestData1, iQuestData2);
+	local pCity = pPlot and pPlot:GetPlotCity();
+	if pCity == nil then
+		return nil;
+	end
+	return { pCity:GetName() };
+end
+
+local function QuestTip_TradeRouteToCity(eType, iMajor, iMinor, iQuestData1, iQuestData2)
+	local pPlot = Map.GetPlot(iQuestData1, iQuestData2);
+	local pCity = pPlot and pPlot:GetPlotCity();
+	if pCity == nil then
+		return "";
+	end
+	return Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_TRADE_ROUTE_TO_CITY_FORMAL", pCity:GetName());
+end
+
+-----------------------------------------------------------------------
+-- Registry: quest type name / function name from data columns -> hook
+-----------------------------------------------------------------------
+tQuestIconHooks = {
+	GetResourceQuestIcon = QuestIcon_Resource,
+	GetGreatPersonQuestIconText = GetGreatPersonQuestIconText,
+	GetFindPlayerQuestIcon = QuestIcon_FindPlayer,
+	GetReligionQuestIcon = QuestIcon_Religion,
+};
+
+tQuestTooltipHooks = {
+	GetResourceQuestTooltip = QuestTip_Resource,
+	GetWonderQuestTooltip = QuestTip_Wonder,
+	GetGreatPersonQuestTooltip = QuestTip_GreatPerson,
+	GetKillCSQuestTooltip = QuestTip_KillCityState,
+	GetReligionQuestTooltip = QuestTip_Religion,
+	GetContestCultureQuestTooltip = GetContestQuestTooltip,
+	GetContestFaithQuestTooltip = GetContestQuestTooltip,
+	GetContestTechsQuestTooltip = GetContestQuestTooltip,
+	GetTradeRouteToCityQuestTooltip = QuestTip_TradeRouteToCity,
+};
+
+tQuestTooltipArgs = {
+	MINOR_CIV_QUEST_FIND_PLAYER = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_GIVE_GOLD = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_PLEDGE_TO_PROTECT = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_BULLY_CITY_STATE = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_DENOUNCE_MAJOR = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_DECLARE_WAR = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_CAPTURE_ORIGINAL_CAPITAL = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_LEAGUE_SANCTION = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_RESEARCH_AGREEMENT = QuestArgs_CivShort,
+	MINOR_CIV_QUEST_FIND_CITY_STATE = QuestArgs_PlayerName,
+	MINOR_CIV_QUEST_DISCONNECT_TRADE_ROUTE = QuestArgs_PlayerName,
+	MINOR_CIV_QUEST_RESEARCH_TECH = QuestArgs_ResearchTech,
+	MINOR_CIV_QUEST_CONSTRUCT_NATIONAL_WONDER = QuestArgs_NationalWonder,
+	MINOR_CIV_QUEST_SPREAD_BUILDING = QuestArgs_SpreadBuilding,
+	MINOR_CIV_QUEST_DONATE_GOLD = QuestArgs_DonateGold,
+	MINOR_CIV_QUEST_TRADE_ROUTE_TO_CITY = QuestArgs_TradeRouteToCity,
+};
+
 
 function GetCityStateTraitText(iMinor)
 	local strTraitText = "";

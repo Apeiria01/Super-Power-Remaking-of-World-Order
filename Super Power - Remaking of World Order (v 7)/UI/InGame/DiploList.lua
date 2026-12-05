@@ -689,9 +689,9 @@ end
 function OnQuestIconClicked( PlayerID )
 	local pMinor = Players[PlayerID];
 	if (pMinor) then
-		if (pMinor:IsMinorCivDisplayedQuestForPlayer(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
-			local iQuestData1 = pMinor:GetQuestData1(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
-			local iQuestData2 = pMinor:GetQuestData2(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
+		if (pMinor:IsMinorCivDisplayedQuestForPlayer(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
+			local iQuestData1 = pMinor:GetQuestData1(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
+			local iQuestData2 = pMinor:GetQuestData2(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
 			local pPlot = Map.GetPlot(iQuestData1, iQuestData2);
 			if (pPlot) then
 				UI.LookAt(pPlot, 0);

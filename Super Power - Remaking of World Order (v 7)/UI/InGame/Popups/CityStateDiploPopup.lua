@@ -745,9 +745,9 @@ function OnQuestInfoClicked()
 	local iActivePlayer = Game.GetActivePlayer();
 	local pMinor = Players[g_iMinorCivID];
 	if (pMinor) then
-		if (pMinor:IsMinorCivDisplayedQuestForPlayer(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
-			local iQuestData1 = pMinor:GetQuestData1(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
-			local iQuestData2 = pMinor:GetQuestData2(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
+		if (pMinor:IsMinorCivDisplayedQuestForPlayer(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
+			local iQuestData1 = pMinor:GetQuestData1(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
+			local iQuestData2 = pMinor:GetQuestData2(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
 			local pPlot = Map.GetPlot(iQuestData1, iQuestData2);
 			if (pPlot) then
 				UI.LookAt(pPlot, 0);

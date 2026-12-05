@@ -19930,223 +19930,223 @@
 			<Text>城邦会周期性向已与其接触的文明发布任务。完成任务可获得影响力，部分任务还会提供金币、文化、信仰、科技、人口、单位经验或特殊单位等额外奖励。[NEWLINE][NEWLINE]任务按发布方式分为三类：个人任务只发布给你一人；全球任务对已接触该城邦的所有文明发布，所有参与者共享同一进度与结果；紧急求援在城邦遇险时临时发布，不占用常规任务名额。金币、文化与信仰奖励会随当前时代和游戏速度提高；其他奖励为固定值。竞争任务持续 30 回合，由增长或成果最多的一方独得，允许并列。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE">
-			<Text>建立道路连接</Text>
+			<Text>[ICON_CONNECTED] 建立道路连接</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE_HELP">
 			<Text>要求：在该城邦附近（同区域且距离 8 格以内）拥有城市，并用道路将你的[ICON_CAPITAL]首都与该城邦的首都连接起来。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP">
-			<Text>清除蛮族营地</Text>
+			<Text>[ICON_WAR] 清除蛮族营地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP_HELP">
 			<Text>要求：摧毁该城邦附近的一处蛮族营地，任务会标记营地的位置。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE">
-			<Text>连接资源</Text>
+			<Text>[ICON_TRADE] 连接资源</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE_HELP">
 			<Text>要求：将该城邦指定的一种资源接入你的贸易网络。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER">
-			<Text>建造世界奇观</Text>
+			<Text>[ICON_GOLDEN_AGE] 建造世界奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER_HELP">
 			<Text>要求：建造该城邦指定的世界奇观（从你尚可建造的奇观中选择）。[NEWLINE]奖励：影响力 +100[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON">
-			<Text>培养伟人</Text>
+			<Text>[ICON_GREAT_PEOPLE] 培养伟人</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON_HELP">
 			<Text>要求：培养该城邦指定类型的伟人。[NEWLINE]奖励：影响力 +90[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE">
-			<Text>摧毁城邦</Text>
+			<Text>[ICON_RAZING] 摧毁城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE_HELP">
 			<Text>要求：摧毁该城邦指定的另一座城邦。[NEWLINE]备注：此任务在当前模组中已禁用。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER">
-			<Text>寻找文明</Text>
+			<Text>[ICON_CITY_STATE] 寻找文明</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER_HELP">
 			<Text>要求：找到并接触该城邦指定的主要文明。[NEWLINE]奖励：影响力 +30[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER">
-			<Text>发现自然奇观</Text>
+			<Text>[ICON_HAPPINESS_1] 发现自然奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER_HELP">
 			<Text>要求：发现一处自然奇观。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD">
-			<Text>赠送金币</Text>
+			<Text>[ICON_GOLD] 赠送金币</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD_HELP">
 			<Text>要求：在 30 回合内向该城邦赠送金币，累计达到其要求的数额。[NEWLINE]奖励：影响力 +20[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT">
-			<Text>宣誓保护</Text>
+			<Text>[ICON_STRENGTH] 宣誓保护</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT_HELP">
 			<Text>要求：在 30 回合内宣誓保护该城邦。[NEWLINE]奖励：影响力 +20[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE">
-			<Text>文化竞赛</Text>
+			<Text>[ICON_CULTURE] 文化竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE_HELP">
 			<Text>要求：在 30 回合内取得最多的文化增长。[NEWLINE]只有领先者获得奖励；若多人并列领先，则并列者均可获奖。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH">
-			<Text>信仰竞赛</Text>
+			<Text>[ICON_PEACE] 信仰竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH_HELP">
 			<Text>要求：在 30 回合内取得最多的信仰增长。只有领先者获奖，允许并列。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS">
-			<Text>科技竞赛</Text>
+			<Text>[ICON_RESEARCH] 科技竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS_HELP">
 			<Text>要求：在 30 回合内研究最多的科技。只有领先者获奖，允许并列。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST">
-			<Text>投资城邦</Text>
+			<Text>[ICON_INVEST] 投资城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST_HELP">
 			<Text>要求：在任务期间向该城邦赠送金币进行投资，任务到期时自动结算。[NEWLINE]奖励：任务期间金币赠礼带来的影响力收益暂时提高（无额外结算奖励）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE">
-			<Text>勒索城邦</Text>
+			<Text>[ICON_PIRATE] 勒索城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE_HELP">
 			<Text>要求：在 30 回合内成功向该城邦指定的城邦索要贡礼。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR">
-			<Text>谴责文明</Text>
+			<Text>[ICON_DENOUNCE] 谴责文明</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR_HELP">
 			<Text>要求：在 30 回合内公开谴责该城邦指定的主要文明。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION">
-			<Text>传播宗教</Text>
+			<Text>[ICON_MISSIONARY] 传播宗教</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION_HELP">
 			<Text>要求：让你创立的宗教成为该城邦首都的主流宗教。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE">
-			<Text>建立商路</Text>
+			<Text>[ICON_INTERNATIONAL_TRADE] 建立商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_HELP">
 			<Text>要求：建立一条通往该城邦的陆路或海路商路。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH">
-			<Text>研发科技</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_TECH] 研发科技</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH_HELP">
 			<Text>要求：在 30 回合内研发该城邦指定的科技。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER">
-			<Text>建造国家奇观</Text>
+			<Text>[ICON_SP_QUEST_NATIONAL_WONDER] 建造国家奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER_HELP">
 			<Text>要求：在 30 回合内建造该城邦指定的国家奇观（从你尚可建造的国家奇观中选择）。[NEWLINE]奖励：影响力 +100[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING">
-			<Text>普及建筑</Text>
+			<Text>[ICON_SP_QUEST_SPREAD_BUILDING] 普及建筑</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING_HELP">
 			<Text>要求：在 30 回合内，于该城邦指定数量的城市中建造指定建筑。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE">
-			<Text>发现城邦</Text>
+			<Text>[ICON_SP_QUEST_FIND_CITY_STATE] 发现城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE_HELP">
 			<Text>要求：在工业时代之前找到该城邦指定城邦的领土。[NEWLINE]奖励：影响力 +30[ICON_INFLUENCE]，金币 +30[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE">
-			<Text>切断商路</Text>
+			<Text>[ICON_SP_QUEST_DISCONNECT_ROUTE] 切断商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE_HELP">
 			<Text>要求：在 30 回合内切断你与该城邦指定城邦之间的商路。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY">
-			<Text>成为盟友</Text>
+			<Text>[ICON_SP_QUEST_BECOME_ALLY] 成为盟友</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY_HELP">
 			<Text>要求：在 30 回合内成为该城邦的盟友。发布时你需拥有至少 2 点富余外交威望，且该城邦当前已有其他盟友。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]，金币 +50[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION">
-			<Text>操纵选举</Text>
+			<Text>[ICON_SP_QUEST_RIG_ELECTION] 操纵选举</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION_HELP">
 			<Text>要求：在 30 回合内派间谍对该城邦进行一次选举操纵，成功或失败均计入。需处于启蒙时代或更晚。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR">
-			<Text>加入战争</Text>
+			<Text>[ICON_SP_QUEST_DECLARE_WAR] 加入战争</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR_HELP">
 			<Text>要求：在 30 回合内向该城邦指定的敌国宣战。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +50[ICON_GOLD]（随时代与游戏速度提高），[ICON_AID_POINT]援建点数 +5。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL">
-			<Text>攻占原始首都</Text>
+			<Text>[ICON_SP_QUEST_CAPTURE_CAPITAL] 攻占原始首都</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL_HELP">
 			<Text>要求：在 60 回合内攻占该城邦指定文明的原始首都。[NEWLINE]王牌间谍奖励全游戏仅发放一次，任何文明率先完成即独占。[NEWLINE]奖励：影响力 +120[ICON_INFLUENCE]，并获得 1 名王牌间谍[ICON_SPY]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE">
-			<Text>国际法保护</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_PROTECT] 国际法保护</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE_HELP">
 			<Text>要求：在世界议会通过决议，将该城邦置于国际法保护之下。你需为议会成员，且该城邦尚未受保护。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，世界议会额外 2 票。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION">
-			<Text>贸易制裁</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_SANCTION] 贸易制裁</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION_HELP">
 			<Text>要求：在世界议会通过针对该城邦指定文明的贸易制裁决议。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO">
-			<Text>废除城邦禁运</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_REPEAL] 废除城邦禁运</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO_HELP">
 			<Text>要求：在世界议会通过废除城邦禁运的决议。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD">
-			<Text>巨额捐赠</Text>
+			<Text>[ICON_SP_QUEST_DONATE_GOLD] 巨额捐赠</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD_HELP">
 			<Text>要求：在 30 回合内累计向该城邦捐赠 5000[ICON_GOLD]。发布时你需拥有至少 5000[ICON_GOLD]。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高），[ICON_AID_POINT]援建点数 +30。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT">
-			<Text>签订科研协定</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_AGREEMENT] 签订科研协定</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT_HELP">
 			<Text>要求：双方对该城邦影响力均大于30、双方个人任务均未满；在 30 回合内与该城邦指定的文明签订科研协定，双方都会收到该任务。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS">
-			<Text>世界奇观竞赛</Text>
+			<Text>[ICON_GOLDEN_AGE] 世界奇观竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS_HELP">
 			<Text>要求：在 30 回合内建成世界奇观数量最多（按任务期间新建成数计算）。[NEWLINE]只有领先者获得奖励；若多人并列领先，则并列者均可获奖。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，金币 +100[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS">
-			<Text>传教竞赛</Text>
+			<Text>[ICON_MISSIONARY] 传教竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS_HELP">
 			<Text>要求：在 30 回合内用传教士或大先知转化最多信徒（按本教信徒净增数计算）。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，信仰 +50[ICON_PEACE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE">
-			<Text>伟人竞赛</Text>
+			<Text>[ICON_GREAT_PEOPLE] 伟人竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE_HELP">
 			<Text>要求：在 30 回合内诞生的伟人数量最多（生产、购买、免费获得与城邦馈赠均计入）。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，1 项免费科技[ICON_RESEARCH]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED">
-			<Text>建城竞赛</Text>
+			<Text>[ICON_PROMOTION_SIEGE_3] 建城竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED_HELP">
 			<Text>要求：在 30 回合内建立的新城市数量最多。[NEWLINE]只有航海型城邦在其首个全球任务中可能发布此竞赛，错过则本局不再出现。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，你的每座城市 +1[ICON_FOOD]人口。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED">
-			<Text>攻城竞赛</Text>
+			<Text>[ICON_WAR] 攻城竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED_HELP">
 			<Text>要求：在 30 回合内攻占的他国城市数量最多（城邦城市计入；夺回自己的城市不计）。[NEWLINE]仅军事型城邦会发布此竞赛。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，所有现存军事单位获得 +100 经验。</Text>
@@ -20191,7 +20191,7 @@
 			<Text>已与{1}建立商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY">
-			<Text>建立通往指定城市的商路</Text>
+			<Text>[ICON_SP_QUEST_TRADE_ROUTE] 建立通往指定城市的商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>要求：只能由商业城邦发布；该城邦指定的城市必须能与你的至少一座城市建立国际商路。[NEWLINE]奖励：影响力 +25，金钱 +50（随时代与游戏速度提高）。</Text>

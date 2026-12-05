@@ -65,7 +65,7 @@ if not EUI then
 	--local MajorCivApproachTypes = MajorCivApproachTypes
 	--local MinorCivTraitTypes = MinorCivTraitTypes
 	--local MinorCivPersonalityTypes = MinorCivPersonalityTypes
-	--local MinorCivQuestTypes = MinorCivQuestTypes
+	-- quest types: Lua now uses GameInfoTypes / GameInfo.Quests (database driven)
 	--local CityAIFocusTypes = CityAIFocusTypes
 	--local AdvisorTypes = AdvisorTypes
 	--local GenericWorldAnchorTypes = GenericWorldAnchorTypes
