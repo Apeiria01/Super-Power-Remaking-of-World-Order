@@ -161,7 +161,7 @@ function RefreshData()
 		else
 			tradeRoute.Category = 3;	-- City States
 
-			if (pTargetPlayer:IsMinorCivActiveQuestForPlayer(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
+			if (pTargetPlayer:IsMinorCivActiveQuestForPlayer(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
 				tradeRoute.CityIcons = " [ICON_INTERNATIONAL_TRADE]"
 			end
 		end

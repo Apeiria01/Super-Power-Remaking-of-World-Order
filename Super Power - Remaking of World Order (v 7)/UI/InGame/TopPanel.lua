@@ -65,6 +65,15 @@ function UpdateData()
 			-----------------------------
 			local iTotalGold = pPlayer:GetGold();
 			local iGoldPerTurn = pPlayer:CalculateGoldRate();
+			if pPlayer.GetGoldFromVassals then
+				iGoldPerTurn = iGoldPerTurn + pPlayer:GetGoldFromVassals();
+			end
+			if pPlayer.GetGoldToOverlord then
+				iGoldPerTurn = iGoldPerTurn - pPlayer:GetGoldToOverlord();
+			end
+			-- Economic Aid expense: computed in C++ (CvPlayer::GetEconomicAidExpensePerTurn)
+			-- so the top bar, the breakdown tooltip and the trade screen all agree.
+			iGoldPerTurn = iGoldPerTurn - pPlayer:GetEconomicAidExpensePerTurn();
 			
 			-- Accounting for positive or negative GPT - there's obviously a better way to do this.  If you see this comment and know how, it's up to you ;)
 			-- Text is White when you can buy a Plot
@@ -125,7 +134,12 @@ function UpdateData()
 				strGoldenAgeStr = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_GOLDEN_AGES_OFF");
 			else
 				if (pPlayer:GetGoldenAgeTurns() > 0) then
-					local xmlGoldenAgeStr = GameInfo.Civilizations[pPlayer:GetCivilizationType()].SpecialGAText or "TXT_KEY_GOLDEN_AGE_ANNOUNCE"
+					local xmlGoldenAgeStr = "TXT_KEY_GOLDEN_AGE_ANNOUNCE";
+					for row in DB.Query("SELECT SpecialGAText FROM Civilizations WHERE ID=" .. pPlayer:GetCivilizationType()) do
+						if row.SpecialGAText ~= nil and row.SpecialGAText ~= "" then
+							xmlGoldenAgeStr = row.SpecialGAText;
+						end
+					end
 					strGoldenAgeStr = string.format(Locale.ToUpper(Locale.ConvertTextKey(xmlGoldenAgeStr)) .. " (%i)", pPlayer:GetGoldenAgeTurns());
 				else
 					strGoldenAgeStr = string.format("%i/%i", pPlayer:GetGoldenAgeProgressMeter(), pPlayer:GetGoldenAgeProgressThreshold());
@@ -527,7 +541,37 @@ function ScienceTipHandler( control )
 				strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_SCIENCE_FROM_FRIENDS", civName, value / 100.0)
 			end
 		end
-		
+
+		if pPlayer.GetScienceTimes100FromVassalsTable then
+			local tScienceTimes100FromVassalsTable = pPlayer:GetScienceTimes100FromVassalsTable();
+			local bFirstEntryScienceTimes100FromVassalsTable = true
+			for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+				local value = tScienceTimes100FromVassalsTable[playerID]
+				local player = Players[playerID]
+				if value ~= nil and value ~= 0 and player ~= nil then
+					if bFirstEntryScienceTimes100FromVassalsTable then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_TITLE_SCIENCE_FROM_VASSALS")
+						bFirstEntryScienceTimes100FromVassalsTable = false
+					end
+
+					local civName = player:GetCivilizationShortDescription()
+					strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_SCIENCE_FROM_VASSALS", civName, value / 100.0)
+				end
+			end
+		end
+
+		if pPlayer.GetOverlord and pPlayer.GetScienceTimes100ToOverlord then
+			local iOverlord = pPlayer:GetOverlord();
+			if iOverlord >= 0 then
+				local iTribute = pPlayer:GetScienceTimes100ToOverlord();
+				if iTribute ~= 0 then
+					local pOverlord = Players[iOverlord];
+					if pOverlord ~= nil then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_SCIENCE_TO_OVERLORD", pOverlord:GetCivilizationShortDescription(), iTribute / 100.0);
+					end
+				end
+			end
+		end
 
 		-- Science from Other Players
 		local iScienceFromOtherPlayers = pPlayer:GetScienceFromOtherPlayersTimes100();
@@ -559,6 +603,18 @@ function ScienceTipHandler( control )
 		local iScienceModFromResource = pPlayer:GetGlobalYieldModifierFromResource(GameInfoTypes["YIELD_SCIENCE"])
 		if iScienceModFromResource ~= 0 then
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_PRODMOD_YIELD_RESOURCE_BUFF", iScienceModFromResource);
+		end
+
+		-- Science from Policies (Yield per global population)
+		local iScienceFromGlobalPop = pPlayer:GetPolicyYieldPerGlobalPop(GameInfoTypes["YIELD_SCIENCE"]) * pPlayer:GetTotalPopulation();
+		if (iScienceFromGlobalPop ~= 0) then
+			if (bFirstEntry) then
+				bFirstEntry = false;
+			else
+				strText = strText .. "[NEWLINE]";
+			end
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_SCIENCE_FROM_GLOBAL_POP", iScienceFromGlobalPop / 100);
+			strText = strText .. "[NEWLINE]";
 		end
 	
 		local iScienceFromRAs = pPlayer:GetScienceFromResearchAgreementsTimes100();
@@ -601,6 +657,24 @@ function ScienceTipHandler( control )
 			strText = strText .. "[NEWLINE][NEWLINE]";
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_TECH_CITY_COST", Game.GetNumCitiesTechCostMod());
 		end
+
+		-- Research threshold breakdown: list every source and its value
+		if pPlayer.GetResearchThresholdMod ~= nil then
+			local iModPerCity, iEffCities, iPuppetDiscount, iBCPercent, iGAPercent, iTotal = pPlayer:GetResearchThresholdMod();
+			strText = strText .. "[NEWLINE][NEWLINE]";
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_TITLE");
+			strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_BASE", iModPerCity, iEffCities, iModPerCity * iEffCities);
+			if iPuppetDiscount > 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_PUPPET", iPuppetDiscount);
+			end
+			if iBCPercent > 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_BUILDING", iBCPercent);
+			end
+			if iGAPercent ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_GOLDENAGE", iGAPercent);
+			end
+			strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_TECH_THRESHOLD_TOTAL", iTotal);
+		end
 	end
 	
 	tipControlTable.TooltipLabel:SetText( strText );
@@ -630,13 +704,27 @@ function GoldTipHandler( control )
 	end
 	
 	local iGoldPerTurnFromReligion = pPlayer:GetGoldPerTurnFromReligion();
+	-- Religion gold may be negative (e.g. GoldPerFollowingCity penalty); move it to expenses
+	local iGoldPerTurnToReligion = 0;
+	if (iGoldPerTurnFromReligion < 0) then
+		iGoldPerTurnToReligion = -iGoldPerTurnFromReligion;
+		iGoldPerTurnFromReligion = 0;
+	end
+
+	-- Economic Aid per-turn expense (Super Power V11): computed in C++ so the top bar
+	-- and this breakdown always report the same number.
+	local iEconomicAidExpense = pPlayer:GetEconomicAidExpensePerTurn();
 
 	local fTradeRouteGold = (pPlayer:GetGoldFromCitiesTimes100() - pPlayer:GetGoldFromCitiesMinusTradeRoutesTimes100()) / 100;
 	local fGoldPerTurnFromCities = pPlayer:GetGoldFromCitiesMinusTradeRoutesTimes100() / 100;
 	local fCityConnectionGold = pPlayer:GetCityConnectionGoldTimes100() / 100;
 	--local fInternationalTradeRouteGold = pPlayer:GetGoldPerTurnFromTradeRoutesTimes100() / 100;
 	local fTraitGold = pPlayer:GetGoldPerTurnFromTraits();
-	local fTotalIncome = fGoldPerTurnFromCities + iGoldPerTurnFromOtherPlayers + fCityConnectionGold + iGoldPerTurnFromReligion + fTradeRouteGold + fTraitGold;
+	local fGoldFromVassals = 0;
+	if pPlayer.GetGoldFromVassals then
+		fGoldFromVassals = pPlayer:GetGoldFromVassals();
+	end
+	local fTotalIncome = fGoldPerTurnFromCities + iGoldPerTurnFromOtherPlayers + fCityConnectionGold + iGoldPerTurnFromReligion + fTradeRouteGold + fTraitGold + fGoldFromVassals;
 	
 	if (pPlayer:IsAnarchy()) then
 		strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_ANARCHY", pPlayer:GetAnarchyNumTurns());
@@ -662,14 +750,42 @@ function GoldTipHandler( control )
 	if (iGoldPerTurnFromReligion > 0) then
 		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_FROM_RELIGION", iGoldPerTurnFromReligion);
 	end
-	
+
+	if pPlayer.GetGoldFromVassalsTable then
+		local tGoldFromVassalsTable = pPlayer:GetGoldFromVassalsTable();
+		local bFirstEntryGoldFromVassalsTable = true
+		for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+			local value = tGoldFromVassalsTable[playerID]
+			local player = Players[playerID]
+			if value ~= nil and value ~= 0 and player ~= nil then
+				if bFirstEntryGoldFromVassalsTable then
+					strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_TITLE_GOLD_FROM_VASSALS")
+					bFirstEntryGoldFromVassalsTable = false
+				end
+
+				local civName = player:GetCivilizationShortDescription()
+				strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_FROM_VASSALS", civName, value)
+			end
+		end
+	end
+	if pPlayer.GetGoldFromVassalDealsLumpSum then
+		local iVassalDealGold = pPlayer:GetGoldFromVassalDealsLumpSum();
+		if iVassalDealGold > 0 then
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_VASSAL_DEAL_GOLD", iVassalDealGold)
+		end
+	end
+
 	strText = strText .. "[/COLOR]";
 
 	local iUnitCost = pPlayer:CalculateUnitCost();
 	local iUnitSupply = pPlayer:CalculateUnitSupply();
 	local iBuildingMaintenance = pPlayer:GetBuildingGoldMaintenance();
 	local iImprovementMaintenance = pPlayer:GetImprovementGoldMaintenance();
-	local iTotalExpenses = iUnitCost + iUnitSupply + iBuildingMaintenance + iImprovementMaintenance + iGoldPerTurnToOtherPlayers;
+	local iGoldToOverlord = 0;
+	if pPlayer.GetGoldToOverlord then
+		iGoldToOverlord = pPlayer:GetGoldToOverlord();
+	end
+	local iTotalExpenses = iUnitCost + iUnitSupply + iBuildingMaintenance + iImprovementMaintenance + iGoldPerTurnToOtherPlayers + iGoldToOverlord + iEconomicAidExpense + iGoldPerTurnToReligion;
 	
 	strText = strText .. "[NEWLINE]";
 	strText = strText .. "[COLOR:255:150:150:255]";
@@ -688,6 +804,21 @@ function GoldTipHandler( control )
 	end
 	if (iGoldPerTurnToOtherPlayers > 0) then
 		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_TO_OTHERS", iGoldPerTurnToOtherPlayers);
+	end
+	if (iEconomicAidExpense > 0) then
+		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_ECONOMIC_AID", iEconomicAidExpense);
+	end
+	if (iGoldPerTurnToReligion > 0) then
+		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_TO_RELIGION", iGoldPerTurnToReligion);
+	end
+	if (iGoldToOverlord > 0) then
+		local iOverlord = pPlayer:GetOverlord();
+		if iOverlord >= 0 then
+			local pOverlord = Players[iOverlord];
+			if pOverlord ~= nil then
+				strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_TO_OVERLORD", pOverlord:GetCivilizationShortDescription(), iGoldToOverlord);
+			end
+		end
 	end
 	strText = strText .. "[/COLOR]";
 	
@@ -747,9 +878,7 @@ function HappinessTipHandler( control )
 		local iResourcesHappiness = pPlayer:GetHappinessFromResources();
 		local iExtraLuxuryHappiness = pPlayer:GetExtraHappinessPerLuxury();
 
-		local iCityHappinessRaw = pPlayer:GetHappinessFromCities();
-		local SPUnhappinessCityException = SPUnhappinessFromCitiesCount (pPlayer)
-		local iCityHappiness = iCityHappinessRaw + SPUnhappinessCityException
+		local iCityHappiness = pPlayer:GetHappinessFromCities();
 
 		local iBuildingHappiness = pPlayer:GetHappinessFromBuildings();
 		local iTradeRouteHappiness = pPlayer:GetHappinessFromTradeRoutes();
@@ -759,6 +888,7 @@ function HappinessTipHandler( control )
 		local iMinorCivHappiness = pPlayer:GetHappinessFromMinorCivs();
 		local iLeagueHappiness = pPlayer:GetHappinessFromLeagues();
 		local iFaithHappiness = pPlayer:GetHappinessFromFaith();
+		local iGoldDonationHappiness = pPlayer:GetGoldDonationHappiness();
 
 		--SP Flat Hadicap Happiness
 		local iHandicapHappiness = Game.GetHappinessFromHandicap();
@@ -803,7 +933,15 @@ function HappinessTipHandler( control )
 		strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_FROM_RESOURCES", iResourcesHappiness);
 	
 		-- Individual Resource Info
-	
+
+		-- Luxury happiness percentage modifier (Mercantile CS allies + CSUA), shown before the per-resource list
+		local iLuxHappinessMod = pPlayer:GetTotalLuxuryHappinessModifier();
+		local iLuxHappinessValue = pPlayer:GetTotalLuxuryHappinessValue();
+		if (iLuxHappinessMod > 0 and iLuxHappinessValue > 0) then
+			strText = strText .. "[NEWLINE]";
+			strText = strText .. "          " .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_LUXURY_MOD", iLuxHappinessMod, iLuxHappinessValue);
+		end
+
 		local iBaseHappinessFromResources = 0;
 		local iNumHappinessResources = 0;
 
@@ -831,8 +969,8 @@ function HappinessTipHandler( control )
 			strText = strText .. "          " .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_EXTRA_PER_RESOURCE", iExtraLuxuryHappiness, iNumHappinessResources * iExtraLuxuryHappiness);
 		end
 	
-		-- Misc Happiness from Resources
-		local iMiscHappiness = iResourcesHappiness - iBaseHappinessFromResources - iHappinessFromExtraResources - (iExtraLuxuryHappiness * iNumHappinessResources);
+		-- Misc Happiness from Resources (excluding the luxury modifier which is listed separately)
+		local iMiscHappiness = iResourcesHappiness - iBaseHappinessFromResources - iHappinessFromExtraResources - (iExtraLuxuryHappiness * iNumHappinessResources) - iLuxHappinessValue;
 		if (iMiscHappiness > 0) then
 			strText = strText .. "[NEWLINE]";
 			strText = strText .. "          +" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_OTHER_SOURCES", iMiscHappiness);
@@ -870,6 +1008,10 @@ function HappinessTipHandler( control )
 			strText = strText .. "[NEWLINE]";
 			strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_CITY_STATE_FRIENDSHIP", iMinorCivHappiness);
 		end
+		if (iGoldDonationHappiness ~= 0) then
+			strText = strText .. "[NEWLINE]";
+			strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_GOLD_DONATION", iGoldDonationHappiness);
+		end
 		if (iLeagueHappiness ~= 0) then
 			strText = strText .. "[NEWLINE]";
 			strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_LEAGUES", iLeagueHappiness);
@@ -882,11 +1024,11 @@ function HappinessTipHandler( control )
 		strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_DIFFICULTY_LEVEL", iHandicapHappiness);
 		strText = strText .. "[/COLOR]";
 
-		local iUnhappinessFromCityCount = SPUnhappinessFromCitiesCount (pPlayer)
+		local iUnhappinessFromCityCount = pPlayer:GetUnhappinessFromCorruption() / 100
 	
 		
 		-- Unhappiness
-		local iTotalUnhappiness = pPlayer:GetUnhappiness() + iUnhappinessFromCityCount
+		local iTotalUnhappiness = pPlayer:GetUnhappiness()
 		
 		
 		local iUnhappinessFromUnits = Locale.ToNumber( pPlayer:GetUnhappinessFromUnits() / 100, "#.##" );
@@ -908,7 +1050,7 @@ function HappinessTipHandler( control )
 		strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_UNHAPPINESS_TOTAL", iTotalUnhappiness);
 		strText = strText .. "[NEWLINE]";
 		
-		strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_UNHAPPINESS_CITY_COUNT", iUnhappinessFromCityCount);
+		strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_UNHAPPINESS_CORRUPTION", iUnhappinessFromCityCount);
 		
 		if (iUnhappinessFromCapturedCityCount ~= "0") then
 			strText = strText .. "[NEWLINE]";
@@ -948,6 +1090,40 @@ function HappinessTipHandler( control )
 	
 	
 	
+		--------------------------------------SP Population Unhappiness Modifiers-----------------------------
+		local function AddPopUnhappinessModRow(strText, iValue, strKey)
+			if (iValue ~= 0) then
+				local strColorStart = "";
+				local strColorEnd = "";
+				if (iValue < 0) then
+					strColorStart = "[COLOR:150:220:150:255]";
+					strColorEnd = "[/COLOR]";
+				end
+				strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. strColorStart .. Locale.ConvertTextKey(strKey, iValue) .. strColorEnd;
+			end
+			return strText;
+		end
+
+		local iPopModTrait = pPlayer:GetTraitPopUnhappinessMod();
+		local iPopModHandicap = 0;
+		local iHandicap = pPlayer:GetHandicapType();
+		if (GameInfo.HandicapInfos[iHandicap] ~= nil and GameInfo.HandicapInfos[iHandicap].PopulationUnhappinessMod ~= nil) then
+			iPopModHandicap = GameInfo.HandicapInfos[iHandicap].PopulationUnhappinessMod - 100;
+		end
+		local iPopModOverextension = pPlayer:GetDiplomaticOverextensionUnhappinessPercent();
+		local iPopModCityState = pPlayer:GetCrossContinentRouteUnhappinessReduction();
+
+		local strPopMods = "";
+		strPopMods = AddPopUnhappinessModRow(strPopMods, iPopModTrait, "TXT_KEY_TP_UNHAPPINESS_POP_MOD_TRAIT");
+		strPopMods = AddPopUnhappinessModRow(strPopMods, iPopModHandicap, "TXT_KEY_TP_UNHAPPINESS_POP_MOD_HANDICAP");
+		strPopMods = AddPopUnhappinessModRow(strPopMods, iPopModOverextension, "TXT_KEY_TP_UNHAPPINESS_POP_MOD_OVEREXTENSION");
+		strPopMods = AddPopUnhappinessModRow(strPopMods, iPopModCityState, "TXT_KEY_TP_UNHAPPINESS_POP_MOD_CITY_STATE");
+
+		if (strPopMods ~= "") then
+			strText = strText .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_TP_UNHAPPINESS_POP_MOD_TITLE") .. strPopMods;
+		end
+		--------------------------------------SP Population Unhappiness Modifiers END-----------------------------
+
 		--------------------------------------SP Additional Happiness by Extra Consumer Goods-----------------------------
 	
     	local strSPConsumerHappiness = Locale.ConvertTextKey("TXT_KEY_SP_UI_HAPPINESS_CONSUMERGOODS_BONUS")
@@ -997,7 +1173,7 @@ function GoldenAgeTipHandler( control )
 		local pTeam = Teams[pPlayer:GetTeam()];
 		local pCity = UI.GetHeadSelectedCity();
 
-		local iHappiness = pPlayer:GetExcessHappiness();
+		local iHappiness = pPlayer:GetExcessHappiness() ;
 		local iGoldAgePointFromReligion = pPlayer:GetGoldenAgePointPerTurnFromReligion();
 		local iGoldAgePointFromTraits = pPlayer:GetGoldenAgePointPerTurnFromTraits();
 		local iGoldAgePointFromCitys = pPlayer:GetGoldenAgePointPerTurnFromCitys();
@@ -1034,7 +1210,12 @@ function GoldenAgeTipHandler( control )
 		if (pPlayer:IsGoldenAgeCultureBonusDisabled()) then
 			strText = strText ..  Locale.ConvertTextKey("TXT_KEY_TP_GOLDEN_AGE_EFFECT_NO_CULTURE");
 		elseif pPlayer:GetGoldenAgeTurns() > 0 then
-			local strGoldenAgeHelp = GameInfo.Civilizations[pPlayer:GetCivilizationType()].SpecialGAHelpText or "TXT_KEY_TP_GOLDEN_AGE_EFFECT";
+			local strGoldenAgeHelp = "TXT_KEY_TP_GOLDEN_AGE_EFFECT";
+			for row in DB.Query("SELECT SpecialGAHelpText FROM Civilizations WHERE ID=" .. pPlayer:GetCivilizationType()) do
+				if row.SpecialGAHelpText ~= nil and row.SpecialGAHelpText ~= "" then
+					strGoldenAgeHelp = row.SpecialGAHelpText;
+				end
+			end
 			strText = strText ..  Locale.ConvertTextKey(strGoldenAgeHelp);	
 		end
 	end
@@ -1197,7 +1378,15 @@ function CultureTipHandler( control )
 		end
 		
 		-- Culture from Golden Age
-		local iCultureFromGoldenAge = pPlayer:GetTotalJONSCulturePerTurn() - iCultureForFree - iCultureFromCities - iCultureFromHappiness - iCultureFromMinors - iCultureFromReligion - iCultureFromTraits - iCultureFromBonusTurns;
+		local iCultureFromVassals = 0;
+		local iCultureToOverlord = 0;
+		if pPlayer.GetCultureFromVassals then
+			iCultureFromVassals = pPlayer:GetCultureFromVassals();
+		end
+		if pPlayer.GetCultureToOverlord then
+			iCultureToOverlord = pPlayer:GetCultureToOverlord();
+		end
+		local iCultureFromGoldenAge = pPlayer:GetTotalJONSCulturePerTurn() - iCultureForFree - iCultureFromCities - iCultureFromHappiness - iCultureFromMinors - iCultureFromReligion - iCultureFromTraits - iCultureFromBonusTurns - iCultureFromVassals + iCultureToOverlord;
 		if (iCultureFromGoldenAge ~= 0) then
 		
 			-- Add separator for non-initial entries
@@ -1210,6 +1399,37 @@ function CultureTipHandler( control )
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_CULTURE_FROM_GOLDEN_AGE", iCultureFromGoldenAge);
 		end
 
+		if pPlayer.GetCultureFromVassalsTable then
+			local tCultureFromVassalsTable = pPlayer:GetCultureFromVassalsTable();
+			local bFirstEntryCultureFromVassalsTable = true
+			for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+				local value = tCultureFromVassalsTable[playerID]
+				local player = Players[playerID]
+				if value ~= nil and value ~= 0 and player ~= nil then
+					if bFirstEntryCultureFromVassalsTable then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_TITLE_CULTURE_FROM_VASSALS")
+						bFirstEntryCultureFromVassalsTable = false
+					end
+
+					local civName = player:GetCivilizationShortDescription()
+					strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_CULTURE_FROM_VASSALS", civName, value)
+				end
+			end
+		end
+
+		if pPlayer.GetOverlord and pPlayer.GetCultureToOverlord then
+			local iOverlord = pPlayer:GetOverlord();
+			if iOverlord >= 0 then
+				local iTribute = pPlayer:GetCultureToOverlord();
+				if iTribute ~= 0 then
+					local pOverlord = Players[iOverlord];
+					if pOverlord ~= nil then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_CULTURE_TO_OVERLORD", pOverlord:GetCivilizationShortDescription(), iTribute);
+					end
+				end
+			end
+		end
+
 		-- Let people know that building more cities makes policies harder to get
 		if (not OptionsManager.IsNoBasicHelp()) then
 			strText = strText .. "[NEWLINE][NEWLINE]";
@@ -1220,6 +1440,36 @@ function CultureTipHandler( control )
 			else
 				strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_CULTURE_CITY_COST");
 			end
+		end
+
+		-- Policy cost breakdown: list every source and its value
+		if pPlayer.GetPolicyCostModifierBreakdown ~= nil then
+			local iTotal, iPolicies, iBuildings, iMinorCivs, iTraits, iCulturedCS, iCorruption, iUncapped, iCap = pPlayer:GetPolicyCostModifierBreakdown();
+			strText = strText .. "[NEWLINE][NEWLINE]";
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_TITLE");
+			strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_BASE", pPlayer:GetNextPolicyCost());
+			if iPolicies ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_POLICIES", iPolicies);
+			end
+			if iBuildings ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_BUILDING", iBuildings);
+			end
+			if iMinorCivs ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_MINORCIV", iMinorCivs);
+			end
+			if iTraits ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_TRAITS", iTraits);
+			end
+			if iCulturedCS ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_CULTURED_CS", iCulturedCS);
+			end
+			if iCorruption ~= 0 then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_CORRUPTION", iCorruption);
+			end
+			if iTotal ~= iUncapped then
+				strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_CAP", iCap);
+			end
+			strText = strText .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SP_TP_POLICY_COST_TOTAL", iTotal);
 		end
 	end
 	
@@ -1329,7 +1579,38 @@ function FaithTipHandler( control )
 			strText = strText .. "[NEWLINE]";
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_FAITH_FROM_RELIGION", iFaithFromReligion);
 		end
-		
+
+		if pPlayer.GetFaithFromVassalsTable then
+			local tFaithFromVassalsTable = pPlayer:GetFaithFromVassalsTable();
+			local bFirstEntryFaithFromVassalsTable = true
+			for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+				local value = tFaithFromVassalsTable[playerID]
+				local player = Players[playerID]
+				if value ~= nil and value ~= 0 and player ~= nil then
+					if bFirstEntryFaithFromVassalsTable then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_TITLE_FAITH_FROM_VASSALS")
+						bFirstEntryFaithFromVassalsTable = false
+					end
+
+					local civName = player:GetCivilizationShortDescription()
+					strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_FAITH_FROM_VASSALS", civName, value)
+				end
+			end
+		end
+
+		if pPlayer.GetOverlord and pPlayer.GetFaithToOverlord then
+			local iOverlord = pPlayer:GetOverlord();
+			if iOverlord >= 0 then
+				local iTribute = pPlayer:GetFaithToOverlord();
+				if iTribute ~= 0 then
+					local pOverlord = Players[iOverlord];
+					if pOverlord ~= nil then
+						strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_FAITH_TO_OVERLORD", pOverlord:GetCivilizationShortDescription(), iTribute);
+					end
+				end
+			end
+		end
+
 		if (iFaithFromCities ~= 0 or iFaithFromMinorCivs ~= 0 or iFaithFromReligion ~= 0) then
 			strText = strText .. "[NEWLINE]";
 		end
@@ -1555,43 +1836,3 @@ Events.SerialEventCityInfoDirty.Add(OnTopPanelDirty);
 UpdateData();
 DoInitTooltips();
 
--------------SP Unhappiness from city levels Count-------------------
-function SPUnhappinessFromCitiesCount (pPlayer)
-		local Lv1CitiesCount = pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CITY_HALL_LV1.ID)
-		local Lv2CitiesCount = pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CITY_HALL_LV2.ID)
-		local Lv3CitiesCount = pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CITY_HALL_LV3.ID)
-		local Lv4CitiesCount = pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CITY_HALL_LV4.ID)
-		local Lv5CitiesCount = pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CITY_HALL_LV5.ID)	
-
-
-		local Lv1CitiesUnhappiness = 2 * Lv1CitiesCount
-		local Lv2CitiesUnhappiness = 4 * Lv2CitiesCount
-		local Lv3CitiesUnhappiness = 6 * Lv3CitiesCount
-		local Lv4CitiesUnhappiness = 8 * Lv4CitiesCount
-		local Lv5CitiesUnhappiness = 10 * Lv5CitiesCount
-		
-		--print ("Lv1CitiesCount:"..Lv1CitiesCount)
-		--print ("Lv2CitiesCount:"..Lv2CitiesCount)
-		--print ("Lv3CitiesCount:"..Lv3CitiesCount)
-		--print ("Lv4CitiesCount:"..Lv4CitiesCount)
-		--print ("Lv5CitiesCount:"..Lv5CitiesCount)	
-			
-		local SPCitiesUnhappinessTotal = Lv1CitiesUnhappiness + Lv2CitiesUnhappiness + Lv3CitiesUnhappiness + Lv4CitiesUnhappiness + Lv5CitiesUnhappiness
-		
-		local SPCitiesUnhappinessMod = 1
-		
-		if pPlayer:HasPolicy(GameInfo.Policies["POLICY_REPRESENTATION"].ID) then
-			SPCitiesUnhappinessMod = SPCitiesUnhappinessMod - 0.5		
-		end
-		
-		if pPlayer:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_FORBIDDEN_PALACE.ID) >= 1 then
-			SPCitiesUnhappinessMod = SPCitiesUnhappinessMod - 0.5
-		end
-
-		--print ("CitiesUnhappinessTotal:"..SPCitiesUnhappinessTotal)
-		--print ("CitiesUnhappinessMod:"..SPCitiesUnhappinessMod)
-		
-		SPCitiesUnhappinessTotal = SPCitiesUnhappinessTotal * SPCitiesUnhappinessMod
-		
-		return SPCitiesUnhappinessTotal
-end		

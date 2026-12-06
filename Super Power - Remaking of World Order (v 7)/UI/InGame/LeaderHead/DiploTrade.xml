@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Anton Strenger (Firaxis Games) -->
 <Context ColorSet="Beige_Black_Alpha" FontStyle="Shadow" Font="TwCenMT14">
+	<!-- SP: Consult Diplomat / Diplomacy Bargain blocks moved to the end of this Context so they are drawn
+     on top of the leader speech frame and the two item panels (Civ5 paints later elements over earlier ones). -->
 	<Instance Name="OtherPlayerEntry">
 		<Button Anchor="C,C" Style="TradeItemButton" ID="Button" TextOffset="32,0">
 			<Label Offset="32,0" Anchor="L,C" ID="Name"/>
@@ -82,6 +84,7 @@
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="UsPocketOpenBorders"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="UsPocketDefensivePact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_RESCH_AGREEMENT" ID="UsPocketResearchAgreement"/>
+					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_NON_AGGRESSION_PACT" ID="UsPocketNonAggressionPact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="UsPocketTradeAgreement" Hidden="1"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_MARRIAGE" ID="UsPocketMarriage"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DUAL_EMPIRE_TREATY" ID="UsPocketDualEmpire"/>
@@ -130,6 +133,7 @@
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="ThemPocketOpenBorders"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="ThemPocketDefensivePact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_RESCH_AGREEMENT" ID="ThemPocketResearchAgreement"/>
+					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_NON_AGGRESSION_PACT" ID="ThemPocketNonAggressionPact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="ThemPocketTradeAgreement" Hidden="1"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_MARRIAGE" ID="ThemPocketMarriage"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DUAL_EMPIRE_TREATY" ID="ThemPocketDualEmpire"/>
@@ -191,6 +195,7 @@
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="UsTableAllowEmbassy"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="UsTableOpenBorders"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="UsTableDefensivePact"/>
+					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_NON_AGGRESSION_PACT" ID="UsTableNonAggressionPact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_MARRIAGE" ID="UsTableMarriage"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DUAL_EMPIRE_TREATY" ID="UsTableDualEmpire"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="Research agreement" ID="UsTableResearchAgreement"/>
@@ -248,6 +253,7 @@
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="ThemTableAllowEmbassy"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="ThemTableOpenBorders"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="ThemTableDefensivePact"/>
+					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_NON_AGGRESSION_PACT" ID="ThemTableNonAggressionPact"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_MARRIAGE" ID="ThemTableMarriage"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DUAL_EMPIRE_TREATY" ID="ThemTableDualEmpire"/>
 					<Button Style="TradeItemButton" Anchor="L,C" String="Research agreement" ID="ThemTableResearchAgreement"/>
@@ -288,6 +294,18 @@
 			<GridButton Style="FrameButton200" String="TXT_KEY_CANCEL_BUTTON" ID="CancelButton" Font="TwCenMT22"/>
 			<!-- Propose Button -->
 			<GridButton Style="FrameButton200" String="TXT_KEY_DIPLO_PROPOSE" ID="ProposeButton" Font="TwCenMT22"/>
+		</Stack>
+		<!-- SP: Consult Diplomat advice box (black-gold, matches the leader speech frame). Sits directly above the right-side "your items" panel. -->
+		<Grid Anchor="C,B" Offset="360,276" Size="200,140" Style="GridBlackIndent8" ID="SpyDiplomacyAdviceFrame">
+			<Grid Anchor="C,C" Size="200,140" Style="Grid9Frame"/>
+			<Stack Anchor="L,T" Offset="10,8" StackGrowth="B" Padding="4">
+				<Label WrapWidth="180" LeadingOffset="-8" Font="TwCenMT18" Hidden="1" ID="DiplomatAdviceLabel"/>
+				<Label WrapWidth="180" LeadingOffset="-8" Font="TwCenMT18" Hidden="1" ID="DiplomacyBargainLabel"/>
+			</Stack>
+		</Grid>
+		<Stack Anchor="C,B" Offset="0,308" Size="200,68" StackGrowth="Bottom" Padding="6" ID="SpyDiplomacyButtonStack">
+			<GridButton Anchor="C,C" Offset="-120,38" Style="FrameButton200" String="TXT_KEY_DIPLO_CONSULT_DIPLOMAT" ID="ConsultDiplomatButton" Font="TwCenMT22" Hidden="1"/>
+			<GridButton Anchor="C,C" Offset="120,-38" Style="FrameButton200" String="TXT_KEY_DIPLO_BARGAIN_BUTTON" ID="DiplomacyBargainButton" Font="TwCenMT22" Hidden="1"/>
 		</Stack>
 	</Grid>
 </Context>

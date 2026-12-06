@@ -357,6 +357,10 @@ function UpdateDisplay()
     						leaderButtonTooltip = AlwaysWarStr;
     					end
         				statusString = Locale.ConvertTextKey( "TXT_KEY_DIPLO_MAJOR_CIV_DIPLO_STATE_WAR" );
+					elseif (pOtherPlayer.IsVassalOf and pOtherPlayer:IsVassalOf(g_iPlayer)) then
+						statusString = Locale.ConvertTextKey( "TXT_KEY_DIPLO_MAJOR_CIV_DIPLO_STATE_VASSAL" );
+					elseif (g_pPlayer.IsVassalOf and g_pPlayer:IsVassalOf(iPlayerLoop)) then
+						statusString = Locale.ConvertTextKey( "TXT_KEY_DIPLO_MAJOR_CIV_DIPLO_STATE_OVERLORD" );
 					elseif (pOtherPlayer:IsDenouncingPlayer(g_iPlayer)) then
 						statusString = Locale.ConvertTextKey( "TXT_KEY_DIPLO_MAJOR_CIV_DIPLO_STATE_DENOUNCING" );							
 					elseif (pOtherPlayer:WasResurrectedThisTurnBy(g_iPlayer)) then
@@ -466,12 +470,23 @@ function UpdateDisplay()
                     
     				-- Show or hide war button if it's a human
     				if( not g_bAlwaysWar and not g_bAlwaysPeace and not g_bNoChangeWar and
-    				    not g_pTeam:IsAtWar( pOtherPlayer:GetTeam()) and g_pTeam:CanDeclareWar(pOtherPlayer:GetTeam()) and
+    				    not g_pTeam:IsAtWar( pOtherPlayer:GetTeam()) and
     				    g_iTeam ~= iOtherTeam ) then
+    					local iPactTurns = g_pTeam:GetNonAggressionPactTurnsLeft( iOtherTeam );
     					controlTable.WarButton:SetHide(false);
-    					
+
         				controlTable.WarButton:SetVoid1( iPlayerLoop ); -- indicates type
         				controlTable.WarButton:RegisterCallback( Mouse.eLClick, OnWarButton );
+        				if( g_pTeam:CanDeclareWar(pOtherPlayer:GetTeam()) ) then
+        					controlTable.WarButton:SetDisabled(false);
+        					controlTable.WarButton:SetToolTipString("");
+        				elseif( iPactTurns > 0 ) then
+        					-- SP: keep the button visible but explain the Non-Aggression Pact blocking it
+        					controlTable.WarButton:SetDisabled(true);
+        					controlTable.WarButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_NON_AGGRESSION_PACT_BLOCK_WAR_TT", iPactTurns ));
+        				else
+        					controlTable.WarButton:SetHide(true);
+        				end
     				else
     					controlTable.WarButton:SetHide(true);
     				end
@@ -581,7 +596,16 @@ function InitMinorCivList()
 				sTraitTip = Locale.ConvertTextKey( "TXT_KEY_CITY_STATE_RELIGIOUS_ADJECTIVE" )
         	end
 			local iFriendshipWithUs = pOtherPlayer:GetMinorCivFriendshipWithMajor(g_iPlayer)
-			if iFriendshipWithUs ~= 0 then sTraitTip = sTraitTip .. "(" .. iFriendshipWithUs .. ")" end
+			local iAidPoints = 0
+			-- Aid points are suspended during a war with this city-state (economic aid is
+			-- auto-terminated on war), so do not advertise them in the war-time row either.
+			if (pOtherPlayer.GetEconomicAidPoints ~= nil
+				and not Teams[Game.GetActiveTeam()]:IsAtWar(pOtherPlayer:GetTeam())) then
+				iAidPoints = pOtherPlayer:GetEconomicAidPoints(g_iPlayer)
+			end
+			if iFriendshipWithUs ~= 0 or iAidPoints ~= 0 then
+				sTraitTip = sTraitTip .. "(" .. iFriendshipWithUs .. "[ICON_INFLUENCE]|" .. iAidPoints .. "[ICON_AID_POINT])"
+			end
 			controlTable.MinorType:SetText(sTraitTip);
 
 			civInfo = GameInfo.Civilizations[pOtherPlayer:GetCivilizationType()];
@@ -665,9 +689,9 @@ end
 function OnQuestIconClicked( PlayerID )
 	local pMinor = Players[PlayerID];
 	if (pMinor) then
-		if (pMinor:IsMinorCivDisplayedQuestForPlayer(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
-			local iQuestData1 = pMinor:GetQuestData1(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
-			local iQuestData2 = pMinor:GetQuestData2(g_iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
+		if (pMinor:IsMinorCivDisplayedQuestForPlayer(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
+			local iQuestData1 = pMinor:GetQuestData1(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
+			local iQuestData2 = pMinor:GetQuestData2(g_iPlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
 			local pPlot = Map.GetPlot(iQuestData1, iQuestData2);
 			if (pPlot) then
 				UI.LookAt(pPlot, 0);

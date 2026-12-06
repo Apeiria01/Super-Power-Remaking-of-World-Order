@@ -310,6 +310,10 @@
 			<Set Value="1"/>
 		</Update>
 		<Update>
+			<Where Name="EVENTS_INTERNATIONAL_IMMIGRATION"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
 			<Where Name="IMPROVEMENTS_YIELD_CHANGE_PER_UNIT"/>
 			<Set Value="1"/>
 		</Update>
@@ -391,8 +395,56 @@
 			<Set Value="1"/>
 		</Update>
 		<Update>
+			<Where Name="GLOBAL_BREAK_CIVILIAN_EXPANSION_BLOCK"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
 			<Where Name="GLOBAL_CS_GIFTS"/>
 			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_UNIQUE_CITYSTATE"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_CITYSTATE_BASIC"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_BUILDING_CLASS_COUNT_ALL_TYPES"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_SPECIALIST_AI_BY_TYPE"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_CITIZEN_REALLOC_PLANNED"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="LUXURY_ERA_DECAY"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_FAITH_BELIEF_PURCHASE_COST"/>
+			<Set Value="2500"/>
+		</Update>
+		<Update>
+			<Where Name="SP_PANTHEON_BELIEF_PURCHASE_BASE_COST"/>
+			<Set Value="500"/>
+		</Update>
+		<Update>
+			<Where Name="SP_AID_POINT_HASTEN_CONGRESS_TURNS"/>
+			<Set Value="3"/>
+		</Update>
+		<Update>
+			<Where Name="SP_BULLY_TREASURY_SHARE_PERCENT"/>
+			<Set Value="25"/>
+		</Update>
+		<Update>
+			<Where Name="SP_RELIGION_PRESSURE_SELF_FOUNDER_MOD"/>
+			<Set Value="33"/>
 		</Update>
 	</CustomModOptions>
 
@@ -419,6 +471,11 @@
 			<Where Name="SP_FASTER_AI"/>
 			<Set Value="1"/>
 		</Update>
+<!-- AI_PERF performance logging (0=off, 1=on). When enabled, writes per-AI-function timing to logs/ -->
+		<Update>
+			<Where Name="GLOBAL_AI_PERF_LOGGING"/>
+			<Set Value="0"/>
+		</Update>
 		
 	<!--********************************* Passable Forts *****************************-->
 		<Update>
@@ -429,6 +486,11 @@
 			<Where Name="GLOBAL_PASSABLE_FORTS_ANY"/>
 			<Set Value="0"/>
 			<!-- Default is OFF -->
+		</Update>
+	<!--*********************Faith Keep ********************* -->
+		<Update>
+			<Where Name="RELIGION_KEEP_PROPHET_OVERFLOW"/>
+			<Set Value="1"/>
 		</Update>
 	</CustomModOptions>
 

@@ -53,9 +53,9 @@ function GetCivStateQuestString(plot, bShortVersion)
 		if( pOtherPlayer:IsMinorCiv() and iActiveTeam ~= iOtherTeam and pOtherPlayer:IsAlive() and pTeam:IsHasMet( iOtherTeam ) ) then
 			
 			-- Does the player have a quest to kill a barb camp here?
-			if (pOtherPlayer:IsMinorCivDisplayedQuestForPlayer(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
-				local iQuestData1 = pOtherPlayer:GetQuestData1(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
-				local iQuestData2 = pOtherPlayer:GetQuestData2(iActivePlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP);
+			if (pOtherPlayer:IsMinorCivDisplayedQuestForPlayer(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP)) then
+				local iQuestData1 = pOtherPlayer:GetQuestData1(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
+				local iQuestData2 = pOtherPlayer:GetQuestData2(iActivePlayer, GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP);
 				if (iQuestData1 == plot:GetX() and iQuestData2 == plot:GetY()) then
 					if (bShortVersion) then
 						resultStr =  "[COLOR_POSITIVE_TEXT]" .. Memoize_LocaleLookup("TXT_KEY_CITY_STATE_BARB_QUEST_SHORT") .. "[ENDCOLOR]";

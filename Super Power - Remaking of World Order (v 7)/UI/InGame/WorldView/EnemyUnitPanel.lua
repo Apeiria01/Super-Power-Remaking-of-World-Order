@@ -186,11 +186,19 @@ end
 --------------------------------------------------------------------------------
 -- Refresh City stats
 --------------------------------------------------------------------------------
-function UpdateCityStats(pCity)
+function UpdateCityStats(pCity, pMyUnit)
 
 	-- Strength
 	local hp = pCity:GetMaxHitPoints()
-	local strength = math.floor(pCity:GetStrengthValue() / 100);
+	-- Sidon UA: show the city strength as seen by the attacker (part of its building defense is bypassed)
+	local iIgnoreBuildingDefense = 0;
+	if (pMyUnit ~= nil) then
+		local pAttacker = Players[pMyUnit:GetOwner()];
+		if (pAttacker ~= nil) then
+			iIgnoreBuildingDefense = pAttacker:GetCSUACityAttackIgnoreBuildingDefensePercent();
+		end
+	end
+	local strength = math.floor(pCity:GetStrengthValue(false, iIgnoreBuildingDefense) / 100);
 	local maxhp = pCity:GetMaxHitPoints();
 	local currenthp =pCity:GetMaxHitPoints() - pCity:GetDamage();
 	
@@ -311,6 +319,27 @@ function GetFormattedText(strLocalizedText, iValue, bForMe, bPercent, strOptiona
 end
 
 --------------------------------------------------------------------------------
+-- Hanoi CS UA helper: scale a fixed-damage value by the owning unit's inside-borders scale.
+-- Mirrors the DLL's integer division (value * scale / 100, truncating toward zero) so the preview
+-- matches the real combat result. Returns the value unchanged when there is nothing to scale.
+--------------------------------------------------------------------------------
+function GetCSUAScaledFixedDamage(pUnit, pPlot, iValue)
+	if iValue == 0 or pUnit == nil or pPlot == nil then
+		return iValue
+	end
+	local iScale = pUnit:GetCSUAFixedDamageScale(pPlot)
+	if iScale == 100 then
+		return iValue
+	end
+	local iResult = iValue * iScale / 100
+	if iResult >= 0 then
+		return math.floor(iResult)
+	else
+		return math.ceil(iResult)
+	end
+end
+
+--------------------------------------------------------------------------------
 -- Refresh Combat Odds
 --------------------------------------------------------------------------------
 function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
@@ -341,7 +370,7 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 		local pToPlot = pCity:Plot();
 
 		-- Ranged Unit
-		if (pMyUnit:IsRangedSupportFire() == false and pMyUnit:GetBaseRangedCombatStrength() > 0 and melee == false) then --Modified
+		if (pMyUnit:IsRangedSupportFire() == false and pMyUnit:Range() > 0 and pMyUnit:GetBaseRangedCombatStrength() > 0 and melee == false) then --Modified
 			iMyStrength = pMyUnit:GetMaxRangedCombatStrength(nil, pCity, true, true);
 			bRanged = true;
 
@@ -350,7 +379,12 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 			iMyStrength = pMyUnit:GetMaxAttackStrength(pFromPlot, pToPlot, nil);
 		end
 
-		iTheirStrength = pCity:GetStrengthValue();
+		-- Sidon UA: the attacking player's units bypass part of the city's building defense
+		local iIgnoreBuildingDefense = 0;
+		if (pMyPlayer ~= nil) then
+			iIgnoreBuildingDefense = pMyPlayer:GetCSUACityAttackIgnoreBuildingDefensePercent();
+		end
+		iTheirStrength = pCity:GetStrengthValue(false, iIgnoreBuildingDefense);
 
 		if (iMyStrength > 0) then
 
@@ -386,7 +420,7 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 			end
 
 			--Fixed damage increase
-			iMyDamageInflicted = iMyDamageInflicted + pMyUnit:GetDamageFixValueToCity(pCity)
+			iMyDamageInflicted = iMyDamageInflicted + GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetDamageFixValueToCity(pCity))
 
 			--Forced damage reduction
 			if pCity:GetChangeDamageValue() ~= 0 then
@@ -396,16 +430,37 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				end
             end
 
-			if pMyUnit:GetForcedDamageValue() > 0 then
-				iTheirDamageInflicted = pMyUnit:GetForcedDamageValue()
+			-- CityState UA (Tyre): cities matching the UA take a percent less damage. The DLL applies this
+			-- inside CvCity::changeDamage, after the flat adjustments above, so mirror that order here.
+			-- math.floor matches the DLL's integer division (Lua's / is float division and would leak a
+			-- fractional damage value into the number shown and into the health bar preview).
+			local iCSUADamageReduction = pCity:GetCSUADamageReductionPercent()
+			if iCSUADamageReduction > 0 and iMyDamageInflicted > 0 then
+				iMyDamageInflicted = math.floor(iMyDamageInflicted * (100 - iCSUADamageReduction) / 100)
+				if iMyDamageInflicted < 1 then
+					iMyDamageInflicted = 1
+				end
 			end
 
-			if pMyUnit:GetChangeDamageValue() ~= 0 then
-				iTheirDamageInflicted= iTheirDamageInflicted + pMyUnit:GetChangeDamageValue()
+			local iMyForcedDamage = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetForcedDamageValue())
+			if iMyForcedDamage > 0 then
+				iTheirDamageInflicted = iMyForcedDamage
+			end
+
+			local iMyChangeDamage = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetChangeDamageValue())
+			if iMyChangeDamage ~= 0 then
+				iTheirDamageInflicted= iTheirDamageInflicted + iMyChangeDamage
 				if iTheirDamageInflicted < 0 then
 					iTheirDamageInflicted = 0
 				end
             end
+
+			-- Milan CS UA: mirror the DLL's damage-taken scale so the unit's predicted damage taken from
+			-- the city matches the real resolution (the city itself is never protected by this effect).
+			local iMilanUnitScale = pMyUnit:GetCSUADamageTakenScale(nil, pCity)
+			if iMilanUnitScale ~= 100 then
+				iTheirDamageInflicted = math.floor(iTheirDamageInflicted * iMilanUnitScale / 100)
+			end
 
 			-- City's max HP
 			local maxCityHitPoints = pCity:GetMaxHitPoints();
@@ -493,17 +548,33 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				controlTable.Value:SetText(ChangeDamageValue .. " :[COLOR_CYAN]".. "[ENDCOLOR]");
             end
 
+			-- CityState UA damage reduction (Tyre): the percent this city shrugs off before damage lands
+			if iCSUADamageReduction > 0 then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_SP");
+				controlTable.Text:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_TT_SP"));
+				controlTable.Value:SetText("[COLOR_CYAN]-" .. iCSUADamageReduction .. "%[ENDCOLOR]");
+            end
+
+			-- Milan CS UA: show the damage-taken reduction granted by the city-state ability
+			if iMilanUnitScale ~= 100 then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP");
+				controlTable.Text:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_TT_SP"));
+				controlTable.Value:SetText("[COLOR_CYAN]-" .. (100 - iMilanUnitScale) .. "%[ENDCOLOR]");
+			end
+
 			-- Their Strength
 			Controls.TheirStrengthValue:SetText(Locale.ToNumber(iTheirStrength / 100, "#.##"));
 
-			local UnitFixDamageValue = pMyUnit:GetDamageFixValueToCity(pCity)
+			local UnitFixDamageValue = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetDamageFixValueToCity(pCity))
             if UnitFixDamageValue ~= 0 then
                 controlTable = g_MyCombatDataIM:GetInstance();
                 controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FIXVALUE_SP");
                 controlTable.Value:SetText(": [COLOR_CYAN]".. UnitFixDamageValue .. "[ENDCOLOR]");
             end
 
-			local UnitChangeDamageValue = pMyUnit:GetChangeDamageValue()
+			local UnitChangeDamageValue = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetChangeDamageValue())
             if UnitChangeDamageValue ~= 0 and pMyUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
                 controlTable = g_MyCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CHANGE_DAMAGEVALUE_SUPPORT_SP");
@@ -546,11 +617,58 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_EXCESS_HAPINESS_MODIFIER");
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 			end
+			--Different Religion Bonus (Attack)
+			iModifier = pMyUnit:GetDifferentReligionAttackModifier();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DIFFERENT_RELIGION_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			--Golden Age Turn Bonus (Attack)
+			iModifier = pMyUnit:GetGoldenAgeTurnAttackModifier();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLDEN_AGE_TURN_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			--Follower Count Bonus
+			iModifier = pMyUnit:GetFollowerCountCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWER_COUNT_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			--Following City Count Bonus
+			iModifier = pMyUnit:GetFollowingCityCountCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWING_CITY_COUNT_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
 			-- Nearby Unit Promotion modifier
 			iModifier = pMyUnit:GetNearbyUnitPromotionBonus()
 			if (iModifier ~= 0) then
 				controlTable = g_MyCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			--Gold/Culture/Faith Bonus
+			iModifier = pMyUnit:GetGoldAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLD_ATTACK_BONUS");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			iModifier = pMyUnit:GetCultureAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CULTURE_ATTACK_BONUS");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			iModifier = pMyUnit:GetFaithAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FAITH_ATTACK_BONUS");
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 			end
 
@@ -712,6 +830,14 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 			if (iModifier ~= 0) then
 				controlTable = g_MyCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_STRATEGIC_ENVIRONMENT_COMBAT_MOD");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
+			end
+
+			-- City-State ally bonus: every CSUA combat strength modifier (tech difference + inside-borders)
+			iModifier = pMyUnit:GetCSUACombatModifier(nil, pToPlot);
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
 				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
 			end
 
@@ -929,6 +1055,767 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 	Controls.DetailsGrid:ReprocessAnchoring();
 end
 
+--------------------------------------------------------------------------------
+-- Combat strength ATTACK modifiers, shared by every preview that prices an attacker.
+-- Extracted from the "BONUSES MY UNIT GETS" block so an air sweep can also list the
+-- interceptor's attacking stack (an interceptor fights with its ranged attack strength).
+-- pCombatDataIM selects which of the two columns the entries are appended to.
+--------------------------------------------------------------------------------
+function AddAttackStrengthBonusEntries(pAttacker, pDefender, pTargetPlot, pCombatDataIM, bForMe, bRanged)
+
+	local iAttackerPlayer = pAttacker:GetOwner();
+	local iDefenderPlayer = pDefender:GetOwner();
+	local pAttackerPlayer = Players[iAttackerPlayer];
+	local pDefenderPlayer = Players[iDefenderPlayer];
+	local strText;
+	local controlTable;
+	local iModifier;
+
+			if (not bRanged) then
+
+				-- Crossing a River
+				if (not pAttacker:IsRiverCrossingNoPenalty()) then
+					if (pAttacker:GetPlot():IsRiverCrossingToPlot(pTargetPlot)) then
+						iModifier = GameDefines["RIVER_ATTACK_MODIFIER"];
+
+						if (iModifier ~= 0) then
+							controlTable = pCombatDataIM:GetInstance();
+							controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_OVER_RIVER");
+							controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+						end
+					end
+				end
+
+				-- Amphibious landing
+				if (not pAttacker:IsAmphib()) then
+					if (not pTargetPlot:IsWater() and pAttacker:GetPlot():IsWater() and pAttacker:GetDomainType() == DomainTypes.DOMAIN_LAND) then
+						iModifier = GameDefines["AMPHIB_ATTACK_MODIFIER"];
+
+						if (iModifier ~= 0) then
+							controlTable = pCombatDataIM:GetInstance();
+							controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_AMPHIBIOUS_ATTACK");
+							controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+						end
+					end
+				end
+
+			end
+
+			-- Great General bonus
+			if (pAttacker:IsNearGreatGeneral()) then
+				iModifier = pAttackerPlayer:GetGreatGeneralCombatBonus();
+				iModifier = iModifier + pAttackerPlayer:GetTraitGreatGeneralExtraBonus();
+				controlTable = pCombatDataIM:GetInstance();
+				if (pAttacker:GetDomainType() == DomainTypes.DOMAIN_LAND) then
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GG_NEAR");
+				else
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GA_NEAR");
+				end
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+
+				-- Ignores Great General penalty
+				if (pAttacker:IsIgnoreGreatGeneralBenefit()) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_IGG");
+					controlTable.Value:SetText(GetFormattedText(strText, -iModifier, bForMe, true));
+				end
+			end
+
+			-- Great General stacked bonus
+			if (pAttacker:GetGreatGeneralCombatModifier() ~= 0 and pAttacker:IsStackedGreatGeneral()) then
+				iModifier = pAttacker:GetGreatGeneralCombatModifier();
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GG_STACKED");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Reverse Great General modifier
+			if (pAttacker:GetReverseGreatGeneralModifier() ~= 0) then
+				iModifier = pAttacker:GetReverseGreatGeneralModifier();
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_REVERSE_GG_NEAR");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Nearby improvement modifier
+			if (pAttacker:GetNearbyImprovementModifier() ~= 0) then
+				iModifier = pAttacker:GetNearbyImprovementModifier();
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_IMPROVEMENT_NEAR");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Damaged unit
+			iModifier = pAttacker:GetDamageCombatModifier();
+			if (iModifier ~= 0 ) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_UNITCOMBAT_DAMAGE_MODIFIER_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			-- Policy Attack bonus
+			local iTurns = pAttackerPlayer:GetAttackBonusTurns();
+			if (iTurns > 0) then
+				iModifier = GameDefines["POLICY_ATTACK_BONUS_MOD"];
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_POLICY_ATTACK_BONUS", iTurns);
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Flanking bonus
+			if (not bRanged) then
+				local iNumAdjacentFriends = pDefender:GetNumEnemyUnitsAdjacent(pAttacker);
+				if (iNumAdjacentFriends > 0) then
+					iModifier = iNumAdjacentFriends * GameDefines["BONUS_PER_ADJACENT_FRIEND"];
+
+					local iFlankModifier = pAttacker:FlankAttackModifier();
+					if (iFlankModifier ~= 0) then
+						iModifier = iModifier * (100 + iFlankModifier) / 100;
+					end
+
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FLANKING_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- Extra Combat Percent
+			iModifier = pAttacker:GetExtraCombatPercent();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EXTRA_PERCENT");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+			-- Extra Combat Percent From Building
+			iModifier = pAttacker:GetCombatModifierFromBuilding();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_STRATEGIC_ENVIRONMENT_COMBAT_MOD");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- City-State ally bonus: every CSUA combat strength modifier (tech difference + inside-borders)
+			iModifier = pAttacker:GetCSUACombatModifier(pDefender, pTargetPlot);
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Bonus for fighting in one's lands
+			if (pTargetPlot:IsFriendlyTerritory(iAttackerPlayer)) then
+
+				-- General combat mod
+				iModifier = pAttacker:GetFriendlyLandsModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FIGHT_AT_HOME_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				-- Attack mod
+				iModifier = pAttacker:GetFriendlyLandsAttackModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_IN_FRIEND_LANDS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				iModifier = pAttackerPlayer:GetFoundedReligionFriendlyCityCombatMod(pTargetPlot);
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FRIENDLY_CITY_BELIEF_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- CombatBonusVsHigherTech
+			if (pTargetPlot:GetOwner() == iAttackerPlayer) then
+				iModifier = pAttackerPlayer:GetCombatBonusVsHigherTech();
+
+				if (iModifier ~= 0 and pDefender:IsHigherTechThan(pAttacker:GetUnitType())) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_TRAIT_LOW_TECH_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- Away From Capital Combat Modifier
+			if (pAttackerPlayer:GetAwayFromCapitalCombatModifier() >0) then
+				iModifier = pAttackerPlayer:GetAwayFromCapitalCombatModifier();
+				local AFCmax = pAttackerPlayer:GetAwayFromCapitalCombatModifierMax();
+				local pCapital = pAttackerPlayer:GetCapitalCity();
+				if (pCapital ~= nil) then
+					local plotDistance = Map.PlotDistance(pAttacker:GetX(), pAttacker:GetY(), pCapital:GetX(), pCapital:GetY())
+					iModifier = iModifier * plotDistance
+					if (iModifier > AFCmax) then
+						iModifier = AFCmax
+					end
+					if (iModifier ~= 0) then
+						controlTable = pCombatDataIM:GetInstance();
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_AFC_COMBAT_BONUS");
+						controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+					end
+				end
+			end
+
+			-- CombatBonusVsLargerCiv
+			iModifier = pAttackerPlayer:GetCombatBonusVsLargerCiv();
+			if (iModifier ~= 0 and pDefender:IsLargerCivThan(pAttacker)) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_TRAIT_SMALL_SIZE_BONUS");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- CapitalDefenseModifier
+			iModifier = pAttacker:CapitalDefenseModifier();
+			if (iModifier > 0) then
+
+				-- Compute distance to capital
+				local pCapital = pAttackerPlayer:GetCapitalCity();
+
+				if (pCapital ~= nil) then
+
+					local plotDistance = Map.PlotDistance(pCapital:GetX(), pCapital:GetY(), pTargetPlot:GetX(), pTargetPlot:GetY());
+					iModifier = iModifier + (plotDistance * pAttacker:CapitalDefenseFalloff());
+
+					if (iModifier > 0) then
+						controlTable = pCombatDataIM:GetInstance();
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CAPITAL_DEFENSE_BONUS");
+						controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+					end
+				end
+			end
+
+			-- Bonus for fighting outside one's lands
+			if (not pTargetPlot:IsFriendlyTerritory(iAttackerPlayer)) then
+
+				-- General combat mod
+				iModifier = pAttacker:GetOutsideFriendlyLandsModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OUTSIDE_HOME_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				iModifier = pAttackerPlayer:GetFoundedReligionEnemyCityCombatMod(pTargetPlot);
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ENEMY_CITY_BELIEF_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			--Bonus from Death Unit
+			iModifier = pAttacker:GetAttackBonusFromDeathUnit();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DEATH_ATTACK_MODIFIER" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Bonus from World Congress
+			iModifier = pAttacker:GetAttackModifierFromWorldCongress();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_WORLD_CONGRESS_MODIFIER" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			-- Empire Unhappy
+			iModifier = pAttacker:GetUnhappinessCombatPenalty();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				if (pAttackerPlayer:IsEmpireVeryUnhappy()) then
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EMPIRE_VERY_UNHAPPY_PENALTY");
+				else
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EMPIRE_UNHAPPY_PENALTY");
+				end
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Lack Strategic Resources
+			iModifier = pAttacker:GetStrategicResourceCombatPenalty();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_STRATEGIC_RESOURCE");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- Adjacent Modifier
+			iModifier = pAttacker:GetAdjacentModifier();
+			if (iModifier ~= 0) then
+				local bCombatUnit = true;
+				if (pAttacker:IsFriendlyUnitAdjacent(bCombatUnit)) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ADJACENT_FRIEND_UNIT_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- Attack Modifier
+			iModifier = pAttacker:GetAttackModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_MOD_BONUS");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+			--Melee Attack Bouns
+			if (not bRanged) then
+				iModifier = pAttacker:GetMeleeAttackModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_MELEE");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			iModifier = pAttackerPlayer:GetTraitCityStateFriendshipModifier() + pAttacker:GetAllyCityStateCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CITY_STATE_FRENDSHIP");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+			--Extra Resouce and Happiness Bonus
+			iModifier = pAttacker:GetResourceCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RESOURCE_MODIFIER");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+			iModifier = pAttacker:GetHappinessCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EXCESS_HAPINESS_MODIFIER");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+			--Different Religion Bonus (Attack)
+			iModifier = pAttacker:GetDifferentReligionAttackModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DIFFERENT_RELIGION_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			--Golden Age Turn Bonus (Attack)
+			iModifier = pAttacker:GetGoldenAgeTurnAttackModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLDEN_AGE_TURN_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			--Follower Count Bonus
+			iModifier = pAttacker:GetFollowerCountCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWER_COUNT_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			--Following City Count Bonus
+			iModifier = pAttacker:GetFollowingCityCountCombatModifier();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWING_CITY_COUNT_MODIFIER");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			-- Nearby Unit Promotion modifier
+			iModifier = pAttacker:GetNearbyUnitPromotionBonus()
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			--Gold/Culture/Faith Bonus
+			iModifier = pAttacker:GetGoldAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLD_ATTACK_BONUS");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			iModifier = pAttacker:GetCultureAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CULTURE_ATTACK_BONUS");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			iModifier = pAttacker:GetFaithAttackBonus();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FAITH_ATTACK_BONUS");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			-- Multiple Attack Bonus
+			iModifier = pAttacker:GetMultiAttackBonus(pDefender);
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_MULTI_ATTACK_BONUS_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Num Of Origin City
+			iModifier = pAttacker:GetNumOriginalCapitalAttackMod();
+			if (iModifier ~= 0 and pAttackerPlayer:GetNumOriginalCapital() > 1) then
+				local inum = pAttackerPlayer:GetNumOriginalCapital() - 1
+				if inum > GameDefines["ORIGINAL_CAPITAL_MODMAX"] then
+					inum = GameDefines["ORIGINAL_CAPITAL_MODMAX"]
+				end
+				iModifier = pAttacker:GetNumOriginalCapitalAttackMod() * inum
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_PLAYER_ORIGINAL_CAPITAL_BONUS_SP");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			--Height Bonus
+			iModifier = pAttacker:GetTotalHeightMod(pTargetPlot);
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_HEIGHT");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			--Ranged Suppression
+			iModifier = pAttacker:GetUnitRangeSuppressModifier(pDefender);
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGE_SUPPRESS");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			--Same Continent Bonus
+			iModifier = pAttacker:GetOnCapitalLandAttackMod();
+			if pAttackerPlayer:GetCapitalCity()~=nil then
+				local pCapitalPlot = Map.GetPlot(pAttackerPlayer:GetCapitalCity():GetX(),pAttackerPlayer:GetCapitalCity():GetY())
+				local pCapitalArea = pCapitalPlot:GetArea() 
+				local pArea = pAttacker:GetPlot():GetArea()	
+				if (iModifier ~= 0 and  pArea == pCapitalArea) then
+					controlTable = pCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_SAME_CONTINENT_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+		  	end
+		  	--Other Continent Bonus
+			iModifier = pAttacker:GetOutsideCapitalLandAttackMod();
+			if pAttackerPlayer:GetCapitalCity()~=nil then
+				local pCapitalPlot = Map.GetPlot(pAttackerPlayer:GetCapitalCity():GetX(),pAttackerPlayer:GetCapitalCity():GetY())
+				local pCapitalArea = pCapitalPlot:GetArea() 
+				local pArea = pAttacker:GetPlot():GetArea()	
+				if (iModifier ~= 0 and  pArea ~= pCapitalArea) then
+					controlTable = pCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OTHER_CONTINENT_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+		  	end
+
+			--Residual Movement Bonus
+			iModifier = pAttacker:MoveLfetAttackMod();
+			if (iModifier ~= 0 and pAttacker:MovesLeft()>0) then
+				iModifier = pAttacker:MoveLfetAttackMod()* pAttacker:MovesLeft() / GameDefines["MOVE_DENOMINATOR"]
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_MOVES_LEFT_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Used Movement Bonus
+			iModifier = pAttacker:MoveUsedAttackMod();
+			if (iModifier ~= 0 and  (pAttacker:MaxMoves() > pAttacker:MovesLeft())) then
+				iModifier = pAttacker:MoveUsedAttackMod()* (pAttacker:MaxMoves() - pAttacker:MovesLeft())/ GameDefines["MOVE_DENOMINATOR"]
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_MOVES_USED_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Num of GreatWorks Bonus
+			iModifier = pAttacker:GetNumWorkAttackMod();
+			if (iModifier ~= 0 and  pAttackerPlayer:GetNumGreatWorks()>0) then
+				iModifier =pAttacker:GetNumWorkAttackMod()*pAttackerPlayer:GetNumGreatWorks()
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_GREATWORK_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Near num of Enemy Bonus
+			iModifier = pAttacker:GetNearNumEnemyAttackMod();
+			local bonus = pAttacker:GetNumEnemyAdjacent()
+			iModifier =iModifier*bonus
+			if (iModifier ~= 0 ) then		    	
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NUM_ENARBYENEMY_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+							
+			--Current HitPoint Bonus
+			iModifier = pAttacker:GetCurrentHitPointAttackMod();
+			local Hitbonus = pAttacker:GetMaxHitPoints()-pAttacker:GetCurrHitPoints()
+			if pAttacker:GetMaxHitPoints()-pAttacker:GetCurrHitPoints()>100 then
+				Hitbonus =100
+			end
+			if (iModifier ~= 0 and Hitbonus~=0 ) then
+				iModifier =pAttacker:GetCurrentHitPointAttackMod()*Hitbonus	
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_LEFT_HITPOINT_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Num of Wonder Bonus
+			iModifier = pAttacker:GetNumWonderAttackMod();
+			if (iModifier ~= 0 and  pAttackerPlayer:GetNumWorldWonders()>0) then
+				iModifier =pAttacker:GetNumWonderAttackMod()*pAttackerPlayer:GetNumWorldWonders()
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_WORLDWONDER_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Num of Spy Bonus
+			iModifier = pAttacker:GetNumSpyAttackMod();
+			if (iModifier ~= 0 and  pAttackerPlayer:GetNumSpies()>0) then
+				iModifier =pAttacker:GetNumSpyAttackMod()*pAttackerPlayer:GetNumSpies()
+				controlTable = pCombatDataIM:GetInstance();		
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_SPY_BONUS_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			--Num Spy Bonus
+			iModifier = pAttacker:GetNumSpyStayAttackMod();
+			if (iModifier ~= 0 and Teams[pAttacker:GetTeam()]:HasSpyAtTeam(pDefender:GetTeam()) ) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_ATTACK_BUFF_SPY_SP");
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+
+			-- UnitClassModifier
+			iModifier = pAttacker:GetUnitClassModifier(pDefender:GetUnitClassType());
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				local unitClassType = Locale.ConvertTextKey(GameInfo.UnitClasses[pDefender:GetUnitClassType()].Description);
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- UnitClassAttackModifier
+			iModifier = pAttacker:UnitClassAttackModifier(pDefender:GetUnitClassType());
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				local unitClassType = Locale.ConvertTextKey(GameInfo.UnitClasses[pDefender:GetUnitClassType()].Description);
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- UnitCombatModifier
+			if (pDefender:GetUnitCombatType() ~= -1) then
+				iModifier = pAttacker:UnitCombatModifier(pDefender:GetUnitCombatType());
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					local unitClassType = Locale.ConvertTextKey(GameInfo.UnitCombatInfos[pDefender:GetUnitCombatType()].Description);
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- DomainModifier
+			iModifier = pAttacker:DomainModifier(pDefender:GetDomainType());
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_DOMAIN");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- DomainAttack
+			iModifier = pAttacker:DomainAttack(pDefender:GetDomainType());
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_VS_DOMAIN_SP");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			-- attackFortifiedMod
+			if (pDefender:GetFortifyTurns() > 0) then
+				iModifier = pAttacker:AttackFortifiedModifier();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_FORT_UNITS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- AttackWoundedMod
+			if (pDefender:GetDamage() > 0) then
+				iModifier = pAttacker:AttackWoundedModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_ATTACK_WOUND_UNITS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				iModifier = pAttacker:GetExtraWoundedMod();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_WOUND_UNITS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			else
+				iModifier = pAttacker:AttackFullyHealedModifier();
+
+				if (iModifier ~= 0)  then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_FULLY_HEALED_UNITS_SP" );
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+				end
+			end
+			--Above or Below 50% HP Bonus
+			if (pDefender:GetDamage() < (pDefender:GetMaxHitPoints() / 2)) then
+				iModifier = pAttacker:AttackAbove50Modifier();
+
+				if (iModifier ~= 0 ) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_MORE_50_HP_UNITS_SP" );
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );	
+				end
+			else
+				iModifier = pAttacker:AttackBelow50Modifier();
+
+				if (iModifier ~= 0 ) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_LESS_50_HP_UNITS_SP" );
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+				end
+			end
+
+			-- HillsAttackModifier
+			if (pTargetPlot:IsHills()) then
+				iModifier = pAttacker:HillsAttackModifier();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_HILL_ATTACK_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			if (pTargetPlot:IsOpenGround()) then
+
+				-- OpenAttackModifier
+				iModifier = pAttacker:OpenAttackModifier();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OPEN_TERRAIN_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				-- OpenRangedAttackModifier
+				iModifier = pAttacker:OpenRangedAttackModifier();
+
+				if (iModifier ~= 0 and bRanged) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OPEN_TERRAIN_RANGE_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			if (pTargetPlot:IsRoughGround()) then
+
+				-- RoughAttackModifier
+				iModifier = pAttacker:RoughAttackModifier();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ROUGH_TERRAIN_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				-- RoughRangedAttackModifier
+				iModifier = pAttacker:RoughRangedAttackModifier();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ROUGH_TERRAIN_RANGED_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			if (bRanged) then
+				iModifier = pAttacker:GetRangedAttackModifier();
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGED_ATTACK_MODIFIER");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+
+				-- Ranged Flanking bonus
+				local iNumEnemy = pDefender:GetNumEnemyUnitsAdjacent(pAttacker);
+				if (iNumEnemy > 0) then
+					iModifier = iNumEnemy * (GameDefines["BONUS_PER_ADJACENT_FRIEND_RANGED"] + pAttacker:RangedFlankAttackModifier());
+					local iFlankModifierRanged = pAttacker:RangedFlankAttackModifierPercent();
+					if (iModifier ~= 0 and iFlankModifierRanged >= 0) then
+						iModifier = iModifier * (100 + iFlankModifierRanged) / 100;
+						controlTable = pCombatDataIM:GetInstance();
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGED_ATTACK_FLANK_MODIFIER_SP");
+						controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+					end
+				end
+			end
+
+			if (pTargetPlot:GetFeatureType() ~= -1) then
+
+				-- FeatureAttackModifier
+				iModifier = pAttacker:FeatureAttackModifier(pTargetPlot:GetFeatureType());
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					local featureTypeBonus = Locale.ConvertTextKey(GameInfo.Features[pTargetPlot:GetFeatureType()].Description);
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", featureTypeBonus);
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- TerrainAttackModifier
+			iModifier = pAttacker:TerrainAttackModifier(pTargetPlot:GetTerrainType());
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				local terrainTypeBonus = Locale.ConvertTextKey(GameInfo.Terrains[pTargetPlot:GetTerrainType()].Description);
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus);
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			if (pTargetPlot:IsHills()) then
+				iModifier = pAttacker:TerrainAttackModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					local terrainTypeBonus = Locale.ConvertTextKey(GameInfo.Terrains["TERRAIN_HILL"].Description);
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus);
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			-- BarbarianBonuses
+			if (pDefender:IsBarbarian()) then
+				iModifier = pAttacker:GetBarbarianCombatBonusTotal();
+
+				if (iModifier ~= 0) then
+					controlTable = pCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_VS_BARBARIANS_BONUS");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+				end
+			end
+
+			--Golden Age Bonus
+			iModifier = pAttacker:GoldenAgeModTotal();
+			if (iModifier ~= 0 and pAttackerPlayer:IsGoldenAge()) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_GOLDEN_AGE");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+
+			iModifier = pAttackerPlayer:GetTraitCityStateCombatModifier();
+			if (iModifier ~= 0 and pDefenderPlayer:IsMinorCiv()) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CITY_STATE");
+				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
+			end
+end
+
+
 function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 	g_MyCombatDataIM:ResetInstances();
@@ -954,8 +1841,21 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 		local pFromPlot = pMyUnit:GetPlot();
 		local pToPlot = pTheirUnit:GetPlot();
 
-		-- Ranged Unit
-		if (pMyUnit:GetBaseRangedCombatStrength() > 0 and melee == false) then
+		-- Air sweep: the interceptor is chosen by the DLL, and the exchange uses the sweep /
+		-- interception strengths instead of the ranged attack ones, so that an interceptor
+		-- without any ranged combat strength (e.g. a destroyer) is still priced correctly.
+		local bAirSweep = (interfaceMode == InterfaceModeTypes.INTERFACEMODE_AIR_SWEEP and pMyUnit:GetDomainType() == DomainTypes.DOMAIN_AIR);
+
+		-- Air Sweep
+		if (bAirSweep) then
+			iMyStrength = pMyUnit:GetAirSweepCombatStrength(pTheirUnit);
+			iTheirStrength = pTheirUnit:GetInterceptionCombatStrength(pMyUnit);
+			bRanged = true;
+			bInterceptPossible = true;
+			iNumVisibleAAUnits = pMyUnit:GetInterceptorCount(pToPlot, pTheirUnit, true, true);
+
+			-- Ranged Unit
+		elseif (pMyUnit:Range() > 0 and pMyUnit:GetBaseRangedCombatStrength() > 0 and melee == false) then
 			iMyStrength = pMyUnit:GetMaxRangedCombatStrength(pTheirUnit, nil, true, true);
 			bRanged = true;
 
@@ -971,8 +1871,14 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 			local iTheirDamageInflicted = 0;
 			local iTheirFireSupportCombatDamage = 0;
 
+			-- Air Sweep Strike (both directions; mirrors GenerateAirSweepCombatInfo)
+			if (bAirSweep) then
+
+				iMyDamageInflicted = pMyUnit:GetAirSweepDamageToInterceptor(pTheirUnit, false);
+				iTheirDamageInflicted = pMyUnit:GetAirSweepDamageFromInterceptor(pTheirUnit, false);
+
 			-- Ranged Strike
-			if (bRanged) then
+			elseif (bRanged) then
 
 				iMyDamageInflicted = pMyUnit:GetRangeCombatDamage(pTheirUnit, nil, false);
 
@@ -1009,33 +1915,62 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				iTheirDamageInflicted = iTheirDamageInflicted + iTheirFireSupportCombatDamage;
 			end
 
-			--Fixed damage increase
-			iMyDamageInflicted = iMyDamageInflicted + pMyUnit:GetDamageFixValueToUnit(pTheirUnit)
-			iTheirDamageInflicted = iTheirDamageInflicted + pTheirUnit:GetDamageFixValueToUnit(pMyUnit, false)
+			-- CSUA flat damage and damage-taken scaling play no part in an air sweep exchange
+			local iMyScale = 100;
+			local iTheirScale = 100;
+			if (not bAirSweep) then
 
-			if pTheirUnit:GetForcedDamageValue() ~= 0 then
-				if pTheirUnit:GetForcedDamageValue() > 0 then
-					iMyDamageInflicted = pTheirUnit:GetForcedDamageValue()
+			--Fixed damage increase
+			iMyDamageInflicted = iMyDamageInflicted + GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetDamageFixValueToUnit(pTheirUnit))
+			iTheirDamageInflicted = iTheirDamageInflicted + GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirUnit:GetDamageFixValueToUnit(pMyUnit, false))
+
+			-- Budapest CS UA: the ally's units deal extra flat damage against an already-wounded target
+			if pTheirUnit:GetDamage() > 0 then
+				iMyDamageInflicted = iMyDamageInflicted + GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyPlayer:GetCSUAWoundedFixedDamage())
+			end
+			if pMyUnit:GetDamage() > 0 then
+				iTheirDamageInflicted = iTheirDamageInflicted + GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirPlayer:GetCSUAWoundedFixedDamage())
+			end
+
+			local iTheirForcedDamage = GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirUnit:GetForcedDamageValue())
+			if iTheirForcedDamage ~= 0 then
+				if iTheirForcedDamage > 0 then
+					iMyDamageInflicted = iTheirForcedDamage
 				end
 			end
-			if pTheirUnit:GetChangeDamageValue() ~= 0 then
-				iMyDamageInflicted = iMyDamageInflicted + pTheirUnit:GetChangeDamageValue()
+			local iTheirChangeDamage = GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirUnit:GetChangeDamageValue())
+			if iTheirChangeDamage ~= 0 then
+				iMyDamageInflicted = iMyDamageInflicted + iTheirChangeDamage
 				if iMyDamageInflicted < 0 then
 					iMyDamageInflicted = 0
 				end
 			end
 
-			if pMyUnit:GetForcedDamageValue() ~= 0 then
-				if pMyUnit:GetForcedDamageValue() > 0 then
-					iTheirDamageInflicted = pMyUnit:GetForcedDamageValue()
+			local iMyForcedDamage = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetForcedDamageValue())
+			if iMyForcedDamage ~= 0 then
+				if iMyForcedDamage > 0 then
+					iTheirDamageInflicted = iMyForcedDamage
 				end
 			end
-			if pMyUnit:GetChangeDamageValue() ~= 0 then
-				iTheirDamageInflicted = iTheirDamageInflicted + pMyUnit:GetChangeDamageValue()
+			local iMyChangeDamage = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetChangeDamageValue())
+			if iMyChangeDamage ~= 0 then
+				iTheirDamageInflicted = iTheirDamageInflicted + iMyChangeDamage
 				if iTheirDamageInflicted < 0 then
 					iTheirDamageInflicted = 0
 				end
 			end
+
+			-- Milan CS UA: mirror the DLL's damage-taken scale so the preview matches the real result
+			iTheirScale = pTheirUnit:GetCSUADamageTakenScale(pMyUnit, nil)
+			if iTheirScale ~= 100 then
+				iMyDamageInflicted = math.floor(iMyDamageInflicted * iTheirScale / 100)
+			end
+			iMyScale = pMyUnit:GetCSUADamageTakenScale(pTheirUnit, nil)
+			if iMyScale ~= 100 then
+				iTheirDamageInflicted = math.floor(iTheirDamageInflicted * iMyScale / 100)
+			end
+
+			end -- not bAirSweep
 
 			local iMyDie = false; --Modified
 			local iTheyDie = false;
@@ -1095,7 +2030,11 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 			if (eCombatPrediction == CombatPredictionTypes.COMBAT_PREDICTION_RANGED) then
 				Controls.RangedAttackIndicator:SetHide(false);
-				Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey("TXT_KEY_INTERFACEMODE_RANGE_ATTACK")));
+				if (bAirSweep) then
+					Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey("TXT_KEY_INTERFACEMODE_AIR_SWEEP")));
+				else
+					Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey("TXT_KEY_INTERFACEMODE_RANGE_ATTACK")));
+				end
 			elseif (eCombatPrediction == CombatPredictionTypes.COMBAT_PREDICTION_STALEMATE) then
 				Controls.StalemateIndicator:SetHide(false);
 			elseif (eCombatPrediction == CombatPredictionTypes.COMBAT_PREDICTION_TOTAL_DEFEAT) then
@@ -1122,6 +2061,20 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 				-- Also add an entry in their stack, so that the gaps match up
 				controlTable = g_TheirCombatDataIM:GetInstance();
+			end
+
+			-- Milan CS UA: show the damage-taken reduction granted by the city-state ability
+			if iMyScale ~= 100 then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP");
+				controlTable.Text:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_TT_SP"));
+				controlTable.Value:SetText("[COLOR_CYAN]-" .. (100 - iMyScale) .. "%[ENDCOLOR]");
+			end
+			if iTheirScale ~= 100 then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP");
+				controlTable.Text:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_TT_SP"));
+				controlTable.Value:SetText("[COLOR_CYAN]-" .. (100 - iTheirScale) .. "%[ENDCOLOR]");
 			end
 
 			-- My Damage
@@ -1170,21 +2123,50 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 			end
 
 			----------------------------------------------------------------------------
+			-- AIR SWEEP / INTERCEPTION STRENGTH MODIFIERS
+			-- These two never appear in the promotion table above, so without them a
+			-- sweeping aircraft carrying PROMOTION_AIR_SWEEP (+400%) shows a strength
+			-- several times larger than its listed bonuses can explain.
+			----------------------------------------------------------------------------
+			if (bAirSweep) then
+
+				local iSweepCombatMod = pMyUnit:AirSweepCombatMod();
+				if (iSweepCombatMod ~= 0) then
+					controlTable = g_MyCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_AIR_SWEEP_STRENGTH");
+					controlTable.Value:SetText(GetFormattedText(strText, iSweepCombatMod, true, true));
+				end
+
+				local iInterceptionCombatMod = pTheirUnit:InterceptionCombatMod();
+				if (iInterceptionCombatMod ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_INTERCEPTION_STRENGTH");
+					controlTable.Value:SetText(GetFormattedText(strText, iInterceptionCombatMod, false, true));
+				end
+
+			end
+
+			----------------------------------------------------------------------------
 			-- BONUSES MY UNIT GETS
 			----------------------------------------------------------------------------
 
 			-------------------------
 			-- force damage --
 			-------------------------
-			local UnitFixDamageValue = pMyUnit:GetDamageFixValueToUnit(pTheirUnit)
-            if UnitFixDamageValue ~= 0 then
+			local UnitFixDamageValue = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetDamageFixValueToUnit(pTheirUnit))
+			-- Budapest CS UA: the ally's units deal extra flat damage against an already-wounded target
+			if pTheirUnit:GetDamage() > 0 then
+				UnitFixDamageValue = UnitFixDamageValue + GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyPlayer:GetCSUAWoundedFixedDamage())
+			end
+            if (not bAirSweep and UnitFixDamageValue ~= 0) then
                 controlTable = g_MyCombatDataIM:GetInstance();
                 controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FIXVALUE_SP");
                 controlTable.Value:SetText(": [COLOR_CYAN]".. UnitFixDamageValue .. "[ENDCOLOR]");
             end
 
-			if(pMyUnit:GetChangeDamageValue() < 0 and pMyUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR) then
-			    local ChangeDamageValue=pMyUnit:GetChangeDamageValue()
+			local MyChangeDamageValue = GetCSUAScaledFixedDamage(pMyUnit, pToPlot, pMyUnit:GetChangeDamageValue())
+			if(MyChangeDamageValue < 0 and pMyUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR) then
+			    local ChangeDamageValue=MyChangeDamageValue
 				controlTable = g_MyCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CHANGE_DAMAGEVALUE_SUPPORT_SP");
 				controlTable.Value:SetText(": [COLOR_CYAN]".. ChangeDamageValue .. "[ENDCOLOR]");
@@ -1235,693 +2217,9 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				end
 			end
 
-			local iModifier;
-
-			if (not bRanged) then
-
-				-- Crossing a River
-				if (not pMyUnit:IsRiverCrossingNoPenalty()) then
-					if (pMyUnit:GetPlot():IsRiverCrossingToPlot(pToPlot)) then
-						iModifier = GameDefines["RIVER_ATTACK_MODIFIER"];
-
-						if (iModifier ~= 0) then
-							controlTable = g_MyCombatDataIM:GetInstance();
-							controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_OVER_RIVER");
-							controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-						end
-					end
-				end
-
-				-- Amphibious landing
-				if (not pMyUnit:IsAmphib()) then
-					if (not pToPlot:IsWater() and pMyUnit:GetPlot():IsWater() and pMyUnit:GetDomainType() == DomainTypes.DOMAIN_LAND) then
-						iModifier = GameDefines["AMPHIB_ATTACK_MODIFIER"];
-
-						if (iModifier ~= 0) then
-							controlTable = g_MyCombatDataIM:GetInstance();
-							controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_AMPHIBIOUS_ATTACK");
-							controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-						end
-					end
-				end
-
-			end
-
-			-- Great General bonus
-			if (pMyUnit:IsNearGreatGeneral()) then
-				iModifier = pMyPlayer:GetGreatGeneralCombatBonus();
-				iModifier = iModifier + pMyPlayer:GetTraitGreatGeneralExtraBonus();
-				controlTable = g_MyCombatDataIM:GetInstance();
-				if (pMyUnit:GetDomainType() == DomainTypes.DOMAIN_LAND) then
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GG_NEAR");
-				else
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GA_NEAR");
-				end
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-
-				-- Ignores Great General penalty
-				if (pMyUnit:IsIgnoreGreatGeneralBenefit()) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_IGG");
-					controlTable.Value:SetText(GetFormattedText(strText, -iModifier, true, true));
-				end
-			end
-
-			-- Great General stacked bonus
-			if (pMyUnit:GetGreatGeneralCombatModifier() ~= 0 and pMyUnit:IsStackedGreatGeneral()) then
-				iModifier = pMyUnit:GetGreatGeneralCombatModifier();
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_GG_STACKED");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Reverse Great General modifier
-			if (pMyUnit:GetReverseGreatGeneralModifier() ~= 0) then
-				iModifier = pMyUnit:GetReverseGreatGeneralModifier();
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_REVERSE_GG_NEAR");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Nearby improvement modifier
-			if (pMyUnit:GetNearbyImprovementModifier() ~= 0) then
-				iModifier = pMyUnit:GetNearbyImprovementModifier();
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_IMPROVEMENT_NEAR");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Damaged unit
-			iModifier = pMyUnit:GetDamageCombatModifier();
-			if (iModifier ~= 0 ) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_UNITCOMBAT_DAMAGE_MODIFIER_SP" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			-- Policy Attack bonus
-			local iTurns = pMyPlayer:GetAttackBonusTurns();
-			if (iTurns > 0) then
-				iModifier = GameDefines["POLICY_ATTACK_BONUS_MOD"];
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_POLICY_ATTACK_BONUS", iTurns);
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Flanking bonus
-			if (not bRanged) then
-				local iNumAdjacentFriends = pTheirUnit:GetNumEnemyUnitsAdjacent(pMyUnit);
-				if (iNumAdjacentFriends > 0) then
-					iModifier = iNumAdjacentFriends * GameDefines["BONUS_PER_ADJACENT_FRIEND"];
-
-					local iFlankModifier = pMyUnit:FlankAttackModifier();
-					if (iFlankModifier ~= 0) then
-						iModifier = iModifier * (100 + iFlankModifier) / 100;
-					end
-
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FLANKING_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- Extra Combat Percent
-			iModifier = pMyUnit:GetExtraCombatPercent();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EXTRA_PERCENT");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-			-- Extra Combat Percent From Building
-			iModifier = pMyUnit:GetCombatModifierFromBuilding();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_STRATEGIC_ENVIRONMENT_COMBAT_MOD");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Bonus for fighting in one's lands
-			if (pToPlot:IsFriendlyTerritory(iMyPlayer)) then
-
-				-- General combat mod
-				iModifier = pMyUnit:GetFriendlyLandsModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FIGHT_AT_HOME_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				-- Attack mod
-				iModifier = pMyUnit:GetFriendlyLandsAttackModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_IN_FRIEND_LANDS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				iModifier = pMyPlayer:GetFoundedReligionFriendlyCityCombatMod(pToPlot);
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FRIENDLY_CITY_BELIEF_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- CombatBonusVsHigherTech
-			if (pToPlot:GetOwner() == iMyPlayer) then
-				iModifier = pMyPlayer:GetCombatBonusVsHigherTech();
-
-				if (iModifier ~= 0 and pTheirUnit:IsHigherTechThan(pMyUnit:GetUnitType())) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_TRAIT_LOW_TECH_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- Away From Capital Combat Modifier
-			if (pMyPlayer:GetAwayFromCapitalCombatModifier() >0) then
-				iModifier = pMyPlayer:GetAwayFromCapitalCombatModifier();
-				local AFCmax = pMyPlayer:GetAwayFromCapitalCombatModifierMax();
-				local pCapital = pMyPlayer:GetCapitalCity();
-				local plotDistance = Map.PlotDistance(pMyUnit:GetX(), pMyUnit:GetY(), pCapital:GetX(), pCapital:GetY())
-				iModifier = iModifier * plotDistance
-				if (iModifier > AFCmax) then
-					iModifier = AFCmax
-				end
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_AFC_COMBAT_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- CombatBonusVsLargerCiv
-			iModifier = pMyPlayer:GetCombatBonusVsLargerCiv();
-			if (iModifier ~= 0 and pTheirUnit:IsLargerCivThan(pMyUnit)) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_TRAIT_SMALL_SIZE_BONUS");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- CapitalDefenseModifier
-			iModifier = pMyUnit:CapitalDefenseModifier();
-			if (iModifier > 0) then
-
-				-- Compute distance to capital
-				local pCapital = pMyPlayer:GetCapitalCity();
-
-				if (pCapital ~= nil) then
-
-					local plotDistance = Map.PlotDistance(pCapital:GetX(), pCapital:GetY(), pToPlot:GetX(), pToPlot:GetY());
-					iModifier = iModifier + (plotDistance * pMyUnit:CapitalDefenseFalloff());
-
-					if (iModifier > 0) then
-						controlTable = g_MyCombatDataIM:GetInstance();
-						controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CAPITAL_DEFENSE_BONUS");
-						controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-					end
-				end
-			end
-
-			-- Bonus for fighting outside one's lands
-			if (not pToPlot:IsFriendlyTerritory(iMyPlayer)) then
-
-				-- General combat mod
-				iModifier = pMyUnit:GetOutsideFriendlyLandsModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OUTSIDE_HOME_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				iModifier = pMyPlayer:GetFoundedReligionEnemyCityCombatMod(pToPlot);
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ENEMY_CITY_BELIEF_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			--Bonus from Death Unit
-			iModifier = pMyUnit:GetAttackBonusFromDeathUnit();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DEATH_ATTACK_MODIFIER" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Bonus from World Congress
-			iModifier = pMyUnit:GetAttackModifierFromWorldCongress();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_WORLD_CONGRESS_MODIFIER" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			-- Empire Unhappy
-			iModifier = pMyUnit:GetUnhappinessCombatPenalty();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				if (pMyPlayer:IsEmpireVeryUnhappy()) then
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EMPIRE_VERY_UNHAPPY_PENALTY");
-				else
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EMPIRE_UNHAPPY_PENALTY");
-				end
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Lack Strategic Resources
-			iModifier = pMyUnit:GetStrategicResourceCombatPenalty();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_STRATEGIC_RESOURCE");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- Adjacent Modifier
-			iModifier = pMyUnit:GetAdjacentModifier();
-			if (iModifier ~= 0) then
-				local bCombatUnit = true;
-				if (pMyUnit:IsFriendlyUnitAdjacent(bCombatUnit)) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ADJACENT_FRIEND_UNIT_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- Attack Modifier
-			iModifier = pMyUnit:GetAttackModifier();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_MOD_BONUS");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-			--Melee Attack Bouns
-			if (not bRanged) then
-				iModifier = pMyUnit:GetMeleeAttackModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_MELEE");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			iModifier = pMyPlayer:GetTraitCityStateFriendshipModifier() + pMyUnit:GetAllyCityStateCombatModifier();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CITY_STATE_FRENDSHIP");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-			--Extra Resouce and Happiness Bonus
-			iModifier = pMyUnit:GetResourceCombatModifier();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RESOURCE_MODIFIER");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-			iModifier = pMyUnit:GetHappinessCombatModifier();
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_EXCESS_HAPINESS_MODIFIER");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-			-- Nearby Unit Promotion modifier
-			iModifier = pMyUnit:GetNearbyUnitPromotionBonus()
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			-- Multiple Attack Bonus
-			iModifier = pMyUnit:GetMultiAttackBonus(pTheirUnit);
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_MULTI_ATTACK_BONUS_SP" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Num Of Origin City
-			iModifier = pMyUnit:GetNumOriginalCapitalAttackMod();
-			if (iModifier ~= 0 and pMyPlayer:GetNumOriginalCapital() > 1) then
-				local inum = pMyPlayer:GetNumOriginalCapital() - 1
-				if inum > GameDefines["ORIGINAL_CAPITAL_MODMAX"] then
-					inum = GameDefines["ORIGINAL_CAPITAL_MODMAX"]
-				end
-				iModifier = pMyUnit:GetNumOriginalCapitalAttackMod() * inum
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_PLAYER_ORIGINAL_CAPITAL_BONUS_SP");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			--Height Bonus
-			iModifier = pMyUnit:GetTotalHeightMod(pToPlot);
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_HEIGHT");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			--Range Suppression Bouns
-			iModifier = pMyUnit:GetUnitRangeSuppressModifier(pTheirUnit);
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGE_SUPPRESS");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			--Same Continent Bonus
-			iModifier = pMyUnit:GetOnCapitalLandAttackMod();
-			if pMyPlayer:GetCapitalCity()~=nil then
-				local pCapitalPlot = Map.GetPlot(pMyPlayer:GetCapitalCity():GetX(),pMyPlayer:GetCapitalCity():GetY())
-				local pCapitalArea = pCapitalPlot:GetArea() 
-				local pArea = pMyUnit:GetPlot():GetArea()	
-				if (iModifier ~= 0 and  pArea == pCapitalArea) then
-					controlTable = g_MyCombatDataIM:GetInstance();		
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_SAME_CONTINENT_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-		  	end
-		  	--Other Continent Bonus
-			iModifier = pMyUnit:GetOutsideCapitalLandAttackMod();
-			if pMyPlayer:GetCapitalCity()~=nil then
-				local pCapitalPlot = Map.GetPlot(pMyPlayer:GetCapitalCity():GetX(),pMyPlayer:GetCapitalCity():GetY())
-				local pCapitalArea = pCapitalPlot:GetArea() 
-				local pArea = pMyUnit:GetPlot():GetArea()	
-				if (iModifier ~= 0 and  pArea ~= pCapitalArea) then
-					controlTable = g_MyCombatDataIM:GetInstance();		
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OTHER_CONTINENT_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-		  	end
-
-			--Residual Movement Bonus
-			iModifier = pMyUnit:MoveLfetAttackMod();
-			if (iModifier ~= 0 and pMyUnit:MovesLeft()>0) then
-				iModifier = pMyUnit:MoveLfetAttackMod()* pMyUnit:MovesLeft() / GameDefines["MOVE_DENOMINATOR"]
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_MOVES_LEFT_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Used Movement Bonus
-			iModifier = pMyUnit:MoveUsedAttackMod();
-			if (iModifier ~= 0 and  (pMyUnit:MaxMoves() > pMyUnit:MovesLeft())) then
-				iModifier = pMyUnit:MoveUsedAttackMod()* (pMyUnit:MaxMoves() - pMyUnit:MovesLeft())/ GameDefines["MOVE_DENOMINATOR"]
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_MOVES_USED_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Num of GreatWorks Bonus
-			iModifier = pMyUnit:GetNumWorkAttackMod();
-			if (iModifier ~= 0 and  pMyPlayer:GetNumGreatWorks()>0) then
-				iModifier =pMyUnit:GetNumWorkAttackMod()*pMyPlayer:GetNumGreatWorks()
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_GREATWORK_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Near num of Enemy Bonus
-			iModifier = pMyUnit:GetNearNumEnemyAttackMod();
-			local bonus = pMyUnit:GetNumEnemyAdjacent()
-			iModifier =iModifier*bonus
-			if (iModifier ~= 0 ) then		    	
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NUM_ENARBYENEMY_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier,true, true) );
-			end
-							
-			--Current HitPoint Bonus
-			iModifier = pMyUnit:GetCurrentHitPointAttackMod();
-			local Hitbonus = pMyUnit:GetMaxHitPoints()-pMyUnit:GetCurrHitPoints()
-			if pMyUnit:GetMaxHitPoints()-pMyUnit:GetCurrHitPoints()>100 then
-				Hitbonus =100
-			end
-			if (iModifier ~= 0 and Hitbonus~=0 ) then
-				iModifier =pMyUnit:GetCurrentHitPointAttackMod()*Hitbonus	
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_LEFT_HITPOINT_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier,true, true) );
-			end
-
-			--Num of Wonder Bonus
-			iModifier = pMyUnit:GetNumWonderAttackMod();
-			if (iModifier ~= 0 and  pMyPlayer:GetNumWorldWonders()>0) then
-				iModifier =pMyUnit:GetNumWonderAttackMod()*pMyPlayer:GetNumWorldWonders()
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_WORLDWONDER_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Num of Spy Bonus
-			iModifier = pMyUnit:GetNumSpyAttackMod();
-			if (iModifier ~= 0 and  pMyPlayer:GetNumSpies()>0) then
-				iModifier =pMyUnit:GetNumSpyAttackMod()*pMyPlayer:GetNumSpies()
-				controlTable = g_MyCombatDataIM:GetInstance();		
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_PLAYER_SPY_BONUS_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			--Num Spy Bonus
-			iModifier = pMyUnit:GetNumSpyStayAttackMod();
-			if (iModifier ~= 0 and Teams[pMyUnit:GetTeam()]:HasSpyAtTeam(pTheirUnit:GetTeam()) ) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_ATTACK_BUFF_SPY_SP");
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-
-			-- UnitClassModifier
-			iModifier = pMyUnit:GetUnitClassModifier(pTheirUnit:GetUnitClassType());
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				local unitClassType = Locale.ConvertTextKey(GameInfo.UnitClasses[pTheirUnit:GetUnitClassType()].Description);
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- UnitClassAttackModifier
-			iModifier = pMyUnit:UnitClassAttackModifier(pTheirUnit:GetUnitClassType());
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				local unitClassType = Locale.ConvertTextKey(GameInfo.UnitClasses[pTheirUnit:GetUnitClassType()].Description);
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- UnitCombatModifier
-			if (pTheirUnit:GetUnitCombatType() ~= -1) then
-				iModifier = pMyUnit:UnitCombatModifier(pTheirUnit:GetUnitCombatType());
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					local unitClassType = Locale.ConvertTextKey(GameInfo.UnitCombatInfos[pTheirUnit:GetUnitCombatType()].Description);
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_CLASS", unitClassType);
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- DomainModifier
-			iModifier = pMyUnit:DomainModifier(pTheirUnit:GetDomainType());
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_DOMAIN");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- DomainAttack
-			iModifier = pMyUnit:DomainAttack(pTheirUnit:GetDomainType());
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_VS_DOMAIN_SP");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			-- attackFortifiedMod
-			if (pTheirUnit:GetFortifyTurns() > 0) then
-				iModifier = pMyUnit:AttackFortifiedModifier();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_FORT_UNITS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- AttackWoundedMod
-			if (pTheirUnit:GetDamage() > 0) then
-				iModifier = pMyUnit:AttackWoundedModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_ATTACK_WOUND_UNITS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				iModifier = pMyUnit:GetExtraWoundedMod();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_VS_WOUND_UNITS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			else
-				iModifier = pMyUnit:AttackFullyHealedModifier();
-
-				if (iModifier ~= 0)  then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_FULLY_HEALED_UNITS_SP" );
-					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-				end
-			end
-			--Above or Below 50% HP Bonus
-			if (pTheirUnit:GetDamage() < (pTheirUnit:GetMaxHitPoints() / 2)) then
-				iModifier = pMyUnit:AttackAbove50Modifier();
-
-				if (iModifier ~= 0 ) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_MORE_50_HP_UNITS_SP" );
-					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );	
-				end
-			else
-				iModifier = pMyUnit:AttackBelow50Modifier();
-
-				if (iModifier ~= 0 ) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_VS_LESS_50_HP_UNITS_SP" );
-					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-				end
-			end
-
-			-- HillsAttackModifier
-			if (pToPlot:IsHills()) then
-				iModifier = pMyUnit:HillsAttackModifier();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_HILL_ATTACK_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			if (pToPlot:IsOpenGround()) then
-
-				-- OpenAttackModifier
-				iModifier = pMyUnit:OpenAttackModifier();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OPEN_TERRAIN_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				-- OpenRangedAttackModifier
-				iModifier = pMyUnit:OpenRangedAttackModifier();
-
-				if (iModifier ~= 0 and bRanged) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_OPEN_TERRAIN_RANGE_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			if (pToPlot:IsRoughGround()) then
-
-				-- RoughAttackModifier
-				iModifier = pMyUnit:RoughAttackModifier();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ROUGH_TERRAIN_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				-- RoughRangedAttackModifier
-				iModifier = pMyUnit:RoughRangedAttackModifier();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ROUGH_TERRAIN_RANGED_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			if (bRanged) then
-				iModifier = pMyUnit:GetRangedAttackModifier();
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGED_ATTACK_MODIFIER");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-
-				-- Ranged Flanking bonus
-				local iNumEnemy = pTheirUnit:GetNumEnemyUnitsAdjacent(pMyUnit);
-				if (iNumEnemy > 0) then
-					iModifier = iNumEnemy * (GameDefines["BONUS_PER_ADJACENT_FRIEND_RANGED"] + pMyUnit:RangedFlankAttackModifier());
-					local iFlankModifierRanged = pMyUnit:RangedFlankAttackModifierPercent();
-					if (iModifier ~= 0 and iFlankModifierRanged >= 0) then
-						iModifier = iModifier * (100 + iFlankModifierRanged) / 100;
-						controlTable = g_MyCombatDataIM:GetInstance();
-						controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_RANGED_ATTACK_FLANK_MODIFIER_SP");
-						controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-					end
-				end
-			end
-
-			if (pToPlot:GetFeatureType() ~= -1) then
-
-				-- FeatureAttackModifier
-				iModifier = pMyUnit:FeatureAttackModifier(pToPlot:GetFeatureType());
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					local featureTypeBonus = Locale.ConvertTextKey(GameInfo.Features[pToPlot:GetFeatureType()].Description);
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", featureTypeBonus);
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- TerrainAttackModifier
-			iModifier = pMyUnit:TerrainAttackModifier(pToPlot:GetTerrainType());
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				local terrainTypeBonus = Locale.ConvertTextKey(GameInfo.Terrains[pToPlot:GetTerrainType()].Description);
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus);
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			if (pToPlot:IsHills()) then
-				iModifier = pMyUnit:TerrainAttackModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					local terrainTypeBonus = Locale.ConvertTextKey(GameInfo.Terrains["TERRAIN_HILL"].Description);
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus);
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			-- BarbarianBonuses
-			if (pTheirUnit:IsBarbarian()) then
-				iModifier = iModifier + pMyUnit:GetBarbarianCombatBonusTotal();
-
-				if (iModifier ~= 0) then
-					controlTable = g_MyCombatDataIM:GetInstance();
-					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_VS_BARBARIANS_BONUS");
-					controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-				end
-			end
-
-			--Golden Age Bonus
-			iModifier = pMyUnit:GoldenAgeModTotal();
-			if (iModifier ~= 0 and pMyPlayer:IsGoldenAge()) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_GOLDEN_AGE");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
-
-			iModifier = pMyPlayer:GetTraitCityStateCombatModifier();
-			if (iModifier ~= 0 and pTheirPlayer:IsMinorCiv()) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CITY_STATE");
-				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
-			end
+			-- Attack strength modifiers (the same list is mirrored onto the interceptor
+			-- side of an air sweep, where the "defender" attacks with its ranged stack)
+			AddAttackStrengthBonusEntries(pMyUnit, pTheirUnit, pToPlot, g_MyCombatDataIM, true, bRanged);
 
 			----------------------------------------------------------------------------
 			-- BONUSES THEIR UNIT GETS
@@ -1930,15 +2228,20 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 			-------------------------
 			-- force damage --
 			-------------------------
-			local UnitFixDamageValue = pTheirUnit:GetDamageFixValueToUnit(pMyUnit, false)
-			if UnitFixDamageValue ~= 0 then
+			local UnitFixDamageValue = GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirUnit:GetDamageFixValueToUnit(pMyUnit, false))
+			-- Budapest CS UA: the ally's units deal extra flat damage against an already-wounded target
+			if pMyUnit:GetDamage() > 0 then
+				UnitFixDamageValue = UnitFixDamageValue + GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirPlayer:GetCSUAWoundedFixedDamage())
+			end
+			if (not bAirSweep and UnitFixDamageValue ~= 0) then
 				controlTable = g_TheirCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_FIXVALUE_SP");
                 controlTable.Value:SetText("[COLOR_CYAN]" .. UnitFixDamageValue .. "[ENDCOLOR] :");
 			end
 
-			if(pTheirUnit:GetChangeDamageValue() < 0 and pTheirUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR) then
-			    local ChangeDamageValue=pTheirUnit:GetChangeDamageValue()
+			local TheirChangeDamageValue = GetCSUAScaledFixedDamage(pTheirUnit, pToPlot, pTheirUnit:GetChangeDamageValue())
+			if(not bAirSweep and TheirChangeDamageValue < 0 and pTheirUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR) then
+			    local ChangeDamageValue=TheirChangeDamageValue
 				controlTable = g_TheirCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CHANGE_DAMAGEVALUE_SUPPORT_SP");
 				controlTable.Value:SetText("[COLOR_CYAN]" .. ChangeDamageValue .. "[ENDCOLOR] :");
@@ -1983,6 +2286,12 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 			if (pTheirUnit:IsCombatUnit()) then
 
+				-- Air sweep: the interceptor fights with its ranged ATTACK stack, so show the
+				-- modifiers the DLL folds into GetInterceptionCombatStrength instead of defense.
+				if (bAirSweep) then
+					AddAttackStrengthBonusEntries(pTheirUnit, pMyUnit, pFromPlot, g_TheirCombatDataIM, false, true);
+				else
+
 				local iModifierFinal = pTheirUnit:GetDefenseModifier() + pTheirUnit:GetRangedDefenseModifier()
 				if iModifierFinal ~= 0 then
 					if pMyUnit:GetBaseRangedCombatStrength() > 0 then
@@ -2025,12 +2334,60 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 				end
 				-- Nearby Unit Promotion modifier
+				--Different Religion Bonus (Attack)
+				iModifier = pTheirUnit:GetDifferentReligionAttackModifier();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DIFFERENT_RELIGION_MODIFIER");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+				end
+				--Golden Age Turn Bonus (Attack)
+				iModifier = pTheirUnit:GetGoldenAgeTurnAttackModifier();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLDEN_AGE_TURN_MODIFIER");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+				end
+				--Follower Count Bonus
+				iModifier = pTheirUnit:GetFollowerCountCombatModifier();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWER_COUNT_MODIFIER");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+				end
+				--Following City Count Bonus
+				iModifier = pTheirUnit:GetFollowingCityCountCombatModifier();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWING_CITY_COUNT_MODIFIER");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+				end
 				iModifier = pTheirUnit:GetNearbyUnitPromotionBonus();
                 if (iModifier ~= 0) then
                     controlTable = g_TheirCombatDataIM:GetInstance();
                     controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP");
                     controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
                 end
+
+				--Gold/Culture/Faith Bonus
+				iModifier = pTheirUnit:GetGoldDefenseBonus();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLD_DEFENSE_BONUS");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+				end
+				iModifier = pTheirUnit:GetCultureDefenseBonus();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CULTURE_DEFENSE_BONUS");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+				end
+				iModifier = pTheirUnit:GetFaithDefenseBonus();
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();		
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FAITH_DEFENSE_BONUS");
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+				end
 
 				--Num Of Origin City
 				iModifier = pTheirUnit:GetNumOriginalCapitalAttackMod();
@@ -2045,7 +2402,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 				end
 
-				--Range Suppression Bouns
+				--Ranged Suppression
 				iModifier = pTheirUnit:GetUnitRangeSuppressModifier(pMyUnit);
 				if (iModifier ~= 0) then
 					controlTable = g_TheirCombatDataIM:GetInstance();		
@@ -2307,6 +2664,14 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					--				strString.append(GetLocalizedText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
 				end
 
+				-- City-State ally bonus: every CSUA combat strength modifier (tech difference + inside-borders)
+				iModifier = pTheirUnit:GetCSUACombatModifier(pMyUnit, pToPlot);
+				if (iModifier ~= 0) then
+					controlTable = g_TheirCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
+					controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
+				end
+
 				-- Bonus for fighting in one's lands
 				if (pToPlot:IsFriendlyTerritory(iTheirPlayer)) then
 					iModifier = pTheirUnit:GetFriendlyLandsModifier();
@@ -2508,6 +2873,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_GOLDEN_AGE");
 					controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 				end
+				end
 			end
 
 			--------------------------
@@ -2564,17 +2930,27 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 	local iTheirPlayer = theirUnit:GetOwner();
 	local pTheirPlayer = Players[iTheirPlayer];
 
-	if theirUnit:GetForcedDamageValue() ~= 0 then
-        if theirUnit:GetForcedDamageValue() > 0 then
-            myCityDamageInflicted = theirUnit:GetForcedDamageValue()
+	local pCSUABattlePlot = theirUnit:GetPlot()
+	local iTheirForcedDamage = GetCSUAScaledFixedDamage(theirUnit, pCSUABattlePlot, theirUnit:GetForcedDamageValue())
+	if iTheirForcedDamage ~= 0 then
+        if iTheirForcedDamage > 0 then
+            myCityDamageInflicted = iTheirForcedDamage
         end
     end
-    if theirUnit:GetChangeDamageValue() ~= 0 then
-        myCityDamageInflicted = myCityDamageInflicted + theirUnit:GetChangeDamageValue()
+    local iTheirChangeDamage = GetCSUAScaledFixedDamage(theirUnit, pCSUABattlePlot, theirUnit:GetChangeDamageValue())
+    if iTheirChangeDamage ~= 0 then
+        myCityDamageInflicted = myCityDamageInflicted + iTheirChangeDamage
         if myCityDamageInflicted < 0 then
             myCityDamageInflicted = 0
         end
     end
+
+	-- Milan CS UA: the attacking unit may take reduced damage from the city. Mirrors the DLL's
+	-- damage-taken scale (the city itself is never protected by this effect).
+	local iMilanCityAttackerScale = theirUnit:GetCSUADamageTakenScale(nil, myCity)
+	if iMilanCityAttackerScale ~= 100 then
+		myCityDamageInflicted = math.floor(myCityDamageInflicted * iMilanCityAttackerScale / 100)
+	end
 
 	if (myCityDamageInflicted > theirUnitMaxHP) then
 		myCityDamageInflicted = theirUnitMaxHP;
@@ -2612,12 +2988,20 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 	-------------------------
     -- force damage --
     -------------------------
-    if theirUnit:GetChangeDamageValue() < 0 and theirUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
-        local ChangeDamageValue = theirUnit:GetChangeDamageValue()
+    if iTheirChangeDamage < 0 and theirUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
+        local ChangeDamageValue = iTheirChangeDamage
         controlTable = g_TheirCombatDataIM:GetInstance();
 		controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CHANGE_DAMAGEVALUE_SUPPORT_SP");
 		controlTable.Value:SetText(ChangeDamageValue .. " :[COLOR_CYAN]" .. "[ENDCOLOR]");
     end
+
+	-- Milan CS UA: show the damage-taken reduction granted by the city-state ability
+	if iMilanCityAttackerScale ~= 100 then
+		controlTable = g_TheirCombatDataIM:GetInstance();
+		controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_SP");
+		controlTable.Text:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_EUPANEL_CSUA_UNIT_DAMAGE_REDUCTION_TT_SP"));
+		controlTable.Value:SetText("[COLOR_CYAN]-" .. (100 - iMilanCityAttackerScale) .. "%[ENDCOLOR]");
+	end
 
 	-- Show some bonuses
 	if (theirUnit:IsCombatUnit()) then
@@ -2650,6 +3034,34 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_EXCESS_HAPINESS_MODIFIER");
 			controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 		end
+		--Different Religion Bonus (Attack)
+		iModifier = theirUnit:GetDifferentReligionAttackModifier();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_DIFFERENT_RELIGION_MODIFIER");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
+		--Golden Age Turn Bonus (Attack)
+		iModifier = theirUnit:GetGoldenAgeTurnAttackModifier();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLDEN_AGE_TURN_MODIFIER");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
+		--Follower Count Bonus
+		iModifier = theirUnit:GetFollowerCountCombatModifier();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWER_COUNT_MODIFIER");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
+		--Following City Count Bonus
+		iModifier = theirUnit:GetFollowingCityCountCombatModifier();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FOLLOWING_CITY_COUNT_MODIFIER");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
 		-- Nearby Unit Promotion modifier
 		iModifier = theirUnit:GetNearbyUnitPromotionBonus();
 		if (iModifier ~= 0) then
@@ -2658,6 +3070,25 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 			controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 		end
 
+		--Gold/Culture/Faith Bonus
+		iModifier = theirUnit:GetGoldDefenseBonus();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GOLD_DEFENSE_BONUS");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
+		iModifier = theirUnit:GetCultureDefenseBonus();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_CULTURE_DEFENSE_BONUS");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
+		iModifier = theirUnit:GetFaithDefenseBonus();
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();		
+			controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_FAITH_DEFENSE_BONUS");
+			controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+		end
 		--Num Of Origin City
 		local iModifier = theirUnit:GetNumOriginalCapitalDefenseMod();
 		if (iModifier ~= 0 and pTheirPlayer:GetNumOriginalCapital() > 1) then
@@ -2865,6 +3296,14 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 			controlTable.Text:LocalizeAndSetText("TXT_KEY_STRATEGIC_ENVIRONMENT_COMBAT_MOD");
 			controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 			--				strString.append(GetLocalizedText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
+		end
+
+		-- City-State ally bonus: every CSUA combat strength modifier (tech difference + inside-borders)
+		iModifier = theirUnit:GetCSUACombatModifier(nil, theirPlot);
+		if (iModifier ~= 0) then
+			controlTable = g_TheirCombatDataIM:GetInstance();
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
+			controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 		end
 
 		-- Bonus for fighting in one's lands
@@ -3177,7 +3616,36 @@ function OnMouseOverHex(hexX, hexY)
 
 		if (pHeadUnit ~= nil) then
 
-			if (pHeadUnit:IsCombatUnit() and (pHeadUnit:IsRanged() and pHeadUnit:IsEmbarked()) == false) and
+			-- Air sweep: the sweep only aims at a plot, and the DLL then picks the best interceptor
+			-- in range, which is usually NOT the unit standing on the hovered plot. Preview the
+			-- exchange that would really happen.
+			if (UI.GetInterfaceMode() == InterfaceModeTypes.INTERFACEMODE_AIR_SWEEP and
+				pHeadUnit:GetDomainType() == DomainTypes.DOMAIN_AIR) then
+
+				local iTeam = Game.GetActiveTeam()
+				local pTeam = Teams[iTeam]
+
+				-- Don't show info for stuff we can't see
+				if (pPlot:IsRevealed(iTeam, false) and pPlot:IsVisible(iTeam, false)) then
+
+					local pInterceptor = pHeadUnit:GetBestInterceptor(pPlot, nil, false, false);
+
+					if (pInterceptor ~= nil and not pInterceptor:IsInvisible(iTeam, false) and
+						(pTeam:IsAtWar(pInterceptor:GetTeam()) or (UIManager:GetAlt() and pInterceptor:GetOwner() ~= iTeam))) then
+
+						UpdateUnitPortrait(pInterceptor);
+						UpdateUnitPromotions(pInterceptor);
+						UpdateUnitStats(pInterceptor);
+						UpdateCombatOddsUnitVsUnit(pHeadUnit, pInterceptor);
+
+						Controls.MyCombatResultsStack:SetHide(false);
+						Controls.TheirCombatResultsStack:SetHide(false);
+
+						g_bShowPanel = true;
+					end
+				end
+
+			elseif (pHeadUnit:IsCombatUnit() and (pHeadUnit:IsRanged() and pHeadUnit:IsEmbarked()) == false) and
 				((pHeadUnit:IsRanged() and pHeadUnit:IsRangeAttackOnlyInDomain() and not pPlot:IsWater()) == false) then
 
 				local iTeam = Game.GetActiveTeam()
@@ -3192,7 +3660,7 @@ function OnMouseOverHex(hexX, hexY)
 						local pCity = pPlot:GetPlotCity();
 
 						if (pTeam:IsAtWar(pCity:GetTeam()) or (UIManager:GetAlt() and pCity:GetOwner() ~= iTeam)) then
-							UpdateCityStats(pCity);
+							UpdateCityStats(pCity, pHeadUnit);
 							UpdateCombatOddsUnitVsCity(pHeadUnit, pCity);
 							UpdateUnitPromotions(nil);
 							UpdateCityPortrait(pCity);
@@ -3259,7 +3727,7 @@ function OnMouseOverHex(hexX, hexY)
 						local pCity = pPlot:GetPlotCity();
 
 						if (pTeam:IsAtWar(pCity:GetTeam()) or (UIManager:GetAlt() and pCity:GetOwner() ~= iTeam)) then
-							UpdateCityStats(pCity);
+							UpdateCityStats(pCity, pHeadUnit);
 							UpdateCombatOddsUnitVsCity(pHeadUnit, pCity);
 							UpdateUnitPromotions(nil);
 							UpdateCityPortrait(pCity);

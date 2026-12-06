@@ -2222,7 +2222,7 @@
 			<BuildingClass>BUILDINGCLASS_JAPANESE_DOJO</BuildingClass>
 			<Cost>-1</Cost>
 			<Happiness>2</Happiness>
-			<Help>TXT_KEY_BUILDING_MILITARY_ACADEMY_HELP</Help>
+			<Help>TXT_KEY_BUILDING_JAPANESE_DOJO_HELP</Help>
 			<Description>TXT_KEY_BUILDING_JAPANESE_DOJO</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MILITARYACADEMY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_SP_CITY_MILITARY_BUILDINGS_STRATEGY</Strategy>
@@ -2490,6 +2490,8 @@
 			<Civilopedia>TXT_KEY_BUILDING_NEW_PALACE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NEW_PALACE_STRATEGY</Strategy>
 			<NukeImmune>true</NukeImmune>
+			<!-- Move Capital: destroyed on construction, so it can never satisfy a "construct this building" quest -->
+			<BannedCityStateQuest>true</BannedCityStateQuest>
 			<MinAreaSize>-1</MinAreaSize>
 			<NeverCapture>true</NeverCapture>
 			<NumCityCostMod>40</NumCityCostMod>
@@ -2533,5 +2535,46 @@
 			<Help>TXT_KEY_BUILDING_CIV_S_P_ELE_RESOURCES</Help>
 			<Description>TXT_KEY_BUILDING_CIV_S_P_ELE_RESOURCES</Description>
 		</Row>
+		<Row>
+			<Type>BUILDING_EVEREST_CAMP</Type>
+			<BuildingClass>BUILDINGCLASS_EVEREST_CAMP</BuildingClass>
+			<Cost>200</Cost>
+			<FaithCost>-1</FaithCost>
+			<Mountain>true</Mountain>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<PrereqEffect>EFFECT_CSUA_KATHMANDU_ALLY</PrereqEffect>
+			<Description>TXT_KEY_BUILDING_EVEREST_CAMP</Description>
+			<Help>TXT_KEY_BUILDING_EVEREST_CAMP_HELP</Help>
+			<Strategy>TXT_KEY_BUILDING_EVEREST_CAMP_STRATEGY</Strategy>
+			<IconAtlas>SP11_EXTRA_ATLAS</IconAtlas>
+			<PortraitIndex>1</PortraitIndex>
+			<NukeImmune>true</NukeImmune>
+			<NeverCapture>true</NeverCapture>
+		</Row>
 	</Buildings>
+
+	<Building_YieldModifiers>
+		<Row>
+			<BuildingType>BUILDING_EVEREST_CAMP</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>50</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EVEREST_CAMP</BuildingType>
+			<YieldType>YIELD_TOURISM</YieldType>
+			<Yield>50</Yield>
+		</Row>
+	</Building_YieldModifiers>
+	<Building_Flavors>
+		<Row>
+			<BuildingType>BUILDING_EVEREST_CAMP</BuildingType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_EVEREST_CAMP</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+	</Building_Flavors>
 </GameData>

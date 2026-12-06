@@ -1716,6 +1716,18 @@
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_PLACE_OF_NATIONS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>8</Yield>
+		</Row>
+
+		<Row>
+			<BuildingType>BUILDING_APADANA_PALACE</BuildingType>
+			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
+			<Yield>11</Yield>
+		</Row>
 	</Building_YieldChanges>
 
 
@@ -1892,32 +1904,6 @@
 			<Happiness>1</Happiness>
 		</Row>
 
-
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV1</BuildingClassType>
-			<Happiness>1</Happiness>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV2</BuildingClassType>
-			<Happiness>2</Happiness>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV3</BuildingClassType>
-			<Happiness>3</Happiness>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV4</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV5</BuildingClassType>
-			<Happiness>5</Happiness>
-		</Row>
 
 		<Row>
 			<BuildingType>BUILDING_PEARL_TOWER</BuildingType>
@@ -7502,6 +7488,26 @@
 			<BuildingType>BUILDING_ELECTRICITY_TO_ALUMINUM</BuildingType>
 			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
 			<Flavor>40</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PLACE_OF_NATIONS</BuildingType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_APADANA_PALACE</BuildingType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_APADANA_PALACE</BuildingType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_APADANA_PALACE</BuildingType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>5</Flavor>
 		</Row>
 	</Building_Flavors>
 

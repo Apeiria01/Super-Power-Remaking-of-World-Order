@@ -153,7 +153,7 @@ function RefreshList()
 			if (pDestPlayer:IsMinorCiv()) then
 		      sTT = sTT .. " (City State)"
 
-              if (pDestPlayer:IsMinorCivActiveQuestForPlayer(iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
+              if (pDestPlayer:IsMinorCivActiveQuestForPlayer(iPlayer, GameInfoTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
                 sTT = sTT .. " [ICON_INTERNATIONAL_TRADE]"
               end
 			else
