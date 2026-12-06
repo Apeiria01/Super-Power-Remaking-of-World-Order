@@ -7858,7 +7858,8 @@
 		<Row Tag="TXT_KEY_POLICY_RELIGIOUS_POLITICS_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]Dependent Origination[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]15% of the total [ICON_PEACE] Faith output each turn added to the amount of Global [ICON_HAPPINESS_1] Happiness. (At least +2 [ICON_HAPPINESS_1] Happiness, no upper limit)
+				[NEWLINE][ICON_BULLET]5% of the total [ICON_PEACE] Faith output each turn is added to Global [ICON_HAPPINESS_1] Happiness.
+				[NEWLINE][ICON_BULLET]+1 Local [ICON_HAPPINESS_1] Happiness per 10 [ICON_PEACE] Faith output in a city; Faith converted from Local Happiness does not count.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RELIGIOUS_POLITICS_TEXT">
@@ -7874,19 +7875,21 @@
 				[COLOR_POSITIVE_TEXT]Patronage[ENDCOLOR] enhances the benefits of City-State friendship.
 
 				[NEWLINE][NEWLINE]Opening Effect:
-				[NEWLINE][ICON_BULLET]The resting point for [ICON_INFLUENCE] Influence with all City-States is increased by 20.
+				[NEWLINE][ICON_BULLET]+5 base [ICON_INFLUENCE] Influence with all City-States.
+				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]+1 Diplomatic Prestige.
 				[NEWLINE][ICON_BULLET]World Wonder Unlocked: Hanseatic League.
 				[NEWLINE][ICON_BULLET]National Wonder Unlocked: National Intelligence Agency.
 				[NEWLINE][NEWLINE]Finishing Bonus:
 				[NEWLINE][ICON_BULLET]Allied City-States to occasionally gift you [ICON_GREAT_PEOPLE] Great People.
-				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]+2 Diplomatic Prestige.
+				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]+1 Diplomatic Prestige.
+				[NEWLINE][ICON_BULLET]Permanent World Congress vote and city-state denounce aid-point costs reduced by 20%.
 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP" >
 			<Text>
 				[COLOR_POSITIVE_TEXT]Philanthropy[ENDCOLOR]
-				[NEWLINE][ICON_BULLET][ICON_GOLD] Gold gifts to City-States produce 100% more [ICON_INFLUENCE] Influence.
+				[NEWLINE][ICON_BULLET][ICON_GOLD] Gold gifts to City-States produce 50% more [ICON_INFLUENCE] Influence.
 				[NEWLINE][ICON_BULLET]+4 [ICON_GOLD] Gold for trade routes with City-States.
 				[NEWLINE][ICON_BULLET]The City-States doubles the resources for you.
 			</Text>
@@ -7894,8 +7897,8 @@
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP" >
 			<Text>
 				[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]Gain 4 [ICON_INFLUENCE] Influence (at Standard speed) per turn  with City-States you have a trade route with.
-				[NEWLINE][ICON_BULLET]Each trade route connected to the city-state provides [ICON_CULTURE]cultural and [ICON_RESEARCH]scientific research output, which is equivalent to 10% of the output of the city-state.
+				[NEWLINE][ICON_BULLET]Gain 2 [ICON_INFLUENCE] Influence (at Standard speed) per turn  with City-States you have a trade route with.
+				[NEWLINE][ICON_BULLET]Each trade route connected to the city-state provides [ICON_CULTURE]cultural and [ICON_RESEARCH]scientific research output, which is equivalent to 15% of the output of the city-state.
 				[NEWLINE][ICON_BULLET]Gain an additional Trade Route slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
@@ -7903,7 +7906,8 @@
 				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR]
 				[NEWLINE][ICON_BULLET][ICON_INFLUENCE]Influence with all City-States degrade 25% slower than normal.
 				[NEWLINE][ICON_BULLET]Gain 25% more [ICON_INFLUENCE] Influence than usual when you achieve any Quests from City-States.
-				[NEWLINE][ICON_BULLET]Gain [ICON_CULTURE] Culture bonus when you achieve any Quests from City-States.
+				[NEWLINE][ICON_BULLET]Gain 4 [ICON_AID_POINT] Aid Points at that City-State when you achieve any Quests from City-States.
+				[NEWLINE][ICON_BULLET]Winning a City-State contest instead grants 8 [ICON_AID_POINT] Aid Points.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
@@ -7918,7 +7922,7 @@
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]Gain 5 more [ICON_INFLUENCE] Influence (at Standard speed) per turn with City-States you could demand tribute from.
+				[NEWLINE][ICON_BULLET]Gain 4 more [ICON_INFLUENCE] Influence (at Standard speed) per turn with City-States you could demand tribute from.
 				[NEWLINE][ICON_BULLET]+100% local military score and +34% global military score when you demand tribute from City-States, and cost of [ICON_INFLUENCE] Influence is reduced to 1/4.
 				[NEWLINE][ICON_BULLET]Gain Food, Production, Culture and Science bonus when you demand tribute from City-States.
 			</Text>
@@ -9339,7 +9343,7 @@
 			<Text>Delphic Oracle</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DELPHI_ORACLE">
-			<Text>+1 [ICON_SPY] Spy Point per turn for the owner of each city following this Religion, +1 [ICON_CULTURE] Culture from Temples</Text>
+			<Text>+1 [ICON_SPY] Spy Point per city, +1 [ICON_PEACE] Faith from Caravansaries</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CONFESSION_SHORT">
 			<Text>Confession</Text>
@@ -10802,7 +10806,7 @@
 
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE">
 			<Text>
-				[ICON_BULLET]Can spend [ICON_GOLD] Gold plus 50 Aid Points to annex or puppet a City-State that has been your ally for 8 turns, permanently keeping that City-State's ally-tier Unique Ability.
+				[ICON_BULLET]Can spend [ICON_GOLD] Gold plus 50 [ICON_AID_POINT]Aid Points to annex or puppet a City-State that has been your ally for 8 turns, permanently keeping that City-State's ally-tier Unique Ability.
 				[NEWLINE][ICON_BULLET]Each old Capital of City-State -2 Lv. at most of its City Hall (non-puppet).
 				[NEWLINE][ICON_BULLET]Unlock the special trading options [Diplomatic Marriage] and [Dual Empire Treaty] (see the Encyclopedia Diplomacy page for details).
 			</Text>
@@ -17082,12 +17086,6 @@
 				[NEWLINE]and forced to confess everything they had recently to [COLOR_POSITIVE_TEXT]{2_name}[ENDCOLOR].
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_MESSAGE_POLICY_CONSULATES_ALERT">
-			<Text>
-				People in [COLOR_POSITIVE_TEXT]{1_name}[ENDCOLOR] appreciated you responding to their request,gain {2_name} point [ICON_CULTURE] culture.
-			</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_PROMOTION_PROMOTION_GENERIC">
 			<Text>Bonus VS {1_PromotionType}</Text>
 			</Row>
@@ -18053,6 +18051,55 @@
 		</Row>
 		<Row Tag="TXT_KEY_DIPLOMACY_DUAL_EMPIRE_TREATY_ADV_QUEST">
 			<Text>How to build a dual empire with other major civilizations? </Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT">
+			<Text>Non-Aggression Pact</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_TT">
+			<Text>
+				Sign a Non-Aggression Pact with this player.
+				[NEWLINE][NEWLINE]Requirements:
+				[NEWLINE][ICON_BULLET]Neither side is at war with the other
+				[NEWLINE][ICON_BULLET]Both sides have an embassy in the other's capital
+				[NEWLINE][ICON_BULLET]The initiator has a spy working as a diplomat in the other's capital
+				[NEWLINE][ICON_BULLET]No defensive pact exists between the two sides
+				[NEWLINE][NEWLINE]The pact lasts 10 turns, during which neither side may declare war on the other.
+				[NEWLINE]Another pact may be signed only after a 15 turn cooldown.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_EXISTS">
+			<Text>[NEWLINE][NEWLINE]The Non-Aggression Pact is in force for {1_Num} more turns.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_COOLDOWN">
+			<Text>[NEWLINE][NEWLINE]Non-Aggression Pact on cooldown, {1_Num} more turns until it can be signed again.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_AT_WAR_TT">
+			<Text>[NEWLINE][NEWLINE]The two sides are at war and cannot sign a Non-Aggression Pact.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_NEED_DIPLOMAT_TT">
+			<Text>[NEWLINE][NEWLINE]The initiator needs a spy working as a diplomat in the other's capital.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_DEFENSIVE_PACT_TT">
+			<Text>[NEWLINE][NEWLINE]A defensive pact already exists between the two sides, so no Non-Aggression Pact can be signed.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
+			<Text>Let us sign a Non-Aggression Pact and secure our borders.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
+			<Text>Our Non-Aggression Pact with {1_CivName:textkey} has expired.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
+			<Text>Non-Aggression Pact with {1_CivName:textkey} expired</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_TO_US">
+			<Text>A deal where {1_CivName:textkey} had a Non-Aggression Pact with us has expired.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_DEAL_EXPIRED_NON_AGGRESSION_PACT_TO_US">
+			<Text>Non-Aggression Pact with {1_CivName:textkey} expired</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_BLOCK_WAR_TT">
+			<Text>You cannot declare war while the Non-Aggression Pact is in effect ({1_Num} turn(s) left).</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_LANDMARK_HEADING4_BODY">
 			<Text>A Landmark Improvement provides loads of culture and tourism to the city.</Text>
@@ -19117,7 +19164,7 @@
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +10% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Cities with your own [ICON_SPY]Spy garrisoned gain +20% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants you a [ICON_SPY]Spy
+				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants 50 [ICON_SPY]Spy Points
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Walls and Castle grant the city +10% [ICON_CULTURE]Culture
@@ -19128,7 +19175,7 @@
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Walls, Castle, Arsenal and Military Base grant the city +10% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]Cities with your own [ICON_SPY]Spy garrisoned gain +20% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants you a [ICON_SPY]Spy
+				[NEWLINE][ICON_BULLET]Each enemy [ICON_SPY]Spy you kill grants 50 [ICON_SPY]Spy Points
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_FRIEND_HELP">
@@ -19196,6 +19243,11 @@
 				[NEWLINE][ICON_BULLET]Each holy city you control grants +20% Religious Pressure to the religion you founded
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CSUA_DENOUNCE_IMMUNITY">
+			<Text>
+				Denunciations of this player have no effect due to the obstruction of their allied city-state.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_JERUSALEM_ALLY_HELP">
 			<Text>
 				Ally Effects:
@@ -19244,8 +19296,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +5% [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each city that has reached Medium size grants +20% [ICON_CULTURE]Culture
-				[NEWLINE][ICON_BULLET]Each city that has reached Large size grants +30% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Every Medium City (15) grants +20% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants +30% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +2% [ICON_FOOD]Food
@@ -19255,8 +19307,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each worked Farm grants the city +5% [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each city that has reached Medium size grants +20% [ICON_CULTURE]Culture
-				[NEWLINE][ICON_BULLET]Each city that has reached Large size grants +30% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Every Medium City (15) grants +20% [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Every Large City (26) grants +30% [ICON_GOLD]Gold
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_FRIEND_HELP">
@@ -19343,18 +19395,18 @@
 		<Row Tag="TXT_KEY_CSUA_WELLINGTON_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]The capital gains +20% [ICON_PRODUCTION]Production and [ICON_FOOD]Food (via the Palace)
+				[NEWLINE][ICON_BULLET]The capital gains +20% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Cities at the first corruption level gain +10% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Each worked Pasture grants the city +3% [ICON_FOOD]Food and [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]The capital gains +8% [ICON_PRODUCTION]Production and [ICON_FOOD]Food (via the Palace)
+				[NEWLINE][ICON_BULLET]The capital gains +8% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WELLINGTON_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]The capital gains +20% [ICON_PRODUCTION]Production and [ICON_FOOD]Food (via the Palace)
+				[NEWLINE][ICON_BULLET]The capital gains +20% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Cities at the first corruption level gain +10% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 				[NEWLINE][ICON_BULLET]Each worked Pasture grants the city +3% [ICON_FOOD]Food and [ICON_GOLD]Gold
 			</Text>
@@ -19362,7 +19414,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WELLINGTON_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]The capital gains +8% [ICON_PRODUCTION]Production and [ICON_FOOD]Food (via the Palace)
+				[NEWLINE][ICON_BULLET]The capital gains +8% [ICON_PRODUCTION]Production and [ICON_FOOD]Food
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_CAPE_TOWN_HELP">
@@ -19465,7 +19517,7 @@
 		<Text>
 			Ally Effects:
 			[NEWLINE][ICON_BULLET]Faith-buying Great Artists, Writers, and Musicians costs 30% less [ICON_PEACE]Faith
-			[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work or Artifact owned grants +2% [ICON_PEACE]Faith empire-wide
+			[NEWLINE][ICON_BULLET]The ally's Great Prophet may construct a Holy Site while it still has more than 1 spread charge left
 			[NEWLINE][ICON_BULLET]During a [ICON_GOLDEN_AGE]Golden Age, generate +25% [ICON_PEACE]Faith empire-wide
 			[NEWLINE]
 			[NEWLINE]Friend Effects:
@@ -19476,7 +19528,7 @@
 		<Text>
 			Ally Effects:
 			[NEWLINE][ICON_BULLET]Faith-buying Great Artists, Writers, and Musicians costs 30% less [ICON_PEACE]Faith
-			[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work or Artifact owned grants +2% [ICON_PEACE]Faith empire-wide
+			[NEWLINE][ICON_BULLET]The ally's Great Prophet may construct a Holy Site while it still has more than 1 spread charge left
 			[NEWLINE][ICON_BULLET]During a [ICON_GOLDEN_AGE]Golden Age, generate +25% [ICON_PEACE]Faith empire-wide
 		</Text>
 	</Row>
@@ -19528,7 +19580,7 @@
 			<Text>Cancel</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SELECT_CITY_STATES_SELECTED">
-			<Text>[ICON_BULLET]Selected {1_num}</Text>
+			<Text>Selected {1_num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_CITY_STATE_HAS_UA">
 			<Text>[COLOR_CYAN]Unique Ability[ENDCOLOR]</Text>
@@ -19644,7 +19696,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+1%[ICON_PEACE] Faith per city in the world following a religion led by the ally, added to the ally's capital
 				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (once per ally)
-				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained
+				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained; the ally's [ICON_INQUISITOR]Inquisitors may also be used in any city-state city
 				[NEWLINE]
 				[NEWLINE]Friend effect:
 				[NEWLINE][ICON_BULLET]+1%[ICON_PEACE] Faith per 2 cities in the world following a religion led by the ally, added to the friend's capital
@@ -19655,7 +19707,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+1%[ICON_PEACE] Faith per city in the world following a religion led by the ally, added to the ally's capital
 				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (once per ally)
-				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained
+				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained; the ally's [ICON_INQUISITOR]Inquisitors may also be used in any city-state city
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WITTENBERG_FRIEND_HELP">
@@ -19790,7 +19842,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 3 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19801,7 +19853,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 3 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 			</Text>
 		</Row>
@@ -19822,6 +19874,9 @@
 		</Row>
 		<Row Tag="TXT_KEY_SPY_POINTS_PROGRESS_TT">
 			<Text>{1_Progress}/{2_Threshold} Spy Points until the next Spy[NEWLINE][COLOR_POSITIVE_TEXT]+{3_PerTurn} per turn[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_NO_SPIES_YET">
+			<Text>No spies recruited yet[NEWLINE]Accumulate [ICON_SPY]Spy Points to earn your first spy.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPY_RANK_3">
 			<Text>Master Spy</Text>
@@ -20148,8 +20203,8 @@
 		<Row Tag="TXT_KEY_CSUA_RIGA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's cities on a river gain +15% [ICON_GOLD]Gold and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Ally's cities that are both on a river and on the coast gain an additional +15% [ICON_GOLD]Gold, [ICON_FOOD]Food, [ICON_CULTURE]Culture and [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Ally's cities on a river gain +12% [ICON_GOLD]Gold and [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Ally's cities that are both on a river and on the coast gain an additional +12% [ICON_GOLD]Gold, [ICON_FOOD]Food, [ICON_CULTURE]Culture and [ICON_PRODUCTION]Production
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Friend's cities on a river gain +6% [ICON_GOLD]Gold and [ICON_FOOD]Food
@@ -20158,8 +20213,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RIGA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's cities on a river gain +15% [ICON_GOLD]Gold and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Ally's cities that are both on a river and on the coast gain an additional +15% [ICON_GOLD]Gold, [ICON_FOOD]Food, [ICON_CULTURE]Culture and [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Ally's cities on a river gain +12% [ICON_GOLD]Gold and [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Ally's cities that are both on a river and on the coast gain an additional +12% [ICON_GOLD]Gold, [ICON_FOOD]Food, [ICON_CULTURE]Culture and [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RIGA_FRIEND_HELP">
@@ -20171,7 +20226,7 @@
 		<Row Tag="TXT_KEY_CSUA_MANILA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's international [ICON_INTERNATIONAL_TRADE]Trade Routes gain +25% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Ally's international [ICON_INTERNATIONAL_TRADE]Trade Routes gain +20% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]For each international [ICON_INTERNATIONAL_TRADE]Trade Route the ally runs, all international Trade Routes gain an extra +2% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]For each [ICON_GOLD]Luxury Resource providing [ICON_HAPPINESS_1]Happiness the ally owns, the nation gains +2% [ICON_FOOD]Food (up to +50%)
 				[NEWLINE]
@@ -20182,7 +20237,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MANILA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's international [ICON_INTERNATIONAL_TRADE]Trade Routes gain +25% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Ally's international [ICON_INTERNATIONAL_TRADE]Trade Routes gain +20% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]For each international [ICON_INTERNATIONAL_TRADE]Trade Route the ally runs, all international Trade Routes gain an extra +2% [ICON_GOLD]Gold
 				[NEWLINE][ICON_BULLET]For each [ICON_GOLD]Luxury Resource providing [ICON_HAPPINESS_1]Happiness the ally owns, the nation gains +2% [ICON_FOOD]Food (up to +50%)
 			</Text>
@@ -20317,18 +20372,18 @@
 		<Row Tag="TXT_KEY_CSUA_TYRE_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Coastal cities take 40% less damage
 				[NEWLINE][ICON_BULLET]Every city on a continent other than your original capital grants the nation +5% [ICON_GOLD]Gold
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +2% [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Coastal cities take 40% less damage
 				[NEWLINE][ICON_BULLET]Every city on a continent other than your original capital grants the nation +5% [ICON_GOLD]Gold
 			</Text>
@@ -20336,7 +20391,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +4% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every Wood Dock or Shipyard grants the nation +2% [ICON_PRODUCTION]Production
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_SP">
@@ -20433,8 +20488,8 @@
 		<Row Tag="TXT_KEY_CSUA_MOMBASA_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +15% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +5% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
+				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +12% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +3% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Friend's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +6% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
@@ -20443,8 +20498,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +15% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
-				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +5% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
+				[NEWLINE][ICON_BULLET]Ally's cities that send out both a land and a sea [ICON_INTERNATIONAL_TRADE]international trade route gain +12% [ICON_GOLD]Gold, [ICON_CULTURE]Culture and [ICON_FOOD]Food
+				[NEWLINE][ICON_BULLET]Each coastal city of the ally grants +3% [ICON_FOOD]Food and [ICON_PRODUCTION]Production nation-wide
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_FRIEND_HELP">
@@ -20482,7 +20537,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]When another civilization calculates its Culture Victory progress against the ally, the ally's accumulated [ICON_CULTURE]Culture is increased by an extra 50%
-				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +4% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
+				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
 				[NEWLINE][ICON_BULLET]When the ally purchases Walls, Barracks, Castle, Armory, Arsenal or Military Base, all living Land units gain +10 XP
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20493,7 +20548,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]When another civilization calculates its Culture Victory progress against the ally, the ally's accumulated [ICON_CULTURE]Culture is increased by an extra 50%
-				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +4% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
+				[NEWLINE][ICON_BULLET]For each civilization whose influence level toward the ally is Unknown, the ally gains +3% [ICON_PRODUCTION]Production and [ICON_FOOD]Food nation-wide (maximum +40%)
 				[NEWLINE][ICON_BULLET]When the ally purchases Walls, Barracks, Castle, Armory, Arsenal or Military Base, all living Land units gain +10 XP
 			</Text>
 		</Row>
@@ -20693,16 +20748,16 @@
 			<Text>This unit takes less damage because of a City-State's unique ability</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_HELP">
-			<Text>[ICON_CITY_STATE]Monaco[NEWLINE][NEWLINE]Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%[NEWLINE][NEWLINE]Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
+			<Text>[ICON_CITY_STATE]Monaco[NEWLINE][NEWLINE]Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold; also grants 1 [ICON_AID_POINT] Aid Point per 500 [ICON_GOLD] Gold wagered[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%[NEWLINE][NEWLINE]Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP">
-			<Text>Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%</Text>
+			<Text>Ally Effects:[NEWLINE][ICON_BULLET]100% of the ally's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]The ally's first [ICON_GOLD] Gold gift to Monaco each turn is a wager: 20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold; also grants 1 [ICON_AID_POINT] Aid Point per 500 [ICON_GOLD] Gold wagered[NEWLINE][ICON_BULLET]While the ally is in a Golden Age, building maintenance is reduced by 50%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_FRIEND_HELP">
 			<Text>Friend Effects:[NEWLINE][ICON_BULLET]40% of the friend's city [ICON_TOURISM] Tourism is converted into [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_DONATION_TT">
-			<Text>[COLOR_POSITIVE_TEXT]Wager:[ENDCOLOR] your first [ICON_GOLD] Gold gift to Monaco each turn is a bet.[NEWLINE]20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Wager:[ENDCOLOR] your first [ICON_GOLD] Gold gift to Monaco each turn is a bet.[NEWLINE]20% nothing, 25% half refund, 35% full refund, 15% double, 4% triple, 1% tenfold.[NEWLINE]Every 500 [ICON_GOLD] Gold wagered grants 1 [ICON_AID_POINT] Aid Point.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GOLD_GAMBLE_NOT_PLACED">
 			<Text>[COLOR_POSITIVE_TEXT]Wager this turn:[ENDCOLOR] not yet placed.</Text>
@@ -20741,7 +20796,7 @@
 		<Row Tag="TXT_KEY_CSUA_BUENOS_AIRES_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]+1 [ICON_GREAT_MUSICIAN]Great Musician point in each of the ally's cities, and +1 more for each City Scale building in those cities
+				[NEWLINE][ICON_BULLET]+1 [ICON_GREAT_MUSICIAN]Great Musician point in each of the ally's cities, and +1 more for each City Scale level reached (1/6/15/26/40/60/80 pop)
 				[NEWLINE][ICON_BULLET]The ally's [ICON_GREAT_MUSICIAN]Great Musicians do not die after creating a [ICON_GREAT_WORK]Great Work of Music; they lose the ability to create another one and keep only 50% of their [ICON_TOURISM]Tourism from concerts
 				[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work of Music owned grants +5% national [ICON_TOURISM]Tourism
 				[NEWLINE]
@@ -20752,7 +20807,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUENOS_AIRES_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]+1 [ICON_GREAT_MUSICIAN]Great Musician point in each of the ally's cities, and +1 more for each City Scale building in those cities
+				[NEWLINE][ICON_BULLET]+1 [ICON_GREAT_MUSICIAN]Great Musician point in each of the ally's cities, and +1 more for each City Scale level reached (1/6/15/26/40/60/80 pop)
 				[NEWLINE][ICON_BULLET]The ally's [ICON_GREAT_MUSICIAN]Great Musicians do not die after creating a [ICON_GREAT_WORK]Great Work of Music; they lose the ability to create another one and keep only 50% of their [ICON_TOURISM]Tourism from concerts
 				[NEWLINE][ICON_BULLET]Each [ICON_GREAT_WORK]Great Work of Music owned grants +5% national [ICON_TOURISM]Tourism
 			</Text>
@@ -20799,40 +20854,106 @@
 			<Text>[ICON_GOLD]Gold paid each turn to the city-states you aid.[NEWLINE][ICON_BULLET]Deducted straight from the treasury, regardless of your gold rate[NEWLINE][ICON_BULLET]Charged once per turn for each aided city-state</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_SPEND">
-			<Text>Aid Points: {1_Num}</Text>
+			<Text>[ICON_AID_POINT]Aid Points: {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_SPEND_TT">
-			<Text>You have accumulated {1_Num} Aid Points with this City-State.[NEWLINE]A major civilization builds up 1 Aid Point per turn with a City-State while it is providing economic aid to it. Aid Points can be spent on the actions below.</Text>
+			<Text>You have accumulated {1_Num} [ICON_AID_POINT]Aid Points with this City-State.[NEWLINE]A major civilization builds up 1 [ICON_AID_POINT]Aid Point per turn with a City-State while it is providing economic aid to it. [ICON_AID_POINT]Aid Points can be spent on the actions below.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_REROLL">
 			<Text>Reroll Quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_REROLL_TT">
-			<Text>Spend {1_Num} Aid Points to immediately discard the personal quests this City-State currently has for you and draw new ones.</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to immediately discard the personal quests this City-State currently has for you and draw new ones.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_BULLY">
-			<Text>Bully {1_Num}[ICON_GOLD] with Aid Points</Text>
+			<Text>Bully {1_Num}[ICON_GOLD] with [ICON_AID_POINT]Aid Points</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_BULLY_TT">
-			<Text>Spend {1_Num} Aid Points to demand [ICON_GOLD]Gold from the City-State without losing any Influence and without angering other civilizations.</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to demand [ICON_GOLD]Gold from the City-State without losing any Influence and without angering other civilizations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT">
 			<Text>Choose Gifted Unit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT_TT">
-			<Text>Spend {1_Num} Aid Points to choose the unit type this Militaristic City-State will gift you next.[NEWLINE][ICON_BULLET]Once chosen it can be previewed in the City-State screen[NEWLINE][ICON_BULLET]The gifted unit arrives with +15 Experience</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to choose the unit type this Militaristic City-State will gift you next.[NEWLINE][ICON_BULLET]Once chosen it can be previewed in the City-State screen[NEWLINE][ICON_BULLET]The gifted unit arrives with +15 Experience</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_NEXT_GP">
 			<Text>Choose Next Great Person</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_NEXT_GP_TT">
-			<Text>Spend {1_Num} Aid Points to choose the type of the next Great Person granted by the Patronage finisher. The points are charged to this City-State.</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to choose the type of the next Great Person granted by the Patronage finisher. The points are charged to this City-State.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS">
 			<Text>Hasten Congress Session</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS_TT">
-			<Text>Spend {1_Num} Aid Points to pull the next World Congress / United Nations session forward by {2_Num} turns.[NEWLINE][ICON_BULLET]The countdown is shared by every civilization, so all of them benefit[NEWLINE][ICON_BULLET]Unavailable while a session is in progress, or when {2_Num} or fewer turns remain</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to pull the next World Congress / United Nations session forward by {2_Num} turns.[NEWLINE][ICON_BULLET]The countdown is shared by every civilization, so all of them benefit[NEWLINE][ICON_BULLET]Unavailable while a session is in progress, or when {2_Num} or fewer turns remain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE">
+			<Text>Denounce in the City-State's Name</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this city-state denounce a civilization you have already denounced.[NEWLINE][ICON_BULLET]The target loses 5% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
+			<Text>Ask the City-State to Broker a Ceasefire</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE_TT">
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this neutral city-state broker a ceasefire between you and a civilization you are at war with.[NEWLINE][ICON_BULLET]The city-state must not be at war with either side[NEWLINE][ICON_BULLET]The ceasefire takes effect immediately, and allied city-states on both sides follow it[NEWLINE][ICON_BULLET]This is only a ceasefire, not a formal peace treaty; war may resume after the truce</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PERMANENT_VOTE">
+			<Text>Buy a Permanent Vote</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PERMANENT_VOTE_TT">
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points for a permanent +1 vote in the World Congress / United Nations.[NEWLINE][ICON_BULLET]Can only be bought once per city-state[NEWLINE][ICON_BULLET]The purchase is not reset if the city-state is resurrected</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_EMERGENCY_PROPOSAL">
+			<Text>Request an Emergency Proposal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_EMERGENCY_PROPOSAL_TT">
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points for an extra proposal slot in the next session.[NEWLINE][ICON_BULLET]Only usable within 3 turns before a session[NEWLINE][ICON_BULLET]You must have no proposal right; each session has only one emergency slot, first come first served</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
+			<Text>Choose a Denouncement Target</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
+			<Text>Choose a Ceasefire Target</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
+			<Text>{1} has denounced you. Your international influence has fallen sharply.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
+			<Text>Denounced by a City-State</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
+			<Text>You had {1} denounce {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
+			<Text>City-State Denouncement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
+			<Text>{1} has denounced {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
+			<Text>City-State Denouncement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
+			<Text>[NEWLINE]Intelligence analysis indicates that {1} forced this denouncement.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
+			<Text>You bought a permanent World Congress seat at {1}; your United Nations vote is permanently +1.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_PERMANENT_VOTE">
+			<Text>Permanent Vote</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_PERMANENT_VOTE">
+			<Text>[NEWLINE][ICON_BULLET]Permanent seats bought at city-states: +{1_NumVotes}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_EMERGENCY_PROPOSAL">
+			<Text>You gained an emergency proposal slot through {1}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_EMERGENCY_PROPOSAL">
+			<Text>Emergency Proposal</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POPUP_MINOR_BULLY_TREASURY_SHARE">
 			<Text>[NEWLINE](+{1_Num}[ICON_GOLD] seized from their treasury)</Text>
@@ -20844,7 +20965,7 @@
 			<Text>Choose Next Great Person</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_COST">
-			<Text>Costs {1_Num} Aid Points</Text>
+			<Text>Costs {1_Num} [ICON_AID_POINT]Aid Points</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_SELECTED">
 			<Text>Selected: {1_Str}</Text>
@@ -21090,10 +21211,10 @@
 			<Text>This Venetian unique Great Person replaces the Great Merchant. Aside from the ability to Conduct a Trade Mission, the Merchant of Venice can purchase City-States outright, bringing them under Venetian control as a Puppet. Buying out a [ICON_CITY_STATE] City-State permanently grants its ally-tier Unique Ability.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POP_CSTATE_BUYOUT_TT">
-			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE]Annexing permanently grants you this City-State's ally-tier Unique Ability.</Text>
+			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} [ICON_AID_POINT]Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE]Annexing permanently grants you this City-State's ally-tier Unique Ability.</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT">
-			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]You need {2_AidPoints} Aid Points banked with this City-State to annex it; you have {3_HavePoints}.[ENDCOLOR]</Text>
+			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} [ICON_AID_POINT]Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]You need {2_AidPoints} [ICON_AID_POINT]Aid Points banked with this City-State to annex it; you have {3_HavePoints}.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DEMOGRAPHICS_FULL_RANK_BUTTON">
 			<Text>Full Rank</Text>
@@ -21144,10 +21265,52 @@
 			<Text>v11 Update Log</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_0">
-			<Text>SP 11.0 Update</Text>
+			<Text>I. City-State UAs (CSUA)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_1">
+			<Text>II. Spy System Expansion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_2">
+			<Text>III. Feature Integration</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_3">
+			<Text>IV. New UI</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_4">
+			<Text>V. Luxury Depreciation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_5">
+			<Text>VI. Other New Content</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_6">
+			<Text>VII. Bug Fixes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_7">
+			<Text>VIII. 64-Bit Patch Release</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_0_HELP">
-			<Text>The full name of this version is Super Power V11 - Pillars of Sovereignty[NEWLINE]This update is extensive and mainly includes the following:[NEWLINE]I. Core of the Major Version - City-State Unique Abilities (CSUA)[NEWLINE]1. All 58 City-States now have a unique UA, providing powerful assistance to their allies or friends during the game;[NEWLINE]City-State UA information is now displayed in the Civilopedia, the hover City-State banner, and other places, greatly increasing the importance of City-States.[NEWLINE]2. The single-player Advanced Setup now allows selecting City-States that are guaranteed to appear in the current game;[NEWLINE]3. Because City-State allies have been greatly strengthened, several balance mechanisms for the number of City-State allies have been added:[NEWLINE]a. Diplomatic Prestige mechanic:[NEWLINE]Players gain base Diplomatic Prestige according to their era (0 in the Ancient Era, then +1 per era);[NEWLINE]Some policies, beliefs, wonders, leader traits, City-State UAs, and World Congress projects provide additional Diplomatic Prestige;[NEWLINE]When the number of allied City-States exceeds the player's current Diplomatic Prestige, each excess ally causes penalties:[NEWLINE](1) Influence gained from any source -10% (after ten excess allies, Influence with any City-State can no longer be increased);[NEWLINE](2) National Unhappiness from population +15%;[NEWLINE](3) City-State Influence natural decay speed +50%;[NEWLINE]b. Economic Aid mechanic:[NEWLINE]From the start of the game, all City-States continuously cycle Economic Aid; each round lasts 20 turns (modified by game speed), and the next round begins immediately after one ends;[NEWLINE]Major civilizations can declare participation in a City-State's Economic Aid in the City-State diplomacy screen (similar to declaring protection); while participating, they pay Gold per turn (the amount rises with the world era,[NEWLINE]starting at 1 in the Ancient Era and +1 per subsequent era). If not manually withdrawn, Economic Aid automatically renews. In the Diplomacy Overview - City-States screen, players can check which City-States should be automatically re-signed after aid is interrupted;[NEWLINE](1) Non-ally participation: +1 Influence with that City-State per turn; withdrawing early has no penalty;[NEWLINE](2) Ally participation: Influence does not decay each turn; if an ally does not participate in the aid, it loses 1 Influence per turn;[NEWLINE](3) Ally withdraws early: immediately -20 Influence, then -1 Influence per turn, and cannot rejoin before the end of the current round;[NEWLINE](4) Non-ally withdraws early: no penalty, and cannot rejoin before the end of the current round;[NEWLINE](5) Declaring war on the City-State automatically terminates the aid and settles it as a withdrawal; if the City-State or the player is eliminated, the aid relationship ends immediately;[NEWLINE](6) Economic Aid Gold enters the City-State's treasury; when the City-State is bullied, it additionally pays 15% of its treasury cash;[NEWLINE](7) New City-State Palace effect: for every 10 Gold it holds, enemy units within its territory have -1% Combat Strength;[NEWLINE]c. Dynamic Influence threshold mechanic:[NEWLINE](1) The Influence required to become a City-State's ally is no longer a fixed 60, but rises with the era;[NEWLINE](2) Current thresholds: Ancient 60, Classical 90, Medieval 150, Renaissance 240, Industrial 300, Electric 400, World War 500, Atomic 600, Information 750, Future 900;[NEWLINE](3) Among all civilizations whose Influence reaches the ally threshold, the one with the highest Influence becomes the City-State's ally;[NEWLINE](4) Great Merchants and Venetian Merchants now provide Influence that increases with the era (40); Zheng He's Treasure Ship provides 10;[NEWLINE](5) The Forbidden City now reduces the Influence threshold for becoming a City-State's ally by 15%; as a balance, its effect of reducing Corruption Unhappiness is reduced from 50% to 25%;[NEWLINE]d. Aid Points mechanic:[NEWLINE](1) While providing Economic Aid to a City-State, the player gains 1 Aid Point per turn;[NEWLINE](2) Aid Points are roughly an alternative form of Influence, but can only be spent on that City-State;[NEWLINE](3) Completing a City-State's Gold quest grants a large amount of extra Aid Points;[NEWLINE](4) Aid Points can be used to: refresh the quests given by that City-State, offset the negative effects of bullying the City-State,[NEWLINE]designate the unit that City-State will gift next time, and accelerate World Congress/United Nations proceedings.[NEWLINE]e. New City-State quests:[NEWLINE](1) Complete a specified National Wonder; no special reward[NEWLINE](2) Have a specified building in X cities nationwide (buildings requiring Coastal/River or special resources will not be rolled); no special reward[NEWLINE](3) Discover a specified city/City-State (no longer triggered after the Industrial Era); reward is Gold modified by game speed[NEWLINE](4) Cut off trade routes with a specified City-State (only triggered when a trade route leads to the City-State, and judged the same as demanding tribute); no special reward[NEWLINE]Simulated scenario: the City-State issuing the quest has poor relations with the City-State our trade route connects to, and does not want our trade route to help its rival develop;[NEWLINE](5) The player is expected to become the ally of a specified City-State (only triggered when the player's Diplomatic Prestige surplus is &gt;= 2); reward is Gold modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest believes our alliance is not strong enough and needs to bring in more City-States;[NEWLINE](6) Research a specified technology within the quest deadline (within 30 x game speed turns, research a random technology of the next era); reward is Culture modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we achieve a key breakthrough in this field;[NEWLINE](7) Send a spy to that City-State and complete an election rigging mission (success not required; failure counts; only issued after the Renaissance Era); reward is Gold modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we strike at other parties within its territory;[NEWLINE](8) Declare war on a specified player (only triggered when that player declares war on this City-State, and issued to all civilizations not at war with the City-State and at war with that civilization); reward is Gold modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we join their war against an enemy civilization;[NEWLINE](9) Capture a player's original capital (issued to all civilizations not at war with the City-State and at war with that civilization); the sole reward is one Master Spy;[NEWLINE]Once a player completes this quest, it will not be issued again for the rest of the game, and all players who have not completed it lose the quest.[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we thoroughly defeat their enemy;[NEWLINE](10) Declare at the World Congress that this City-State is protected by International Law (enemy units of other civilizations within its territory can be attacked by any civilization without declaring war on the unit's owner);[NEWLINE]Only triggered after the World Congress opens, and the quest lasts until the end of the next proposal. Reward: 2 additional World Congress votes;[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we protect its land from the ravages of war;[NEWLINE](11) Propose trade sanctions against a civilization at the World Congress (same as 8.). Reward is Gold modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we apply economic pressure on an enemy civilization;[NEWLINE](12) Propose at the World Congress to repeal the City-State embargo (only triggered while the City-State embargo is in effect). Reward is Gold modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we help them open up foreign exchange channels;[NEWLINE](13) Complete a massive donation to that City-State within the quest deadline (5000 Gold, or Faith for the ally of Kathmandu). Reward is Culture modified by game speed and 30 Aid Points[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we provide aid to help it through a crisis.[NEWLINE](14) Sign a Research Agreement with a specified civilization (triggered when neither side is at war and both have more than 60 Influence with the City-State). Reward is Culture modified by game speed[NEWLINE]Simulated scenario: the City-State issuing the quest hopes we participate more in cutting-edge technology research;[NEWLINE]f. Civilization modifiers related to City-States:[NEWLINE](1) After a Venetian Merchant purchases a City-State, the purchaser permanently gains that City-State's ally-tier Unique Ability;[NEWLINE](2) Greece's UA gains +2 Diplomatic Prestige, but its Influence gain effect is reduced;[NEWLINE](3) New Roman UA: after conquering a City-State's original capital, permanently gain that City-State's ally-tier Unique Ability;[NEWLINE](4) Austria's UA changed: annexing a City-State now costs an additional 50 Aid Points,[NEWLINE]and after annexation the annexing civilization permanently gains that City-State's ally-tier Unique Ability;[NEWLINE]II. Spy System Expansion[NEWLINE]1. New 4th spy rank - Master Spy:[NEWLINE]Spy ranks are now "Recruit -&gt; Agent -&gt; Special Agent -&gt; Master Spy";[NEWLINE]A Special Agent must have completed all of the following three deeds before being promoted to Master Spy:[NEWLINE](1) Successfully steal a technology;[NEWLINE](2) Kill an enemy spy;[NEWLINE](3) Successfully stage a City-State coup.[NEWLINE]Whenever a civilization produces a Master Spy, an announcement is made to all civilizations; besides promotion, a Master Spy can also be obtained directly from a City-State quest reward; in the Espionage Overview, Master Spies are shown with the highest-rank golden icon.[NEWLINE]2. Master Spy espionage abilities:[NEWLINE]a. Coup Enhancement: City-State coups staged by a Master Spy have their Influence deficit halved;[NEWLINE]b. Coup Defense: when an ally's Master Spy is stationed in the City-State as a counter-spy, enemy coups against that City-State always fail;[NEWLINE]c. Clean Getaway: when a Master Spy performs a mission, the detection check is -100;[NEWLINE]d. Counter-Espionage: for each Master Spy of ours serving as a counter-spy, our detection check against enemy spies is +10.[NEWLINE]3. Master Spy cross-domain abilities:[NEWLINE]a. Vote Bargaining: a Master Spy diplomat stationed in another civilization's capital reduces the price at which that civilization sells World Congress votes by 80%;[NEWLINE]b. Administrative Purge: for each Master Spy of ours serving as a counter-spy, Corruption in all cities nationwide is -5%;[NEWLINE]c. Immigration Guidance: a Master Spy diplomat stationed in the source civilization increases the immigration speed from that civilization to ours by +100%;[NEWLINE]d. Diplomatic Prestige: each Master Spy diplomat stationed abroad provides +1 Diplomatic Prestige;[NEWLINE]e. Congressional Clout: a Master Spy diplomat is worth 3 votes in the World Congress (not provided when diplomat votes are not unlocked).[NEWLINE]4. Spy Points mechanic:[NEWLINE](1) Spy Points are added, similar to Great General points, provided each turn by buildings, policies, beliefs, and leader traits;[NEWLINE](2) Upon reaching a threshold, a new spy is automatically obtained; each new spy raises the threshold,[NEWLINE]with the increase growing in stages as the cumulative number of spies rises; the first spy threshold is 100, and each subsequent one requires +50;[NEWLINE](3) The Espionage Overview now has a Spy Points progress bar, and building tooltips also show Spy Point output.[NEWLINE]5. Consult Diplomat:[NEWLINE]A new "Consult Diplomat" button is added to the AI trade screen, revealing that civilization's bottom-line evaluation of the deal; the level of detail depends on the rank of the diplomat stationed in its capital:[NEWLINE]Agent shows the value ratio, Special Agent shows the total score and difference, and Master Spy shows the full itemized breakdown.[NEWLINE]6. Diplomacy Bargain:[NEWLINE]After stationing a diplomat in a civilization's capital, "Diplomacy Bargain" can be initiated in the trade screen, with a chance to trigger diplomatic cooperation, increasing the value of our Gold per turn to that civilization by 20% this turn; after triggering, it goes on cooldown;[NEWLINE]If a deal reached through Diplomacy Bargain is judged to be improper profiteering, the diplomat stationed in that civilization is demoted to the lowest rank, Recruit.[NEWLINE]7. Election rigging scales with spy rank:[NEWLINE](1) The Influence reward for winning a City-State election is "40 + spy rank squared x 5" (Agent 45, Special Agent 60, Master Spy 85);[NEWLINE](2) The loser's Influence loss is "5 + own Influence x 2% x winning spy's rank";[NEWLINE](3) Permanent ally City-States no longer participate in election settlement; neither winner nor loser is affected.[NEWLINE]8. Intelligence gathering details:[NEWLINE]The Espionage Overview has been reworked; when a spy gathers intelligence in an enemy city, the sources of each turn's output are itemized[NEWLINE](base output, that city's buildings, that civilization's buildings/wonders, that civilization's policies, our policies, City-State UAs, spy rank, spy speed, etc.).[NEWLINE]III. Feature Integration[NEWLINE]1. Specialist Slot Integration (MPDLL)[NEWLINE]Buildings of the same class can now provide Specialist Slots at the same time; Specialist Slots are no longer tied to building classes;[NEWLINE]2. Air Combat Integration[NEWLINE]Clicking the Sortie button now shows a real Sortie vs. Interception combat preview; fixed the bug where intercepting units without ranged attack dealt incorrect air combat damage,[NEWLINE]and modified the combat strength calculation rules for Sortie and Interception:[NEWLINE](1) Sortie and Interception are both resolved as "ranged attacks" (in the base game the intercepting side used its domain-specific defense value, causing naval interceptors to be one-shot while sortie aircraft took no damage);[NEWLINE](2) Units without ranged attack intercept using 50% of their base melee strength;[NEWLINE](3) Sortie and Interception promotion bonuses now stack additively with other modifiers (previously they multiplied the final strength, also amplifying domain bonuses, strategic resource penalties, and other modifiers);[NEWLINE](4) Sortie rules moved from Lua into the DLL; the preview shows two-way damage and lists the details of Sortie/Interception strength modifiers;[NEWLINE](5) Air Superiority Fighters, Carrier Fighters, Attack Aircraft, and Strategic Bombers gain: when fighting air units, +10% ranged suppression for each extra point of range;[NEWLINE](6) Damage taken by sortie aircraft from intercepting units is reduced to 50% of normal; the sortie side gains 4 attack experience (applies to all three paths: air interception, ground anti-air, and ground targets);[NEWLINE](7) Fixed the bug where stacked attacks by ground units could accidentally damage the attacking side's aircraft carrier;[NEWLINE](8) Corrected the descriptions of several anti-air and air combat promotions to match the actual values (e.g., Air Superiority Fighters can intercept twice per turn, the +400% Sortie strength of Air Sortie, and the anti-helicopter bonus against helicopters, etc.).[NEWLINE](9) New Anti-Aircraft Fire promotion: +100% Combat Strength when intercepting;[NEWLINE]3. International Immigration Integration[NEWLINE]International Immigration is now built into MPDLL, and the immigration progress UI has been modified;[NEWLINE]4. Building Upgrade Integration[NEWLINE]Building upgrades are now implemented in MPDLL, and no longer notify the player city by city and building by building; instead, a single notification on the right lists which buildings were upgraded.[NEWLINE]Test: AI at difficulty level 8 can now also automatically trigger building upgrade effects;[NEWLINE]IV. New UI[NEWLINE]1. Hovering over the top Science display shows the source of the Science threshold; hovering over Culture shows the source of the policy threshold; hovering over Happiness adds some Happiness UI;[NEWLINE]2. Great Person progress per turn is now correctly displayed for cities even when no population is assigned to Specialist Slots;[NEWLINE]3. The Super Power update log is now built into the Civilopedia home page;[NEWLINE]4. The trade route preview now shows more detailed sources of Gold income;[NEWLINE]5. The Info Report can now display complete ranking tables for various statistics;[NEWLINE]V. Luxury Resource Depreciation[NEWLINE]The Happiness from some luxury resources decreases as eras advance, down to a minimum of 1. This change is prerequisite 1 for the upcoming luxury resource processing;[NEWLINE]VI. Civilian Passage Rule Changes[NEWLINE]1. Unlimited stacking of civilians remains unchanged;[NEWLINE]2. Settlers and Venetian Merchants are now considered "Expansion Units";[NEWLINE]3. All regular military units can now block other civilizations' "Expansion Units" as before;[NEWLINE]4. Same-team players, City-State allies, and City-State friends will not block the player's "Expansion Units";[NEWLINE]5. Other civilian units maintain free passage as before;[NEWLINE]6. Naval transport rules remain unchanged;[NEWLINE]VII. Other New Content[NEWLINE]1. New World Wonder: Apadana Palace, provides 3 Spy Points;[NEWLINE]2. New beliefs:[NEWLINE](1) Delphic Oracle (Pantheon): each city following this Religion provides +1 Spy Point to its owner, and Temples provide +1 Culture;[NEWLINE](2) Confession (Founder): the founder of this Religion gains +2 Spy Points per turn, and cities following this Religion have -100 Corruption Score;[NEWLINE](3) Papal Legate (Founder): +1 Diplomatic Prestige, Influence recovery speed with City-States +50%, and decay speed -25%.[NEWLINE]3. Piety and Honor policy changes:[NEWLINE](1) Piety opener added: base Influence with City-States sharing your majority religion +5;[NEWLINE](2) Piety finisher added: +1 Influence per turn with City-States that follow the religion you founded;[NEWLINE](3) Honor opener added: base Influence with Militaristic City-States +10, and units gifted by City-States gain +10 extra experience;[NEWLINE](4) Honor finisher added: units gifted by City-States gain the promotion "Free from Body Count".[NEWLINE]4. Player-founded religions now exert +33% religious pressure on their own cities;[NEWLINE]5. AI no longer wastes Faith buying Great Prophets to relieve religious pressure, but uses Inquisitors instead;[NEWLINE]6. City-States now use Gold to purchase trade route bonus buildings and city defense buildings;[NEWLINE]7. Regular military units may now obstruct other civilizations' settler-type units (Settlers, Venetian Merchants);[NEWLINE]8. New World Congress resolutions: World Bank, World Health Organization, and International Maritime Organization.[NEWLINE][NEWLINE]VIII. Bug Fixes:[NEWLINE]1. Open Borders agreements are now player-level instead of team-level; a teammate opening borders no longer opens yours as well;[NEWLINE]2. Fixed a multiplayer reload bug caused by selecting Goody Huts;[NEWLINE]3. Fixed a bug where the Piety tier-2 policy reduced Happiness when Faith output was negative;[NEWLINE]4. Fixed a bug where City-State buildings did not generate income for player trade routes;[NEWLINE]5. Fixed a bug where multiplayer saved games would skip a turn;</Text>
+			<Text>The full name of this version is Super Power V11 - Pillars of Sovereignty[NEWLINE]This update is extensive and mainly includes the following:[NEWLINE]1. All 58 City-States now have a unique UA, providing powerful assistance to their allies or friends during the game;[NEWLINE]City-State UA information is now displayed in the Civilopedia, the hover City-State banner, and other places, greatly increasing the importance of City-States.[NEWLINE]2. The single-player Advanced Setup now allows selecting City-States that are guaranteed to appear in the current game;[NEWLINE]3. Because City-State allies have been greatly strengthened, several balance mechanisms for the number of City-State allies have been added:[NEWLINE]a. Diplomatic Prestige mechanic:[NEWLINE]Players gain base Diplomatic Prestige according to their era (0 in the Ancient Era, then +1 per era);[NEWLINE]Some policies, beliefs, wonders, leader traits, City-State UAs, and World Congress projects provide additional Diplomatic Prestige;[NEWLINE]When the number of allied City-States exceeds the player's current Diplomatic Prestige, each excess ally causes penalties:[NEWLINE](1) Influence gained from any source -10% (after ten excess allies, Influence with any City-State can no longer be increased);[NEWLINE](2) National Unhappiness from population +15%;[NEWLINE](3) While over the prestige limit, each extra ally increases the City-State Influence natural decay speed by +50%, with no cap;[NEWLINE]b. Economic Aid mechanic:[NEWLINE]From the start of the game, all City-States continuously cycle Economic Aid; each round lasts 20 turns (modified by game speed), and the next round begins immediately after one ends;[NEWLINE]Major civilizations can declare participation in a City-State's Economic Aid in the City-State diplomacy screen (similar to declaring protection); while participating, they pay Gold per turn (the amount rises with the world era,[NEWLINE]starting at 1 in the Ancient Era and +1 per subsequent era). If not manually withdrawn, Economic Aid automatically renews. In the Diplomacy Overview - City-States screen, players can check which City-States should be automatically re-signed after aid is interrupted;[NEWLINE](1) Non-ally participation: +1 Influence with that City-State per turn; withdrawing early has no penalty;[NEWLINE](2) Ally participation: Influence does not decay each turn; if an ally does not participate in the aid, it loses 1 Influence per turn;[NEWLINE](3) Ally withdraws early: immediately -20 Influence, then -1 Influence per turn, and cannot rejoin before the end of the current round;[NEWLINE](4) Non-ally withdraws early: no penalty, and cannot rejoin before the end of the current round;[NEWLINE](5) Declaring war on the City-State automatically terminates the aid and settles it as a withdrawal; if the City-State or the player is eliminated, the aid relationship ends immediately;[NEWLINE](6) Economic Aid Gold enters the City-State's treasury; when the City-State is bullied, it additionally pays 15% of its treasury cash;[NEWLINE](7) New City-State Palace effect: for every 10 Gold it holds, enemy units within its territory have -1% Combat Strength;[NEWLINE]c. Dynamic Influence threshold mechanic:[NEWLINE](1) The Influence required to become a City-State's ally is no longer a fixed 60, but rises with the era;[NEWLINE](2) Current thresholds: Ancient 60, Classical 90, Medieval 150, Renaissance 240, Industrial 300, Electric 400, World War 500, Atomic 600, Information 750, Future 900;[NEWLINE](3) Among all civilizations whose Influence reaches the ally threshold, the one with the highest Influence becomes the City-State's ally;[NEWLINE](4) Great Merchants and Venetian Merchants now provide Influence that increases with the era (40); Zheng He's Treasure Ship provides 10;[NEWLINE](5) The Forbidden City now reduces the Influence threshold for becoming a City-State's ally by 15%; as a balance, its effect of reducing Corruption Unhappiness is reduced from 50% to 25%;[NEWLINE]d. Aid Points mechanic:[NEWLINE](1) While providing Economic Aid to a City-State, the player gains 1 Aid Point per turn;[NEWLINE](2) Aid Points are roughly an alternative form of Influence, but can only be spent on that City-State;[NEWLINE](3) Completing a City-State's Gold quest grants a large amount of extra Aid Points;[NEWLINE](4) Aid Points can be used to: refresh the quests given by that City-State, offset the negative effects of bullying the City-State,[NEWLINE]designate the unit that City-State will gift next time, and accelerate World Congress/United Nations proceedings;[NEWLINE](5) Denounce a civilization you have already denounced in the name of a City-State (20 points); the target loses 5% Influence with all City-States. The same City-State can only sell this against the same target once every 20 turns, but it can be bought from multiple City-States at the same time;[NEWLINE](6) Ask a neutral City-State to broker a peace (40 points), requiring that neither warring side is at war with that City-State;[NEWLINE](7) Buy a permanent vote (60 points): +1 World Congress/United Nations vote permanently, once per City-State (not refreshed if it is revived); cannot be purchased while the Congress is in session (wait for the next session);[NEWLINE](8) Request an emergency proposal (40 points): within 3 turns before a session and without proposal rights, gain one extra proposal slot, once per session.[NEWLINE]e. New City-State quests (further details are in the Civilopedia):[NEWLINE](1) Complete a specified National Wonder;[NEWLINE](2) Have a specified building in X cities nationwide (buildings requiring Coastal/River or special resources will not be rolled);[NEWLINE](3) Discover a specified city/City-State (no longer triggered after the Industrial Era); reward is Gold modified by game speed[NEWLINE](4) Cut off trade routes with a specified City-State (only triggered when a trade route leads to the City-State, and judged the same as demanding tribute);[NEWLINE](5) The player is expected to become the ally of a specified City-State (only triggered when the player's Diplomatic Prestige surplus is &gt;= 2);[NEWLINE](6) Research a specified technology within the quest deadline (within 30 x game speed turns, research a random technology of the next era);[NEWLINE](7) Send a spy to that City-State and complete an election rigging mission (success not required; failure counts; only issued after the Renaissance Era);[NEWLINE](8) Declare war on a specified player (only triggered when that player declares war on this City-State, and issued to all civilizations not at war with the City-State and at war with that civilization);[NEWLINE](9) Capture a player's original capital (issued to all civilizations not at war with the City-State and at war with that civilization); the sole reward is one Master Spy;[NEWLINE]Once a player completes this quest, it will not be issued again for the rest of the game, and all players who have not completed it lose the quest.[NEWLINE](10) Declare at the World Congress that this City-State is protected by International Law (enemy units of other civilizations within its territory can be attacked by any civilization without declaring war on the unit's owner);[NEWLINE]Only triggered after the World Congress opens, and the quest lasts until the end of the next proposal.[NEWLINE](11) Propose trade sanctions against a civilization at the World Congress (same as 8.).[NEWLINE](12) Propose at the World Congress to repeal the City-State embargo (only triggered while the City-State embargo is in effect).[NEWLINE](13) Complete a massive donation to that City-State within the quest deadline (5000 Gold, or Faith for the ally of Kathmandu).[NEWLINE](14) Sign a Research Agreement with a specified civilization (triggered when neither side is at war, both have more than 30 Influence with the City-State, and both have a free personal quest slot; both sides receive the quest, and an AI with the quest will proactively declare friendship and sign the Research Agreement).[NEWLINE](15) Establish an international trade route to a specified city (only issued by mercantile City-States; at least one of your cities must be able to establish a trade route to that city;[NEWLINE]f. Civilization modifiers related to City-States:[NEWLINE](1) After a Venetian Merchant purchases a City-State, the purchaser permanently gains that City-State's ally-tier Unique Ability;[NEWLINE](2) Greece's UA gains +2 Diplomatic Prestige, but its Influence gain effect is reduced;[NEWLINE](3) New Roman UA: after conquering a City-State's original capital, permanently gain that City-State's ally-tier Unique Ability;[NEWLINE](4) Austria's UA changed: annexing a City-State now costs an additional 50 Aid Points, and after annexation the annexing civilization permanently gains that City-State's ally-tier Unique Ability;[NEWLINE]4. City-State Influence natural decay:[NEWLINE]When a City-State's Influence exceeds its baseline Influence, it naturally decays by 1% of current Influence per turn (minimum 1 point); when below the ally threshold, this is halved to 0.5% per turn; hostile City-States and aggressors still use higher decay rates.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_1_HELP">
+			<Text>1. New 4th spy rank - Master Spy:[NEWLINE]Spy ranks are now "Recruit -&gt; Agent -&gt; Special Agent -&gt; Master Spy";[NEWLINE]A Special Agent must have completed all of the following three deeds before being promoted to Master Spy:[NEWLINE](1) Successfully steal a technology;[NEWLINE](2) Kill an enemy spy;[NEWLINE](3) Successfully stage a City-State coup.[NEWLINE]Whenever a civilization produces a Master Spy, an announcement is made to all civilizations; besides promotion, a Master Spy can also be obtained directly from a City-State quest reward; in the Espionage Overview, Master Spies are shown with the highest-rank golden icon.[NEWLINE]2. Master Spy espionage abilities:[NEWLINE]a. Coup Enhancement: City-State coups staged by a Master Spy have their Influence deficit halved;[NEWLINE]b. Coup Defense: when an ally's Master Spy is stationed in the City-State as a counter-spy, enemy coups against that City-State always fail;[NEWLINE]c. Clean Getaway: when a Master Spy performs a mission, the detection check is -100;[NEWLINE]d. Counter-Espionage: for each Master Spy of ours serving as a counter-spy, our detection check against enemy spies is +10.[NEWLINE]3. Master Spy cross-domain abilities:[NEWLINE]a. Vote Bargaining: a Master Spy diplomat stationed in another civilization's capital reduces the price at which that civilization sells World Congress votes by 80%;[NEWLINE]b. Administrative Purge: for each Master Spy of ours serving as a counter-spy, Corruption in all cities nationwide is -5%;[NEWLINE]c. Immigration Guidance: a Master Spy diplomat stationed in the source civilization increases the immigration speed from that civilization to ours by +100%;[NEWLINE]d. Diplomatic Prestige: each Master Spy diplomat stationed abroad provides +1 Diplomatic Prestige;[NEWLINE]e. Congressional Clout: a Master Spy diplomat is worth 3 votes in the World Congress (not provided when diplomat votes are not unlocked).[NEWLINE]4. Spy Points mechanic:[NEWLINE](1) Spy Points are added, similar to Great General points, provided each turn by buildings, policies, beliefs, and leader traits;[NEWLINE](2) Upon reaching a threshold, a new spy is automatically obtained; each new spy raises the threshold,[NEWLINE]with the increase growing in stages as the cumulative number of spies rises; the first spy threshold is 100, and each subsequent one requires +50;[NEWLINE](3) The Espionage Overview now has a Spy Points progress bar, and building tooltips also show Spy Point output.[NEWLINE]5. Consult Diplomat:[NEWLINE]A new "Consult Diplomat" button is added to the AI trade screen, revealing that civilization's bottom-line evaluation of the deal; the level of detail depends on the rank of the diplomat stationed in its capital:[NEWLINE]Agent shows the value ratio, Special Agent shows the total score and difference, and Master Spy shows the full itemized breakdown.[NEWLINE]6. Diplomacy Bargain:[NEWLINE]After stationing a diplomat in a civilization's capital, "Diplomacy Bargain" can be initiated in the trade screen, with a chance to trigger diplomatic cooperation, increasing the value of our Gold per turn to that civilization by 20% this turn; after triggering, it goes on cooldown;[NEWLINE]If a deal reached through Diplomacy Bargain is judged to be improper profiteering, the diplomat stationed in that civilization is demoted to the lowest rank, Recruit.[NEWLINE]7. Election rigging scales with spy rank:[NEWLINE](1) The Influence reward for winning a City-State election is "40 + spy rank squared x 5" (Agent 45, Special Agent 60, Master Spy 85);[NEWLINE](2) The loser's Influence loss is "5 + own Influence x 2% x winning spy's rank";[NEWLINE](3) Permanent ally City-States no longer participate in election settlement; neither winner nor loser is affected.[NEWLINE]8. Intelligence gathering details:[NEWLINE]The Espionage Overview has been reworked; when a spy gathers intelligence in an enemy city, the sources of each turn's output are itemized[NEWLINE](base output, that city's buildings, that civilization's buildings/wonders, that civilization's policies, our policies, City-State UAs, spy rank, spy speed, etc.).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_2_HELP">
+			<Text>1. Specialist Slot Integration (MPDLL)[NEWLINE]Buildings of the same class can now provide Specialist Slots at the same time; Specialist Slots are no longer tied to building classes;[NEWLINE]2. Air Combat Integration[NEWLINE]Clicking the Sortie button now shows a real Sortie vs. Interception combat preview; fixed the bug where intercepting units without ranged attack dealt incorrect air combat damage,[NEWLINE]and modified the combat strength calculation rules for Sortie and Interception:[NEWLINE](1) Sortie and Interception are both resolved as "ranged attacks" (in the base game the intercepting side used its domain-specific defense value, causing naval interceptors to be one-shot while sortie aircraft took no damage);[NEWLINE](2) Units without ranged attack intercept using 50% of their base melee strength;[NEWLINE](3) Sortie and Interception promotion bonuses now stack additively with other modifiers (previously they multiplied the final strength, also amplifying domain bonuses, strategic resource penalties, and other modifiers);[NEWLINE](4) Sortie rules moved from Lua into the DLL; the preview shows two-way damage and lists the details of Sortie/Interception strength modifiers;[NEWLINE](5) Air Superiority Fighters, Carrier Fighters, Attack Aircraft, and Strategic Bombers gain: when fighting air units, +10% ranged suppression for each extra point of range;[NEWLINE](6) Damage taken by sortie aircraft from intercepting units is reduced to 50% of normal; the sortie side gains 4 attack experience (applies to all three paths: air interception, ground anti-air, and ground targets);[NEWLINE](7) Fixed the bug where stacked attacks by ground units could accidentally damage the attacking side's aircraft carrier;[NEWLINE](8) Corrected the descriptions of several anti-air and air combat promotions to match the actual values (e.g., Air Superiority Fighters can intercept twice per turn, the +400% Sortie strength of Air Sortie, and the anti-helicopter bonus against helicopters, etc.).[NEWLINE]3. International Immigration Integration[NEWLINE]International Immigration is now built into MPDLL, and the immigration progress UI has been modified;[NEWLINE]4. Building Upgrade Integration[NEWLINE]Building upgrades are now implemented in MPDLL, and no longer notify the player city by city and building by building; instead, a single notification on the right lists which buildings were upgraded.[NEWLINE]Test: AI at difficulty level 8 can now also automatically trigger building upgrade effects;[NEWLINE]5. Building-class effect aggregation (MPDLL)[NEWLINE]Effects in policies, beliefs, and City-State UAs that count by building class now count all non-obsolete buildings of that class (including unique/replacement buildings), instead of only the civilization's default building.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_3_HELP">
+			<Text>1. Hovering over the top Science display shows the source of the Science threshold; hovering over Culture shows the source of the policy threshold; hovering over Happiness adds some Happiness UI;[NEWLINE]2. Great Person progress per turn is now correctly displayed for cities even when no population is assigned to Specialist Slots;[NEWLINE]3. The Super Power update log is now built into the Civilopedia home page;[NEWLINE]4. The trade route preview now shows more detailed sources of Gold income;[NEWLINE]5. The Civilopedia now has a "City-State Quest Compendium": grouped into personal, global, and emergency quests, listing the requirements and rewards of all 38 City-State quests;[NEWLINE]6. Before the first spy is obtained, the Espionage Overview now shows a hint instead of being blank.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_4_HELP">
+			<Text>The Happiness from some luxury resources decreases as eras advance, down to a minimum of 1. This change is prerequisite 1 for the upcoming luxury resource processing;</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_5_HELP">
+			<Text>1. New World Wonder: Apadana Palace, provides 3 Spy Points;[NEWLINE]2. New beliefs:[NEWLINE](1) Delphic Oracle (Pantheon): each city following this Religion provides +1 Spy Point to its owner, and Temples provide +1 Culture;[NEWLINE](2) Confession (Founder): the founder of this Religion gains +2 Spy Points per turn, and cities following this Religion have -100 Corruption Score;[NEWLINE](3) Papal Legate (Founder): +1 Diplomatic Prestige, Influence recovery speed with City-States +50%, and decay speed -25%.[NEWLINE]3. Piety, Honor, and Patronage policy changes:[NEWLINE](1) Piety opener added: base Influence with City-States sharing your majority religion +5;[NEWLINE](2) Piety finisher added: +1 Influence per turn with City-States that follow the religion you founded;[NEWLINE](3) Honor opener added: base Influence with Militaristic City-States +10, and units gifted by City-States gain +10 extra experience;[NEWLINE](4) Honor finisher added: units gifted by City-States gain the promotion "Free from Body Count".[NEWLINE](5) Patronage opener changed: +5 base Influence with all City-States, +1 Diplomatic Prestige[NEWLINE](6) Patronage finisher added: Aid Point cost of buying permanent votes and denouncing in a City-State's name -20%, +1 Diplomatic Prestige[NEWLINE](7) Religious Society nerfed: 5% of Faith output is converted into global Happiness; every 10 Faith output not converted from Happiness provides +1 local Happiness per city;[NEWLINE](8) Philanthropy nerfed: Influence gained from gifting Gold to City-States (+100% -&gt; +50%);[NEWLINE](9) Gunboat Diplomacy nerfed: Influence per turn with bullyable City-States (5 -&gt; 4)[NEWLINE](10) Merchant Confederacy changed: Influence per turn with City-States connected by trade routes (+4 -&gt; +2), yields gained (10% -&gt; 15%)[NEWLINE]4. Player-founded religions now exert +33% religious pressure on their own cities;[NEWLINE]5. AI no longer wastes Faith buying Great Prophets to relieve religious pressure, but uses Inquisitors instead;[NEWLINE]6. City-States now use Gold to purchase trade route bonus buildings and city defense buildings;[NEWLINE]7. New trade item: Non-Aggression Pact[NEWLINE]A "Non-Aggression Pact" is added to the trade screen: after signing, neither side can declare war on the other for 10 turns; signing again requires a 15-turn interval;[NEWLINE]Signing conditions: neither side is at war, both have embassies, the initiator has a spy serving as a diplomat in the other's capital, and there is no Defensive Pact between them;[NEWLINE]AI supports this trade item; the same pair of civilizations will not sign it repeatedly, declaring war while it is active is blocked with a remaining-turns prompt, and a notification is given when it expires.[NEWLINE]8. New trade item: Trade Agreement[NEWLINE]A "Trade Agreement" is added to the trade screen: for 30 turns (standard speed) after signing, both sides gain +20% Gold from trade routes with each other[NEWLINE]Signing conditions: neither side is at war, both have embassies, and both have declared friendship.[NEWLINE]9. AI adjustments:[NEWLINE](1) The hidden Boss bonus AI receives when the player's score reaches 1.6x the average now also includes: Influence decay speed -25%, and +25% Influence from completing City-State quests.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_6_HELP">
+			<Text>1. Open Borders agreements are now player-level instead of team-level; a teammate opening borders no longer opens yours as well;[NEWLINE]2. Fixed a multiplayer reload bug caused by selecting Goody Huts;[NEWLINE]3. Fixed a bug where the Piety tier-2 policy reduced Happiness when Faith output was negative;[NEWLINE]4. Fixed a bug where City-State buildings did not generate income for player trade routes;</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_7_HELP">
+			<Text>1. Players with the latest version of the game can now enable the 64-bit version of SP;[NEWLINE]2. To enable/disable: before launching the game, open "MODS\(1) CIV5MPDLL\DLL\sp64helper.exe" and click the button on the right until the top shows "Current state: Enabled";[NEWLINE]3. How to tell: the game window title now has an [SP64] prefix / SP64 server.exe appears in Task Manager running alongside the game;[NEWLINE]4. Note: pirated copies with a modified game executable cannot use it; on PCs with less than 4 GB of RAM the patch may worsen lag, and AMD graphics cards may flicker;[NEWLINE]5. Reminder: on underpowered PCs, enabling the patch does not necessarily speed up turn processing; toggling the patch does not affect loading saves of this version.[NEWLINE]6. Other issues: with the patch enabled, unit animations and fog-of-war occlusion may lag; this is normal for the new engine.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>The citizens of {3_MinorCivName:textkey} dream of witnessing monuments that define the greatness of a civilization. Whoever completes the most [ICON_GOLDEN_AGE] World Wonders in a period of {2_TurnsDuration} turns will gain [ICON_INFLUENCE] Influence with them and a handsome sum of gold. [COLOR_POSITIVE_TEXT]{1_TurnsRemaining} turns remaining.[ENDCOLOR]</Text>
@@ -21297,223 +21460,223 @@
 			<Text>City-States periodically give quests to civilizations they have met. Completing one grants Influence, and some also award Gold, Culture, Faith, Science, Population, unit experience or a special unit.[NEWLINE][NEWLINE]Quests fall into three groups by how they are handed out: Personal quests are offered to a single civilization; Global quests are offered to every civilization that has met the City-State and all participants share the same progress and outcome; Emergency requests are issued on the spot when the City-State is in danger and do not occupy a regular quest slot. Gold, Culture and Faith rewards scale with the current era and game speed; the other rewards are flat. Contest quests run for 30 turns and are won by whoever has the most growth or achievements, with ties allowed.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE">
-			<Text>Establish a Road Connection</Text>
+			<Text>[ICON_CONNECTED] Establish a Road Connection</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE_HELP">
 			<Text>Requirement: have a city within 8 tiles of the city-state on the same landmass, then connect your [ICON_CAPITAL]Capital to its capital with a Road.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP">
-			<Text>Clear a Barbarian Camp</Text>
+			<Text>[ICON_WAR] Clear a Barbarian Camp</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP_HELP">
 			<Text>Requirement: destroy a Barbarian Encampment near the city-state. The quest marks its location.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE">
-			<Text>Connect a Resource</Text>
+			<Text>[ICON_TRADE] Connect a Resource</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE_HELP">
 			<Text>Requirement: connect the resource requested by the city-state to your trade network.[NEWLINE]Reward: +40[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER">
-			<Text>Build a World Wonder</Text>
+			<Text>[ICON_GOLDEN_AGE] Build a World Wonder</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER_HELP">
 			<Text>Requirement: build the World Wonder requested by the city-state, chosen from wonders you can still build.[NEWLINE]Reward: +100[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON">
-			<Text>Generate a Great Person</Text>
+			<Text>[ICON_GREAT_PEOPLE] Generate a Great Person</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON_HELP">
 			<Text>Requirement: generate a Great Person of the type requested by the city-state.[NEWLINE]Reward: +90[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE">
-			<Text>Destroy a City-State</Text>
+			<Text>[ICON_RAZING] Destroy a City-State</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE_HELP">
 			<Text>Requirement: destroy another city-state named by this city-state.[NEWLINE]Note: this quest is disabled in the current mod.[NEWLINE]Reward: +80[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER">
-			<Text>Find a Civilization</Text>
+			<Text>[ICON_CITY_STATE] Find a Civilization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER_HELP">
 			<Text>Requirement: find and make contact with the major civilization named by the city-state.[NEWLINE]Reward: +30[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER">
-			<Text>Discover a Natural Wonder</Text>
+			<Text>[ICON_HAPPINESS_1] Discover a Natural Wonder</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER_HELP">
 			<Text>Requirement: discover a Natural Wonder.[NEWLINE]Reward: +40[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD">
-			<Text>Gift Gold</Text>
+			<Text>[ICON_GOLD] Gift Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD_HELP">
 			<Text>Requirement: gift the requested amount of Gold to the city-state within 30 turns.[NEWLINE]Reward: +20[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT">
-			<Text>Pledge to Protect</Text>
+			<Text>[ICON_STRENGTH] Pledge to Protect</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT_HELP">
 			<Text>Requirement: pledge to protect the city-state within 30 turns.[NEWLINE]Reward: +20[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE">
-			<Text>Culture Contest</Text>
+			<Text>[ICON_CULTURE] Culture Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE_HELP">
 			<Text>Requirement: have the largest Culture growth over 30 turns.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH">
-			<Text>Faith Contest</Text>
+			<Text>[ICON_PEACE] Faith Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH_HELP">
 			<Text>Requirement: have the largest Faith growth over 30 turns. Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS">
-			<Text>Technology Contest</Text>
+			<Text>[ICON_RESEARCH] Technology Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS_HELP">
 			<Text>Requirement: discover the most technologies over 30 turns. Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST">
-			<Text>Invest in the City-State</Text>
+			<Text>[ICON_INVEST] Invest in the City-State</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST_HELP">
 			<Text>Requirement: gift Gold to the city-state during the quest; it settles automatically when the quest ends.[NEWLINE]Reward: Gold gifts grant extra Influence while the quest is active. There is no extra payout at the end.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE">
-			<Text>Bully a City-State</Text>
+			<Text>[ICON_PIRATE] Bully a City-State</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE_HELP">
 			<Text>Requirement: successfully demand tribute from the city-state named by this city-state within 30 turns.[NEWLINE]Reward: +40[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR">
-			<Text>Denounce a Civilization</Text>
+			<Text>[ICON_DENOUNCE] Denounce a Civilization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR_HELP">
 			<Text>Requirement: publicly denounce the major civilization named by the city-state within 30 turns.[NEWLINE]Reward: +80[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION">
-			<Text>Spread Your Religion</Text>
+			<Text>[ICON_MISSIONARY] Spread Your Religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION_HELP">
 			<Text>Requirement: make your founded religion the majority religion in the capital of the city-state.[NEWLINE]Reward: +80[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE">
-			<Text>Establish a Trade Route</Text>
+			<Text>[ICON_INTERNATIONAL_TRADE] Establish a Trade Route</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_HELP">
 			<Text>Requirement: establish a land or sea trade route to the city-state.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH">
-			<Text>Research a Technology</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_TECH] Research a Technology</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH_HELP">
 			<Text>Requirement: research the technology requested by the city-state within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +50[ICON_CULTURE] Culture (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER">
-			<Text>Build a National Wonder</Text>
+			<Text>[ICON_SP_QUEST_NATIONAL_WONDER] Build a National Wonder</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER_HELP">
 			<Text>Requirement: build the National Wonder requested by the city-state within 30 turns, chosen from national wonders you can still build.[NEWLINE]Reward: +100[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING">
-			<Text>Spread a Building</Text>
+			<Text>[ICON_SP_QUEST_SPREAD_BUILDING] Spread a Building</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING_HELP">
 			<Text>Requirement: build the requested building in the requested number of your cities within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE">
-			<Text>Find a City-State</Text>
+			<Text>[ICON_SP_QUEST_FIND_CITY_STATE] Find a City-State</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE_HELP">
 			<Text>Requirement: find the territory of the city-state named by this city-state before the Industrial Era.[NEWLINE]Reward: +30[ICON_INFLUENCE] Influence and +30[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE">
-			<Text>Cut a Trade Route</Text>
+			<Text>[ICON_SP_QUEST_DISCONNECT_ROUTE] Cut a Trade Route</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE_HELP">
 			<Text>Requirement: cut your trade route to the city-state named by this city-state within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY">
-			<Text>Become Our Ally</Text>
+			<Text>[ICON_SP_QUEST_BECOME_ALLY] Become Our Ally</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY_HELP">
 			<Text>Requirement: become the ally of this city-state within 30 turns. You need at least 2 spare Diplomatic Prestige when the quest is offered, and the city-state must already have another ally.[NEWLINE]Reward: +80[ICON_INFLUENCE] Influence and +50[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION">
-			<Text>Rig an Election</Text>
+			<Text>[ICON_SP_QUEST_RIG_ELECTION] Rig an Election</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION_HELP">
 			<Text>Requirement: use a spy to rig one election in this city-state within 30 turns. Success and failure both count. Requires the Enlightenment Era or later.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +40[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR">
-			<Text>Join the War</Text>
+			<Text>[ICON_SP_QUEST_DECLARE_WAR] Join the War</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR_HELP">
-			<Text>Requirement: declare war on the enemy named by the city-state within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence, +50[ICON_GOLD] Gold (scales with era and game speed) and +5 Aid Points.</Text>
+			<Text>Requirement: declare war on the enemy named by the city-state within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence, +50[ICON_GOLD] Gold (scales with era and game speed) and +5 [ICON_AID_POINT]Aid Points.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL">
-			<Text>Capture an Original Capital</Text>
+			<Text>[ICON_SP_QUEST_CAPTURE_CAPITAL] Capture an Original Capital</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL_HELP">
 			<Text>Requirement: capture the original capital of the civilization named by the city-state within 60 turns.[NEWLINE]The Master Spy is awarded only once per game; the first civilization to finish claims it.[NEWLINE]Reward: +120[ICON_INFLUENCE] Influence and 1 Master Spy[ICON_SPY].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE">
-			<Text>International Protection</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_PROTECT] International Protection</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE_HELP">
 			<Text>Requirement: pass a World Congress resolution placing the city-state under international protection. You must be a League member and the city-state must not already be protected.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and 2 extra World Congress votes.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION">
-			<Text>Trade Sanction</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_SANCTION] Trade Sanction</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION_HELP">
 			<Text>Requirement: pass a World Congress resolution sanctioning the civilization named by the city-state.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +40[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO">
-			<Text>Repeal the City-State Embargo</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_REPEAL] Repeal the City-State Embargo</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO_HELP">
 			<Text>Requirement: pass a World Congress resolution repealing the city-state embargo.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +40[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD">
-			<Text>Large Donation</Text>
+			<Text>[ICON_SP_QUEST_DONATE_GOLD] Large Donation</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD_HELP">
-			<Text>Requirement: donate a total of 5000[ICON_GOLD] to the city-state within 30 turns. You need at least 5000[ICON_GOLD] when the quest is offered.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence, +50[ICON_CULTURE] Culture (scales with era and game speed) and +30 Aid Points.</Text>
+			<Text>Requirement: donate a total of 5000[ICON_GOLD] to the city-state within 30 turns. You need at least 5000[ICON_GOLD] when the quest is offered.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence, +50[ICON_CULTURE] Culture (scales with era and game speed) and +30 [ICON_AID_POINT]Aid Points.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT">
-			<Text>Sign a Research Agreement</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_AGREEMENT] Sign a Research Agreement</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT_HELP">
-			<Text>Requirement: sign a Research Agreement with the civilization named by the city-state within 30 turns.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +50[ICON_CULTURE] Culture (scales with era and game speed).</Text>
+			<Text>Requirement: both sides have more than 30 Influence with the city-state and both have a free personal quest slot; sign a Research Agreement with the civilization named by the city-state within 30 turns. Both sides receive the quest.[NEWLINE]Reward: +60[ICON_INFLUENCE] Influence and +50[ICON_CULTURE] Culture (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS">
-			<Text>World Wonder Contest</Text>
+			<Text>[ICON_GOLDEN_AGE] World Wonder Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS_HELP">
 			<Text>Requirement: complete the most World Wonders over 30 turns, counting wonders finished during the contest.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence and +100[ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS">
-			<Text>Conversion Contest</Text>
+			<Text>[ICON_MISSIONARY] Conversion Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS_HELP">
 			<Text>Requirement: convert the most followers with Missionaries or Great Prophets over 30 turns, counting the net gain of your religion's followers.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence and +50[ICON_PEACE] Faith (scales with era and game speed).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE">
-			<Text>Great People Contest</Text>
+			<Text>[ICON_GREAT_PEOPLE] Great People Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE_HELP">
 			<Text>Requirement: produce the most Great People over 30 turns. Production, purchases, free units and city-state gifts all count.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence and 1 free technology[ICON_RESEARCH].</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED">
-			<Text>City Founding Contest</Text>
+			<Text>[ICON_PROMOTION_SIEGE_3] City Founding Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED_HELP">
 			<Text>Requirement: found the most new cities over 30 turns.[NEWLINE]Only Maritime city-states can offer this contest, and only as their first global quest; if it is not drawn then, it never appears in that game.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence and +1[ICON_FOOD] Population in every city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED">
-			<Text>City Capture Contest</Text>
+			<Text>[ICON_WAR] City Capture Contest</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED_HELP">
 			<Text>Requirement: capture the most cities from other civilizations over 30 turns. City-state cities count; retaking your own city does not.[NEWLINE]Only Militaristic city-states offer this contest.[NEWLINE]Only the leader is rewarded; ties are shared.[NEWLINE]Reward: +50[ICON_INFLUENCE] Influence and +100 experience for every existing military unit.</Text>
@@ -21526,6 +21689,42 @@
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_QUEST_GROUP_EMERGENCY">
 			<Text>Emergency Requests</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_DIPLO_TRADE_AGREEMENT_TT">
+			<Text>The two parties' international [ICON_INTERNATIONAL_TRADE] Trade Routes to each other gain +20% [ICON_GOLD] Gold.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLO_TRADE_AGREEMENT_NO_TECH">
+			<Text>[NEWLINE][NEWLINE]Neither player yet has the Technology to trade this item (Currency).</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
+			<Text>There is more to be gained from our trade. Let us sign a Trade Agreement, and both our international routes will earn more Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
+			<Text>{1} and {2} signed a Trade Agreement!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_TT_TRADE_AGREEMENT">
+			<Text>Trade Agreement: +{1_Num}%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_STATE_QUEST_TRADE_ROUTE_TO_CITY_FORMAL">
+			<Text>They have heard that {1} is rich in goods and full of character. They want you to establish an international trade route to that city and bring back some goods for their curious citizens.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>Merchants of {2} have heard that {1} is rich in goods and full of character. They want you to establish an international trade route to that city and bring back some goods for their curious citizens.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>{2} wants a trade route to {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_COMPLETE_TRADE_ROUTE_TO_CITY">
+			<Text>You have established an international trade route to {1}. The citizens of {2} are delighted.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_QUEST_COMPLETE_TRADE_ROUTE_TO_CITY">
+			<Text>Trade route to {1} established</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>[ICON_SP_QUEST_TRADE_ROUTE] Establish a Trade Route to a Specified City</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
+			<Text>Requirement: only mercantile City-States issue this quest; the specified city must be reachable by an international trade route from at least one of your cities.[NEWLINE]Reward: +25 [ICON_INFLUENCE] Influence and +50 [ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
 	</Language_en_US>
 </GameData>

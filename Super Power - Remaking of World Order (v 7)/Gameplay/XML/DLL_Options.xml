@@ -411,6 +411,18 @@
 			<Set Value="1"/>
 		</Update>
 		<Update>
+			<Where Name="SP_BUILDING_CLASS_COUNT_ALL_TYPES"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_SPECIALIST_AI_BY_TYPE"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
+			<Where Name="SP_CITIZEN_REALLOC_PLANNED"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
 			<Where Name="LUXURY_ERA_DECAY"/>
 			<Set Value="1"/>
 		</Update>
@@ -423,34 +435,12 @@
 			<Set Value="500"/>
 		</Update>
 		<Update>
-			<Where Name="SP_AID_POINT_COST_REROLL_QUESTS"/>
-			<Set Value="20"/>
-		</Update>
-		<Update>
-			<Where Name="SP_AID_POINT_COST_NEXT_GREAT_PERSON"/>
-			<Set Value="50"/>
-		</Update>
-		<Update>
-			<Where Name="SP_AID_POINT_COST_PENDING_GIFT_UNIT"/>
-			<Set Value="10"/>
-		</Update>
-		<Update>
-			<Where Name="SP_AID_POINT_COST_HASTEN_CONGRESS"/>
-			<Set Value="20"/>
-		</Update>
-		<Update>
 			<Where Name="SP_AID_POINT_HASTEN_CONGRESS_TURNS"/>
 			<Set Value="3"/>
 		</Update>
 		<Update>
 			<Where Name="SP_BULLY_TREASURY_SHARE_PERCENT"/>
 			<Set Value="25"/>
-		</Update>
-		<!-- Austria UA: extra aid points (on top of the gold) paid to buy a city-state out.
-		     Keep this value identical to the MPDLL default in CustomModOptions.xml. -->
-		<Update>
-			<Where Name="SP_AID_POINT_COST_ANNEX_CITY_STATE"/>
-			<Set Value="50"/>
 		</Update>
 		<Update>
 			<Where Name="SP_RELIGION_PRESSURE_SELF_FOUNDER_MOD"/>

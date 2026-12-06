@@ -116,7 +116,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_PRAGUE_ALLY</Type>
-			<SpyKillGainSpyProgress>100</SpyKillGainSpyProgress>
+			<SpyKillGainSpyPoints>50</SpyKillGainSpyPoints>
 			<Help>TXT_KEY_EFFECT_CSUA_PRAGUE_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -253,6 +253,7 @@
 			<Type>EFFECT_CSUA_WITTENBERG_ALLY</Type>
 			<FaithBeliefPurchase>true</FaithBeliefPurchase>
 			<InquisitorRetentionPercent>40</InquisitorRetentionPercent>
+			<InquisitorCanUseOnCityState>true</InquisitorCanUseOnCityState>
 			<Help>TXT_KEY_EFFECT_CSUA_WITTENBERG_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -284,7 +285,7 @@
 			<Type>EFFECT_CSUA_GENEVA_ALLY</Type>
 			<DiplomaticPrestigePerMajorityCiv>50</DiplomaticPrestigePerMajorityCiv>
 			<InfluencePerTurnPerFollowCityMod>100</InfluencePerTurnPerFollowCityMod>
-			<FollowingCityDivisor>3</FollowingCityDivisor>
+			<FollowingCityDivisor>5</FollowingCityDivisor>
 			<Help>TXT_KEY_EFFECT_CSUA_GENEVA_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -319,6 +320,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_IFE_ALLY</Type>
+			<HolySiteMinSpreadsLeft>2</HolySiteMinSpreadsLeft>
 			<Help>TXT_KEY_EFFECT_CSUA_IFE_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -362,7 +364,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_MANILA_ALLY</Type>
-			<TradeRouteGoldPercentInternational>25</TradeRouteGoldPercentInternational>
+			<TradeRouteGoldPercentInternational>20</TradeRouteGoldPercentInternational>
 			<TradeRouteGoldModifierPerInternationalRoute>2</TradeRouteGoldModifierPerInternationalRoute>
 			<FoodModifierPerHappyLuxuryType>2</FoodModifierPerHappyLuxuryType>
 			<FoodModifierPerHappyLuxuryCap>50</FoodModifierPerHappyLuxuryCap>
@@ -532,6 +534,7 @@
 		<Row>
 			<Type>EFFECT_CSUA_MONACO_ALLY</Type>
 			<GoldenAgeBuildingMaintenanceMod>-50</GoldenAgeBuildingMaintenanceMod>
+			<GoldDonationAidPointDivisor>500</GoldDonationAidPointDivisor>
 			<Help>TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP</Help>
 			<GoldGiftTooltip>TXT_KEY_CSUA_MONACO_DONATION_TT</GoldGiftTooltip>
 		</Row>
@@ -2211,30 +2214,6 @@
 	 </CityStateUAEffect_FaithGPClassCostModifier>
 	<CityStateUAEffect_GreatWorkYieldModifiers>
 		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_ART</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_ARTIFACT</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_LITERATURE</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
-			<EffectType>EFFECT_CSUA_IFE_ALLY</EffectType>
-			<GreatWorkClassType>GREAT_WORK_MUSIC</GreatWorkClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>200</YieldMod>
-		</Row>
-		<Row>
 			<EffectType>EFFECT_CSUA_UR_ALLY</EffectType>
 			<GreatWorkClassType>GREAT_WORK_ART</GreatWorkClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -2529,37 +2508,37 @@
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER</SpecialCityType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER</SpecialCityType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER_COASTAL</SpecialCityType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER_COASTAL</SpecialCityType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER_COASTAL</SpecialCityType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_RIGA_RIVER_COASTAL</SpecialCityType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RIGA_FRIEND</EffectType>
@@ -2577,19 +2556,19 @@
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_MOMBASA_LAND_SEA_TR</SpecialCityType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_MOMBASA_LAND_SEA_TR</SpecialCityType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_MOMBASA_LAND_SEA_TR</SpecialCityType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>15</YieldMod>
+			<YieldMod>12</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MOMBASA_FRIEND</EffectType>
@@ -2639,13 +2618,13 @@
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_COASTAL</SpecialCityType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>5</YieldMod>
+			<YieldMod>3</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_COASTAL</SpecialCityType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>5</YieldMod>
+			<YieldMod>3</YieldMod>
 		</Row>
 	 </CityStateUAEffect_SpecialCityCountYieldModifiers>
 	 <CityStateUAEffect_WorldWonderYieldModifiers>
@@ -2692,13 +2671,13 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_QUEBEC_ALLY</EffectType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>3</YieldMod>
 			<Cap>40</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_QUEBEC_ALLY</EffectType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>3</YieldMod>
 			<Cap>40</Cap>
 		</Row>
 	 </CityStateUAEffect_UnknownInfluenceYieldModifiers>
@@ -2767,25 +2746,25 @@
 			<EffectType>EFFECT_CSUA_TYRE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WOOD_DOCK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>4</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>4</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WOOD_DOCK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BuildingClassGlobalYieldModifiers>
 	 <CityStateUAEffect_BuildingClassTechCostModifiers>

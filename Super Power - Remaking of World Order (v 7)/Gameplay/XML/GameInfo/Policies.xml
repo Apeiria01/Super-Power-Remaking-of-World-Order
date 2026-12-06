@@ -248,7 +248,8 @@
 			<PortraitIndex>37</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
-			<GlobalHappinessFromFaithPercent>15</GlobalHappinessFromFaithPercent>
+			<GlobalHappinessFromFaithPercent>5</GlobalHappinessFromFaithPercent>
+			<LocalHappinessFromFaithPercent>10</LocalHappinessFromFaithPercent>
 		</Row>
 	</Policies>
 
@@ -256,15 +257,15 @@
 	<Policies>
 	
 		<Update>
-			<Set MinorFriendshipMinimum="20" MinorFriendshipDecayMod="0"/>
+			<Set MinorFriendshipMinimum="5" MinorFriendshipDecayMod="0" DiplomaticPrestige="1"/>
 			<Where Type="POLICY_PATRONAGE"/>
 		</Update>
 		<Update>
-			<Set MinorResourceBonus="true" MinorGoldFriendshipMod="100" CityStateTradeChange="200" GridY="3" PortraitIndex="40"/>
+			<Set MinorResourceBonus="true" MinorGoldFriendshipMod="50" CityStateTradeChange="200" GridY="3" PortraitIndex="40"/>
 			<Where Type="POLICY_PHILANTHROPY"/>
 		</Update>
 		<Update>
-			<Set MinorFriendshipMinimum="0" MinorFriendshipDecayMod="-25" MinorQuestFriendshipMod="25" GridX="3"/>
+			<Set MinorFriendshipMinimum="0" MinorFriendshipDecayMod="-25" MinorQuestFriendshipMod="25" GridX="3" AidPointQuestReward="4" AidPointContestReward="8"/>
 			<Where Type="POLICY_CONSULATES"/>
 		</Update>	
 		<Update>
@@ -272,15 +273,15 @@
 			<Where Type="POLICY_SCHOLASTICISM"/>
 		</Update>
 		<Update>
-			<Set  MinorBullyInfluenceLossModifier="-75" MinorBullyScoreModifier="34" MinorLocalBullyScoreModifier="66" MinorResourceBonus="false" AfraidMinorPerTurnInfluence="500" GridX="1" GridY="1" PortraitIndex="1"/>
+			<Set  MinorBullyInfluenceLossModifier="-75" MinorBullyScoreModifier="34" MinorLocalBullyScoreModifier="66" MinorResourceBonus="false" AfraidMinorPerTurnInfluence="400" GridX="1" GridY="1" PortraitIndex="1"/>
 			<Where Type="POLICY_CULTURAL_DIPLOMACY"/>
 		</Update>
 		<Update>
-			<Set CityStateTradeChange="0" ProtectedMinorPerTurnInfluence="400" NumTradeRouteBonus="1" GridX="5" GridY="1" PortraitIndex="17"/>
+			<Set CityStateTradeChange="0" ProtectedMinorPerTurnInfluence="200" NumTradeRouteBonus="1" GridX="5" GridY="1" PortraitIndex="17"/>
 			<Where Type="POLICY_MERCHANT_CONFEDERACY"/>
 		</Update>
 		<Update>
-			<Set DiplomaticPrestige="2"/>
+			<Set DiplomaticPrestige="1"/>
 			<Where Type="POLICY_PATRONAGE_FINISHER"/>
 		</Update>
 

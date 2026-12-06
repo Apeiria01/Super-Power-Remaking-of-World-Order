@@ -238,8 +238,9 @@ SELECT 'BELIEF_SERENS_GOVERNANCE','YIELD_FAITH',100;
 
 --BELIEF_DELPHI_ORACLE
 UPDATE Beliefs SET SpyPointsPerCity = 1 WHERE Type = 'BELIEF_DELPHI_ORACLE';
+DELETE FROM Belief_BuildingClassYieldChanges WHERE BeliefType = 'BELIEF_DELPHI_ORACLE';
 INSERT INTO Belief_BuildingClassYieldChanges (BeliefType,BuildingClassType,YieldType,YieldChange)
-SELECT 'BELIEF_DELPHI_ORACLE','BUILDINGCLASS_TEMPLE','YIELD_CULTURE',1;
+SELECT 'BELIEF_DELPHI_ORACLE','BUILDINGCLASS_CARAVANSARY','YIELD_FAITH',1;
 
 --***********************************************************************************************--
 --Founder

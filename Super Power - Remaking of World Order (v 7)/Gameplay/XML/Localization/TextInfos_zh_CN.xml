@@ -6208,7 +6208,7 @@
 
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE">
 			<Text>
-				[ICON_BULLET]可以通过[ICON_GOLD]金钱来购买与奥地利同盟8回合的城邦，额外消耗 50 点援建点数；吞并后永久获得该城邦的盟友级独特能力。
+				[ICON_BULLET]可以通过[ICON_GOLD]金钱来购买与奥地利同盟8回合的城邦，额外消耗50[ICON_AID_POINT]援建点数；吞并后永久获得该城邦的盟友级独特能力。
 				[NEWLINE][ICON_BULLET]城邦故都所在城市（非傀儡）的市政厅管理成本最多可-2级。
 				[NEWLINE][ICON_BULLET]解锁特色交易选项【外交联姻】和【二元帝国协定】（详情见百科外交页）。
 			</Text>
@@ -7092,7 +7092,8 @@
 		<Row Tag="TXT_KEY_POLICY_RELIGIOUS_POLITICS_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]教法社会[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]将[ICON_PEACE]信仰产出的15%转化为全局[ICON_HAPPINESS_1]快乐度。
+				[NEWLINE][ICON_BULLET]将[ICON_PEACE]信仰产出的5%转化为全局[ICON_HAPPINESS_1]快乐度。
+				[NEWLINE][ICON_BULLET]城市每10点非快乐转化的[ICON_PEACE]信仰产出+1[ICON_HAPPINESS_1]本地快乐。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RELIGIOUS_POLITICS_TEXT">
@@ -7112,18 +7113,20 @@
 			<Text>
 				[COLOR_POSITIVE_TEXT]赞助政策[ENDCOLOR]增强城邦关系带来的好处。
 				[NEWLINE][NEWLINE]启用赞助政策：
-				[NEWLINE][ICON_BULLET]对所有城邦[ICON_INFLUENCE]影响力基准值提高20。
+				[NEWLINE][ICON_BULLET]对所有城邦的[ICON_INFLUENCE]基准影响力+5。
+				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]外交威望+1。
 				[NEWLINE][ICON_BULLET]允许建造汉萨同盟和国家情报局。
 				[NEWLINE][NEWLINE]推行所有赞助政策：
 				[NEWLINE][ICON_BULLET]使结盟城邦不定期地赠送[ICON_GREAT_PEOPLE]伟人。
-				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]外交威望+2。
+				[NEWLINE][ICON_BULLET][ICON_DIPLOMATIC_PRESTIGE]外交威望+1。
+				[NEWLINE][ICON_BULLET]购买永久世界议会选票与请城邦谴责时消耗的[ICON_AID_POINT]援建点数降低20%。
 			</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_POLICY_PHILANTHROPY_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]慈善事业[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]赠送城邦[ICON_GOLD]金钱提升的[ICON_INFLUENCE]影响力加100%。
+				[NEWLINE][ICON_BULLET]赠送城邦[ICON_GOLD]金钱提升的[ICON_INFLUENCE]影响力加50%。
 				[NEWLINE][ICON_BULLET]所有与城邦的商路+4[ICON_GOLD]金钱。
 				[NEWLINE][ICON_BULLET]城邦提供的资源翻倍。
 			</Text>
@@ -7132,8 +7135,8 @@
 		<Replace Tag="TXT_KEY_POLICY_MERCHANT_CONFEDERACY_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]商人公会[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]与每条有商路相连的城邦每回合+4[ICON_INFLUENCE]影响力（标准速度下）。
-				[NEWLINE][ICON_BULLET]每条与城邦相连的商路提供[ICON_CULTURE]文化和[ICON_RESEARCH]科研产出，数值相当于城邦产出的10%。
+				[NEWLINE][ICON_BULLET]与每条有商路相连的城邦每回合+2[ICON_INFLUENCE]影响力（标准速度下）。
+				[NEWLINE][ICON_BULLET]每条与城邦相连的商路提供[ICON_CULTURE]文化和[ICON_RESEARCH]科研产出，数值相当于城邦产出的15%。
 				[NEWLINE][ICON_BULLET]获得一条额外的商路。
 			</Text>
 		</Replace>
@@ -7143,7 +7146,8 @@
 				[COLOR_POSITIVE_TEXT]领事制度[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]对所有城邦[ICON_INFLUENCE]影响力的下降速率减慢25%。
 				[NEWLINE][ICON_BULLET]完成城邦任务时得到的[ICON_INFLUENCE]影响力提高25%。
-				[NEWLINE][ICON_BULLET]完成城邦任务时获得一次性的[ICON_CULTURE]文化奖励。
+				[NEWLINE][ICON_BULLET]完成城邦任务时，在该城邦获得4[ICON_AID_POINT]援建点数。
+				[NEWLINE][ICON_BULLET]赢得城邦竞赛时，改为获得8[ICON_AID_POINT]援建点数。
 			</Text>
 		</Replace>
 
@@ -7160,7 +7164,7 @@
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]炮舰外交[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]对于能够勒索的城邦每回合获得5[ICON_INFLUENCE]影响力（标准速度）。
+				[NEWLINE][ICON_BULLET]对于能够勒索的城邦每回合获得4[ICON_INFLUENCE]影响力（标准速度）。
 				[NEWLINE][ICON_BULLET]勒索城邦的本地军事分数影响+100%，全局军事分数影响+34%，勒索城邦消耗的[ICON_INFLUENCE]影响力下降到1/4。
 				[NEWLINE][ICON_BULLET]勒索城邦可为最近的城市提供城邦一回合的粮食、产能、文化和科研。
 			</Text>
@@ -8522,7 +8526,7 @@
 			<Text>德尔斐神谕</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_DELPHI_ORACLE">
-			<Text>每座信仰该宗教的城市为其所属玩家+1[ICON_SPY]间谍点数，神庙+1[ICON_CULTURE]文化</Text>
+			<Text>城市+1[ICON_SPY]间谍点数，客栈+1[ICON_PEACE]信仰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CONFESSION_SHORT">
 			<Text>告解圣事</Text>
@@ -15524,12 +15528,6 @@
 				[NEWLINE]被迫向[COLOR_POSITIVE_TEXT]{2_name}[ENDCOLOR]上供了他们最近获得的一切。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_MESSAGE_POLICY_CONSULATES_ALERT">
-			<Text>
-				[COLOR_POSITIVE_TEXT]{1_name}[ENDCOLOR]的人们感激你回应了他们的请求，获得{2_name}点[ICON_CULTURE]文化。
-			</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_PROMOTION_PROMOTION_GENERIC">
 			<Text>对抗{1_PromotionType}</Text>
 		</Row>
@@ -16519,6 +16517,55 @@
 		</Row>
 		<Row Tag="TXT_KEY_DIPLOMACY_DUAL_EMPIRE_TREATY_ADV_QUEST">
 			<Text>如何同其他主要文明建立二元帝国？</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT">
+			<Text>互不侵犯协定</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_TT">
+			<Text>
+				与对方签订互不侵犯协定。
+				[NEWLINE][NEWLINE]签订条件：
+				[NEWLINE][ICON_BULLET]双方不处于战争状态
+				[NEWLINE][ICON_BULLET]双方互设大使馆
+				[NEWLINE][ICON_BULLET]发起方在对方首都驻有担任外交官的间谍
+				[NEWLINE][ICON_BULLET]双方没有共同防御协定
+				[NEWLINE][NEWLINE]协定持续10回合，期间双方不能互相宣战。
+				[NEWLINE]再次签订需间隔15回合。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_EXISTS">
+			<Text>[NEWLINE][NEWLINE]互不侵犯协定生效中，剩余{1_Num}回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_COOLDOWN">
+			<Text>[NEWLINE][NEWLINE]互不侵犯协定冷却中，还需等待{1_Num}回合才能再次签订。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_AT_WAR_TT">
+			<Text>[NEWLINE][NEWLINE]双方处于战争状态，无法签订互不侵犯协定。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_NEED_DIPLOMAT_TT">
+			<Text>[NEWLINE][NEWLINE]发起方需要在对方首都驻有担任外交官的间谍。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NAP_DEFENSIVE_PACT_TT">
+			<Text>[NEWLINE][NEWLINE]双方已存在共同防御协定，无法签订互不侵犯协定。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
+			<Text>我们不妨签订一份互不侵犯协定，以换取边境的安宁。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
+			<Text>我们与{1_CivName:textkey}签订的互不侵犯协定已到期。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
+			<Text>与{1_CivName:textkey}的互不侵犯协定已到期</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_TO_US">
+			<Text>{1_CivName:textkey}与我们的互不侵犯协定已到期。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_DEAL_EXPIRED_NON_AGGRESSION_PACT_TO_US">
+			<Text>与{1_CivName:textkey}的互不侵犯协定已到期</Text>
+		</Row>
+		<Row Tag="TXT_KEY_DIPLO_NON_AGGRESSION_PACT_BLOCK_WAR_TT">
+			<Text>互不侵犯协定仍在生效，剩余{1_Num}回合，无法向其宣战。</Text>
 		</Row>
 
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_LANDMARK_HEADING4_BODY">
@@ -17587,7 +17634,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城墙、城堡、兵工厂、军事基地为城市+10%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]己方间谍驻守的城市+20%[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每击杀1个他国[ICON_SPY]间谍，自身获得1个[ICON_SPY]间谍
+				[NEWLINE][ICON_BULLET]每击杀1个他国[ICON_SPY]间谍，获得50[ICON_SPY]间谍点数
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]城墙、城堡为城市+10%[ICON_CULTURE]文化
@@ -17598,7 +17645,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城墙、城堡、兵工厂、军事基地为城市+10%[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]己方间谍驻守的城市+20%[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每击杀1个他国[ICON_SPY]间谍，自身获得1个[ICON_SPY]间谍
+				[NEWLINE][ICON_BULLET]每击杀1个他国[ICON_SPY]间谍，获得50[ICON_SPY]间谍点数
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_PRAGUE_FRIEND_HELP">
@@ -17666,6 +17713,11 @@
 				[NEWLINE][ICON_BULLET]你每掌控一座圣城，你创立的宗教+20%宗教压力
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CSUA_DENOUNCE_IMMUNITY">
+			<Text>
+				由于对方的盟邦阻挠，所有对该玩家的谴责无效
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_JERUSALEM_ALLY_HELP">
 			<Text>
 				盟友效果：
@@ -17714,8 +17766,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城市每处有市民工作的农田+5%[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]每个达到中型规模的城市+20%[ICON_CULTURE]文化
-				[NEWLINE][ICON_BULLET]每个达到大型规模的城市+30%[ICON_GOLD]金钱
+				[NEWLINE][ICON_BULLET]每个达到中型规模的城市（15人口）+20%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]每个达到大型规模的城市（26人口）+30%[ICON_GOLD]金钱
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]城市每处有市民工作的农田+2%[ICON_FOOD]食物
@@ -17725,8 +17777,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]城市每处有市民工作的农田+5%[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]每个达到中型规模的城市+20%[ICON_CULTURE]文化
-				[NEWLINE][ICON_BULLET]每个达到大型规模的城市+30%[ICON_GOLD]金钱
+				[NEWLINE][ICON_BULLET]每个达到中型规模的城市（15人口）+20%[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]每个达到大型规模的城市（26人口）+30%[ICON_GOLD]金钱
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_CAHOKIA_FRIEND_HELP">
@@ -17813,18 +17865,18 @@
 		<Row Tag="TXT_KEY_CSUA_WELLINGTON_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]首都获得+20%[ICON_PRODUCTION]产能与[ICON_FOOD]食物（对宫殿加成）
+				[NEWLINE][ICON_BULLET]首都获得+20%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]一级城市获得+10%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]城市每处有市民工作的牧场+3%[ICON_FOOD]食物与[ICON_GOLD]金钱
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]首都获得+8%[ICON_PRODUCTION]产能与[ICON_FOOD]食物（对宫殿加成）
+				[NEWLINE][ICON_BULLET]首都获得+8%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WELLINGTON_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]首都获得+20%[ICON_PRODUCTION]产能与[ICON_FOOD]食物（对宫殿加成）
+				[NEWLINE][ICON_BULLET]首都获得+20%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]一级城市获得+10%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]城市每处有市民工作的牧场+3%[ICON_FOOD]食物与[ICON_GOLD]金钱
 			</Text>
@@ -17832,7 +17884,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WELLINGTON_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]首都获得+8%[ICON_PRODUCTION]产能与[ICON_FOOD]食物（对宫殿加成）
+				[NEWLINE][ICON_BULLET]首都获得+8%[ICON_PRODUCTION]产能与[ICON_FOOD]食物
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_CAPE_TOWN_HELP">
@@ -17935,7 +17987,7 @@
 		<Text>
 			盟友效果：
 			[NEWLINE][ICON_BULLET]盟友信仰购买大美术家、大文学家、大音乐家所需的[ICON_PEACE]信仰降低30%
-			[NEWLINE][ICON_BULLET]盟友每拥有一件[ICON_GREAT_WORK]杰作或文物，全国+2%[ICON_PEACE]信仰
+			[NEWLINE][ICON_BULLET]盟友的大先知剩余传教次数大于1时，即可建造[ICON_PEACE]宗教圣地
 			[NEWLINE][ICON_BULLET]盟友在[ICON_GOLDEN_AGE]黄金时代内，全国额外+25%[ICON_PEACE]信仰
 			[NEWLINE]
 			[NEWLINE]朋友效果：
@@ -17946,7 +17998,7 @@
 		<Text>
 			盟友效果：
 			[NEWLINE][ICON_BULLET]盟友信仰购买大美术家、大文学家、大音乐家所需的[ICON_PEACE]信仰降低30%
-			[NEWLINE][ICON_BULLET]盟友每拥有一件[ICON_GREAT_WORK]杰作或文物，全国+2%[ICON_PEACE]信仰
+			[NEWLINE][ICON_BULLET]盟友的大先知剩余传教次数大于1时，即可建造[ICON_PEACE]宗教圣地
 			[NEWLINE][ICON_BULLET]盟友在[ICON_GOLDEN_AGE]黄金时代内，全国额外+25%[ICON_PEACE]信仰
 		</Text>
 	</Row>
@@ -17998,7 +18050,7 @@
 			<Text>取消</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SELECT_CITY_STATES_SELECTED">
-			<Text>[ICON_BULLET]已选 {1_num}</Text>
+			<Text>已选 {1_num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_CITY_STATE_HAS_UA">
 			<Text>[COLOR_CYAN]专属UA[ENDCOLOR]</Text>
@@ -18114,7 +18166,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每有1座城市信仰盟友为领袖的宗教，盟友首都+1%[ICON_PEACE]信仰
 				[NEWLINE][ICON_BULLET]盟友可花费高额[ICON_PEACE]信仰，为其领导的宗教购买1个自选信条（每盟友限1次）
-				[NEWLINE][ICON_BULLET]该宗教的城市被审判官或大先知清除宗教时，保留40%信众
+				[NEWLINE][ICON_BULLET]该宗教的城市被审判官或大先知清除宗教时，保留40%信众，盟友的[ICON_INQUISITOR]宗教裁判官可以对任意城邦城市使用
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]每有2座城市信仰盟友为领袖的宗教，朋友首都+1%[ICON_PEACE]信仰
@@ -18125,7 +18177,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每有1座城市信仰盟友为领袖的宗教，盟友首都+1%[ICON_PEACE]信仰
 				[NEWLINE][ICON_BULLET]盟友可花费高额[ICON_PEACE]信仰，为其领导的宗教购买1个自选信条（每盟友限1次）
-				[NEWLINE][ICON_BULLET]该宗教的城市被审判官或大先知清除宗教时，保留40%信众
+				[NEWLINE][ICON_BULLET]该宗教的城市被审判官或大先知清除宗教时，保留40%信众，盟友的[ICON_INQUISITOR]宗教裁判官可以对任意城邦城市使用
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_WITTENBERG_FRIEND_HELP">
@@ -18260,7 +18312,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]为领袖的宗教获得「世界认可」：每有2个主要文明的主流宗教为该宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有3座城市信仰该宗教，盟友每回合对所有已见面城邦+1[ICON_INFLUENCE]影响力
+				[NEWLINE][ICON_BULLET]每有5座城市信仰该宗教，盟友每回合对所有已见面城邦+1[ICON_INFLUENCE]影响力
 				[NEWLINE][ICON_BULLET]盟友每次诞生[ICON_PROPHET]大先知，获得等同于其对日内瓦影响力×2的[ICON_GOLD]金钱
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18271,7 +18323,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]为领袖的宗教获得「世界认可」：每有2个主要文明的主流宗教为该宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有3座城市信仰该宗教，盟友每回合对所有已见面城邦+1[ICON_INFLUENCE]影响力
+				[NEWLINE][ICON_BULLET]每有5座城市信仰该宗教，盟友每回合对所有已见面城邦+1[ICON_INFLUENCE]影响力
 				[NEWLINE][ICON_BULLET]盟友每次诞生[ICON_PROPHET]大先知，获得等同于其对日内瓦影响力×2的[ICON_GOLD]金钱
 			</Text>
 		</Row>
@@ -18292,6 +18344,9 @@
 		</Row>
 		<Row Tag="TXT_KEY_SPY_POINTS_PROGRESS_TT">
 			<Text>{1_Progress}/{2_Threshold} 间谍点数后获得下一位间谍[NEWLINE][COLOR_POSITIVE_TEXT]每回合 +{3_PerTurn}[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_NO_SPIES_YET">
+			<Text>尚未招募间谍[NEWLINE]积累[ICON_SPY]间谍点数以招募第一位间谍。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPY_RANK_3">
 			<Text>王牌间谍</Text>
@@ -18618,8 +18673,8 @@
 		<Row Tag="TXT_KEY_CSUA_RIGA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的沿河城市+15%[ICON_GOLD]金钱和[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友沿河且沿海的城市额外+15%[ICON_GOLD]金钱、[ICON_FOOD]食物、[ICON_CULTURE]文化、[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]盟友的沿河城市+12%[ICON_GOLD]金钱和[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]盟友沿河且沿海的城市额外+12%[ICON_GOLD]金钱、[ICON_FOOD]食物、[ICON_CULTURE]文化、[ICON_PRODUCTION]产能
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友的沿河城市+6%[ICON_GOLD]金钱和[ICON_FOOD]食物
@@ -18628,8 +18683,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RIGA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的沿河城市+15%[ICON_GOLD]金钱和[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友沿河且沿海的城市额外+15%[ICON_GOLD]金钱、[ICON_FOOD]食物、[ICON_CULTURE]文化、[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]盟友的沿河城市+12%[ICON_GOLD]金钱和[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]盟友沿河且沿海的城市额外+12%[ICON_GOLD]金钱、[ICON_FOOD]食物、[ICON_CULTURE]文化、[ICON_PRODUCTION]产能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_RIGA_FRIEND_HELP">
@@ -18641,7 +18696,7 @@
 		<Row Tag="TXT_KEY_CSUA_MANILA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的国际[ICON_INTERNATIONAL_TRADE]商路[ICON_GOLD]金钱收益+25%
+				[NEWLINE][ICON_BULLET]盟友的国际[ICON_INTERNATIONAL_TRADE]商路[ICON_GOLD]金钱收益+20%
 				[NEWLINE][ICON_BULLET]盟友每有一条[ICON_INTERNATIONAL_TRADE]国际商路，所有国际商路[ICON_GOLD]金钱收益额外+2%
 				[NEWLINE][ICON_BULLET]盟友每有一种提供[ICON_HAPPINESS_1]快乐的[ICON_GOLD]奢侈品，全国[ICON_FOOD]食物+2%（上限+50%）
 				[NEWLINE]
@@ -18652,7 +18707,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MANILA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的国际[ICON_INTERNATIONAL_TRADE]商路[ICON_GOLD]金钱收益+25%
+				[NEWLINE][ICON_BULLET]盟友的国际[ICON_INTERNATIONAL_TRADE]商路[ICON_GOLD]金钱收益+20%
 				[NEWLINE][ICON_BULLET]盟友每有一条[ICON_INTERNATIONAL_TRADE]国际商路，所有国际商路[ICON_GOLD]金钱收益额外+2%
 				[NEWLINE][ICON_BULLET]盟友每有一种提供[ICON_HAPPINESS_1]快乐的[ICON_GOLD]奢侈品，全国[ICON_FOOD]食物+2%（上限+50%）
 			</Text>
@@ -18787,18 +18842,18 @@
 		<Row Tag="TXT_KEY_CSUA_TYRE_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+10%[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+4%[ICON_PRODUCTION]产能
 				[NEWLINE][ICON_BULLET]沿海城市受到的伤害降低40%
 				[NEWLINE][ICON_BULLET]每座与原始首都不同大陆的城市使全国+5%[ICON_GOLD]金钱
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+4%[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+2%[ICON_PRODUCTION]产能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+10%[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+4%[ICON_PRODUCTION]产能
 				[NEWLINE][ICON_BULLET]沿海城市受到的伤害降低40%
 				[NEWLINE][ICON_BULLET]每座与原始首都不同大陆的城市使全国+5%[ICON_GOLD]金钱
 			</Text>
@@ -18806,7 +18861,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_TYRE_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+4%[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]每处码头、船坞使全国+2%[ICON_PRODUCTION]产能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_CSUA_DAMAGE_REDUCTION_SP">
@@ -18903,8 +18958,8 @@
 		<Row Tag="TXT_KEY_CSUA_MOMBASA_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友同时发出陆路与海路[ICON_INTERNATIONAL_TRADE]国际商路的城市，+15%[ICON_GOLD]金钱、[ICON_CULTURE]文化、[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全国+5%[ICON_FOOD]食物和[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]盟友同时发出陆路与海路[ICON_INTERNATIONAL_TRADE]国际商路的城市，+12%[ICON_GOLD]金钱、[ICON_CULTURE]文化、[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全国+3%[ICON_FOOD]食物和[ICON_PRODUCTION]产能
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友同时发出陆路与海路[ICON_INTERNATIONAL_TRADE]国际商路的城市，+6%[ICON_GOLD]金钱、[ICON_CULTURE]文化、[ICON_FOOD]食物
@@ -18913,8 +18968,8 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友同时发出陆路与海路[ICON_INTERNATIONAL_TRADE]国际商路的城市，+15%[ICON_GOLD]金钱、[ICON_CULTURE]文化、[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全国+5%[ICON_FOOD]食物和[ICON_PRODUCTION]产能
+				[NEWLINE][ICON_BULLET]盟友同时发出陆路与海路[ICON_INTERNATIONAL_TRADE]国际商路的城市，+12%[ICON_GOLD]金钱、[ICON_CULTURE]文化、[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET]盟友每座沿海城市，全国+3%[ICON_FOOD]食物和[ICON_PRODUCTION]产能
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MOMBASA_FRIEND_HELP">
@@ -18952,7 +19007,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]其他文明计算对盟友的文化胜利进度时，盟友的累积[ICON_CULTURE]文化值额外+50%
-				[NEWLINE][ICON_BULLET]每有一个文明对盟友的影响程度为默默无闻，盟友全国+4%[ICON_PRODUCTION]产能和[ICON_FOOD]食物（上限+40%）
+				[NEWLINE][ICON_BULLET]每有一个文明对盟友的影响程度为默默无闻，盟友全国+3%[ICON_PRODUCTION]产能和[ICON_FOOD]食物（上限+40%）
 				[NEWLINE][ICON_BULLET]盟友购买城墙、军营、城堡、军械所、兵工厂、军事基地时，全部存活陆军+10经验
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18963,7 +19018,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]其他文明计算对盟友的文化胜利进度时，盟友的累积[ICON_CULTURE]文化值额外+50%
-				[NEWLINE][ICON_BULLET]每有一个文明对盟友的影响程度为默默无闻，盟友全国+4%[ICON_PRODUCTION]产能和[ICON_FOOD]食物（上限+40%）
+				[NEWLINE][ICON_BULLET]每有一个文明对盟友的影响程度为默默无闻，盟友全国+3%[ICON_PRODUCTION]产能和[ICON_FOOD]食物（上限+40%）
 				[NEWLINE][ICON_BULLET]盟友购买城墙、军营、城堡、军械所、兵工厂、军事基地时，全部存活陆军+10经验
 			</Text>
 		</Row>
@@ -19163,16 +19218,16 @@
 			<Text>该单位因其城邦的独特能力而减免受到的伤害</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_HELP">
-			<Text>[ICON_CITY_STATE]摩纳哥[NEWLINE][NEWLINE]盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力将转化为城市的[ICON_GOLD]金钱产出[NEWLINE][ICON_BULLET]盟友每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠视为下注——20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还[NEWLINE][ICON_BULLET]盟友黄金时代内来自建筑的维护费-50%[NEWLINE][NEWLINE]朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力将转化为城市的[ICON_GOLD]金钱产出</Text>
+			<Text>[ICON_CITY_STATE]摩纳哥[NEWLINE][NEWLINE]盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力将转化为城市的[ICON_GOLD]金钱产出[NEWLINE][ICON_BULLET]盟友每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠视为下注——20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还；并获得下注金额/500的[ICON_AID_POINT]援建点数[NEWLINE][ICON_BULLET]盟友黄金时代内来自建筑的维护费-50%[NEWLINE][NEWLINE]朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力将转化为城市的[ICON_GOLD]金钱产出</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_ALLY_HELP">
-			<Text>盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力将转化为城市的[ICON_GOLD]金钱产出[NEWLINE][ICON_BULLET]盟友每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠视为下注——20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还[NEWLINE][ICON_BULLET]盟友黄金时代内来自建筑的维护费-50%</Text>
+			<Text>盟友效果：[NEWLINE][ICON_BULLET]盟友城市100%的魅力将转化为城市的[ICON_GOLD]金钱产出[NEWLINE][ICON_BULLET]盟友每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠视为下注——20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还；并获得下注金额/500的[ICON_AID_POINT]援建点数[NEWLINE][ICON_BULLET]盟友黄金时代内来自建筑的维护费-50%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MONACO_FRIEND_HELP">
 			<Text>朋友效果：[NEWLINE][ICON_BULLET]朋友城市40%的魅力将转化为城市的[ICON_GOLD]金钱产出</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_MONACO_DONATION_TT">
-			<Text>[COLOR_POSITIVE_TEXT]下注：[ENDCOLOR]你每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠即为一注。[NEWLINE]20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]下注：[ENDCOLOR]你每回合对摩纳哥的首次[ICON_GOLD]金钱馈赠即为一注。[NEWLINE]20% 无收益、25% 返还一半、35% 全额返还、15% 双倍、4% 三倍返还、1% 十倍返还。[NEWLINE]每 500[ICON_GOLD]金下注获得 1[ICON_AID_POINT]援建点数。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_GOLD_GAMBLE_NOT_PLACED">
 			<Text>[COLOR_POSITIVE_TEXT]本回合下注：[ENDCOLOR]尚未下注。</Text>
@@ -19211,7 +19266,7 @@
 		<Row Tag="TXT_KEY_CSUA_BUENOS_AIRES_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MUSICIAN]大音乐家点数，盟友城市的每个城市规模假建筑各提供1[ICON_GREAT_MUSICIAN]大音乐家点数
+				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MUSICIAN]大音乐家点数，盟友城市每达到一个城市规模等级（1/6/15/26/40/60/80人口）各提供1[ICON_GREAT_MUSICIAN]大音乐家点数
 				[NEWLINE][ICON_BULLET]盟友的[ICON_GREAT_MUSICIAN]大音乐家在产出[ICON_GREAT_WORK]音乐杰作后不会立刻死亡，而是丧失杰作产出能力并保留50%的[ICON_TOURISM]演唱会魅力
 				[NEWLINE][ICON_BULLET]盟友每个[ICON_GREAT_WORK]音乐杰作提高全国5%[ICON_TOURISM]魅力
 				[NEWLINE]
@@ -19222,7 +19277,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_BUENOS_AIRES_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MUSICIAN]大音乐家点数，盟友城市的每个城市规模假建筑各提供1[ICON_GREAT_MUSICIAN]大音乐家点数
+				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MUSICIAN]大音乐家点数，盟友城市每达到一个城市规模等级（1/6/15/26/40/60/80人口）各提供1[ICON_GREAT_MUSICIAN]大音乐家点数
 				[NEWLINE][ICON_BULLET]盟友的[ICON_GREAT_MUSICIAN]大音乐家在产出[ICON_GREAT_WORK]音乐杰作后不会立刻死亡，而是丧失杰作产出能力并保留50%的[ICON_TOURISM]演唱会魅力
 				[NEWLINE][ICON_BULLET]盟友每个[ICON_GREAT_WORK]音乐杰作提高全国5%[ICON_TOURISM]魅力
 			</Text>
@@ -19269,40 +19324,106 @@
 			<Text>每回合向受援城邦支付的[ICON_GOLD]金钱。[NEWLINE][ICON_BULLET]直接从国库扣除，不受金币率影响[NEWLINE][ICON_BULLET]受援城邦每座每回合收取一次</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_SPEND">
-			<Text>援建点数：{1_Num}</Text>
+			<Text>[ICON_AID_POINT]援建点数：{1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_SPEND_TT">
-			<Text>你在该城邦累积了 {1_Num} 点援建点数。[NEWLINE]每个主要文明对城邦进行经济援助期间，每回合为其累积 1 点援建点数。可消耗援建点数执行以下操作。</Text>
+			<Text>你在该城邦累积了 {1_Num} [ICON_AID_POINT]援建点数。[NEWLINE]每个主要文明对城邦进行经济援助期间，每回合为其累积1[ICON_AID_POINT]援建点数。可消耗[ICON_AID_POINT]援建点数执行以下操作。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_REROLL">
 			<Text>刷新任务</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_REROLL_TT">
-			<Text>消耗 {1_Num} 点援建点数，立即放弃该城邦当前交给你的个人任务，并重新抽取新任务。</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，立即放弃该城邦当前交给你的个人任务，并重新抽取新任务。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_BULLY">
-			<Text>以援建点勒索 {1_Num}[ICON_GOLD]</Text>
+			<Text>以[ICON_AID_POINT]援建点勒索 {1_Num}[ICON_GOLD]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_BULLY_TT">
-			<Text>消耗 {1_Num} 点援建点数，向城邦勒索[ICON_GOLD]金钱而不损失任何影响力，也不会引起其他文明的外交纠纷。</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，向城邦勒索[ICON_GOLD]金钱而不损失任何影响力，也不会引起其他文明的外交纠纷。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT">
 			<Text>指定赠送单位</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT_TT">
-			<Text>消耗 {1_Num} 点援建点数，指定该军事城邦下次赠送给你的单位类型。[NEWLINE][ICON_BULLET]指定后可在城邦界面提前预览[NEWLINE][ICON_BULLET]送来的单位额外获得 +15 初始经验</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，指定该军事城邦下次赠送给你的单位类型。[NEWLINE][ICON_BULLET]指定后可在城邦界面提前预览[NEWLINE][ICON_BULLET]送来的单位额外获得 +15 初始经验</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_NEXT_GP">
 			<Text>指定下一个伟人</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_NEXT_GP_TT">
-			<Text>消耗 {1_Num} 点援建点数，指定赞助政策赠送的下一个伟人类型，援建点数从该城邦扣除。</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，指定赞助政策赠送的下一个伟人类型，[ICON_AID_POINT]援建点数从该城邦扣除。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS">
 			<Text>推动议会加速</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS_TT">
-			<Text>消耗 {1_Num} 点援建点数，使下一次世界议会/联合国会议提前 {2_Num} 回合召开。[NEWLINE][ICON_BULLET]会议倒计时为所有文明共有，加速对所有文明同时生效[NEWLINE][ICON_BULLET]会议进行期间无法加速；距下次会议剩余 {2_Num} 回合或更少时无法使用</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，使下一次世界议会/联合国会议提前 {2_Num} 回合召开。[NEWLINE][ICON_BULLET]会议倒计时为所有文明共有，加速对所有文明同时生效[NEWLINE][ICON_BULLET]会议进行期间无法加速；距下次会议剩余 {2_Num} 回合或更少时无法使用</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE">
+			<Text>以城邦名义谴责</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，让该城邦谴责一个你已经谴责的文明。[NEWLINE][ICON_BULLET]目标对所有城邦的影响力下降5%[NEWLINE][ICON_BULLET]只能用在你已经公开谴责的文明上</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
+			<Text>请城邦斡旋协议停战</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE_TT">
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，让该中立城邦促成你与一个交战文明的协议停战。[NEWLINE][ICON_BULLET]该城邦必须未与你或目标交战[NEWLINE][ICON_BULLET]停战立刻生效，双方的盟邦城邦也会跟随停战[NEWLINE][ICON_BULLET]这只是协议停战，不等同于正式和平条约；停战期满后仍可能复战</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PERMANENT_VOTE">
+			<Text>购买永久选票</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_PERMANENT_VOTE_TT">
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，在世界议会/联合国永久获得 +1 票。[NEWLINE][ICON_BULLET]每个城邦只能购买一次[NEWLINE][ICON_BULLET]城邦复国后购买记录也不会刷新</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_EMERGENCY_PROPOSAL">
+			<Text>要求应急提案</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_AID_EMERGENCY_PROPOSAL_TT">
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，在本次大会获得一个额外提案位。[NEWLINE][ICON_BULLET]只能在大会召开前3回合内使用[NEWLINE][ICON_BULLET]使用者必须没有提案权；每次大会只有一个应急提案位，先到先得</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
+			<Text>选择谴责目标</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
+			<Text>选择协议停战对象</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
+			<Text>{1}对你进行了谴责，你的国际影响力大幅下降了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
+			<Text>被城邦谴责</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
+			<Text>你让{1}谴责了{2}，{2}对所有城邦的影响力下降了5%。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
+			<Text>城邦谴责</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
+			<Text>{1}谴责了{2}，{2}对所有城邦的影响力下降了5%。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
+			<Text>城邦谴责</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
+			<Text>[NEWLINE]根据情报分析，此次谴责是受了{1}的胁迫。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
+			<Text>你在{1}购买了一个永久世界议会席位，联合国投票永久 +1。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_PERMANENT_VOTE">
+			<Text>永久选票</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_PERMANENT_VOTE">
+			<Text>[NEWLINE][ICON_BULLET]在城邦购买的永久席位：+{1_NumVotes}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_EMERGENCY_PROPOSAL">
+			<Text>你通过{1}获得了一个应急提案位。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_EMERGENCY_PROPOSAL">
+			<Text>应急提案</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POPUP_MINOR_BULLY_TREASURY_SHARE">
 			<Text>[NEWLINE]（另获城邦金库 {1_Num}[ICON_GOLD]）</Text>
@@ -19314,7 +19435,7 @@
 			<Text>选择下一个伟人</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_COST">
-			<Text>将消耗 {1_Num} 点援建点数</Text>
+			<Text>将消耗 {1_Num} [ICON_AID_POINT]援建点数</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_SELECTED">
 			<Text>已选择：{1_Str}</Text>
@@ -19560,10 +19681,10 @@
 			<Text>威尼斯的特殊伟人单位，替代大商业家。除了可以进行贸易任务外，还可以立刻购买城邦，将其变为威尼斯的傀儡城市。收购[ICON_CITY_STATE]城邦后，可永久获得该城邦的盟友级独特能力。</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POP_CSTATE_BUYOUT_TT">
-			<Text>你可以花费{1_BuyoutCost}[ICON_GOLD]金钱和 {2_AidPoints} 点援建点数来和城邦联姻，使城邦及其所有单位成为你文明的一部分。这不会像征服城邦那样带来外交和不满度惩罚，但是会失去城邦的奖励和城邦在联合国投给你的选票。[NEWLINE][NEWLINE]吞并后，你将永久获得该城邦的盟友级独特能力。</Text>
+			<Text>你可以花费{1_BuyoutCost}[ICON_GOLD]金钱和 {2_AidPoints} [ICON_AID_POINT]援建点数来和城邦联姻，使城邦及其所有单位成为你文明的一部分。这不会像征服城邦那样带来外交和不满度惩罚，但是会失去城邦的奖励和城邦在联合国投给你的选票。[NEWLINE][NEWLINE]吞并后，你将永久获得该城邦的盟友级独特能力。</Text>
 		</Replace>
 		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT">
-			<Text>你可以花费{1_BuyoutCost}[ICON_GOLD]金钱和 {2_AidPoints} 点援建点数来和城邦联姻，使城邦及其所有单位成为你文明的一部分。这不会像征服城邦那样带来外交和不满度惩罚，但是会失去城邦的奖励和城邦在联合国投给你的选票。[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]你需要在该城邦累积 {2_AidPoints} 点援建点数才能吞并该城邦，目前只有 {3_HavePoints} 点。[ENDCOLOR]</Text>
+			<Text>你可以花费{1_BuyoutCost}[ICON_GOLD]金钱和 {2_AidPoints} [ICON_AID_POINT]援建点数来和城邦联姻，使城邦及其所有单位成为你文明的一部分。这不会像征服城邦那样带来外交和不满度惩罚，但是会失去城邦的奖励和城邦在联合国投给你的选票。[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]你需要在该城邦累积 {2_AidPoints} [ICON_AID_POINT]援建点数才能吞并该城邦，目前只有 {3_HavePoints} 点。[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DEMOGRAPHICS_FULL_RANK_BUTTON">
 			<Text>完整排名</Text>
@@ -19614,10 +19735,52 @@
 			<Text>v11 更新记录</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_0">
-			<Text>SP 11.0 更新</Text>
+			<Text>一.城邦UA（CSUA）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_1">
+			<Text>二.间谍系统扩充</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_2">
+			<Text>三.功能整合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_3">
+			<Text>四.新增UI</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_4">
+			<Text>五.奢侈品贬值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_5">
+			<Text>六.新增的其他内容和改动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_6">
+			<Text>七.bug修复</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_7">
+			<Text>八.64位补丁发布</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_0_HELP">
-			<Text>新版本完整名称为Super Power V11 - Pillars of Sovereignty/超级大国V11 — 主权支柱[NEWLINE]本次更新内容较多，主要包含以下内容：[NEWLINE]一.大版本核心-城邦UA（CSUA）[NEWLINE]1.现在58个城邦全部拥有独特UA，可以为其盟友或朋友在游戏中提供强大助力；[NEWLINE]游戏百科、悬停城邦城市条等各处新增了城邦UA的展示，城邦在游戏中的重要性将大幅提高。[NEWLINE]2.单人游戏开局设置-高级选项新增允许自选本局游戏内必定会出现的城邦；[NEWLINE]3.由于城邦盟友的大幅加强，新增数个对城邦盟友数量的平衡机制：[NEWLINE]a.外交威望机制：[NEWLINE]玩家会根据自身时代获得基础外交威望(远古0，此后每个时代1)[NEWLINE]部分政策、信条、奇观、领袖特性、城邦UA、世界议会项目会提供额外的外交威望；[NEWLINE]当玩家拥有的盟邦数量超过其当前外交威望时，每超限一个，获得惩罚：[NEWLINE]（1）从任何渠道获得的影响力-10%（超限十个后无法提高对任何城邦的影响力）;[NEWLINE]（2）全国来自人口的不满+15%；[NEWLINE]（3）城邦影响力自然衰减速度增加50%；[NEWLINE]b.经济援助机制：[NEWLINE]从游戏开局起，所有城邦会持续循环开启经济援助，每轮持续20回合（受游戏速度修正），一轮结束后立即开启下一轮；[NEWLINE]主要文明可在城邦外交界面宣布参与城邦的经济援助（类似宣布保护），参与期间每回合支付回合金（数额随世界时代提升，[NEWLINE]远古时代为1，此后每个时代+1），如果没有手动退出，经济援助会默认自动续约，外交总览——城邦界面可以通过勾选，哪些城邦援助中断后下次开启自动签约；[NEWLINE]（1）非盟友参与：每回合对该城邦+1影响力，中途退出无惩罚；[NEWLINE]（2）盟友参与：每回合维持影响力不衰减，若盟友未参与援助则每回合-1影响力；[NEWLINE]（3）盟友中途退出：立刻-20影响力，此后每回合-1影响力，本轮结束前不可重新参与；[NEWLINE]（4）非盟友中途退出：无惩罚，本轮结束前不可重新参与；[NEWLINE]（5）与城邦开战会自动终止援助并按退出结算；城邦或玩家被灭国则援助关系直接终止；[NEWLINE]（6）经济援助的金钱会进入城邦国库，城邦被勒索时将会额外上供15%国库现金；[NEWLINE]（7）城邦宫殿新增效果：每拥有10现金，境内敌军降低1%战斗力；[NEWLINE]c.动态影响力下限机制：[NEWLINE]（1）成为城邦盟友需要的影响力不再是固定60点，而是会随时代提升；[NEWLINE]（2）当前门槛：远古60，古典90，中古150，启蒙240，工业300，电气400，全战500，原子600，信息750，未来900；[NEWLINE]（3）在所有影响力达到盟友门槛的文明中，影响力最高的文明会成为城邦盟友；[NEWLINE]（4）现在大商业家和威尼斯商人提供的影响力随时代增加（40），郑和宝船为10；[NEWLINE]（5）紫禁城现在会降低15%成为城邦盟友需要的影响力下限，作为平衡，其降低腐败不满的效果从50%削弱为25%；[NEWLINE]d.援建点数机制：[NEWLINE]（1）为城邦提供经济援助期间，玩家可以每回合获得1点援建点数；[NEWLINE]（2）援建点数约等于另类的影响力，但仅限于在该城邦消费；[NEWLINE]（3）完成城邦的现金需求任务，可以额外获得大量援建点数；[NEWLINE]（4）援建点数的用途包括：刷新该城邦给予的任务、抵消勒索城邦带来的不良影响、[NEWLINE]指定城邦下次赠送的单位、 推动世界议会/联合国加速进行。[NEWLINE]e.新的城邦任务：[NEWLINE]（1）完成指定国家奇观；无特殊奖励[NEWLINE]（2）全国x个城市普及某个建筑（不会随机到需要沿海/沿河或者特殊资源的建筑）；无特殊奖励[NEWLINE]（3）发现指定城市/城邦（工业时代后不再触发）；奖励吃游戏速度修正的现金[NEWLINE]（4）断绝和某城邦的商路（有商路通往城邦时才可能触发，且判定同索取贡礼）；无特殊奖励[NEWLINE]模拟场景：发布任务的城邦与我们建立商路的城邦关系不好，不希望我们的商路过去协助他们的敌对城邦发展；[NEWLINE]（5）希望玩家成为指定城邦的盟友(玩家外交威望余量&gt;=2时才能触发）；奖励吃游戏速度修正的现金[NEWLINE]模拟场景：发布任务的城邦认为我们的联盟不够强大，需要吸纳更多城邦加入；[NEWLINE]（6）在任务期限内研发某个指定科技（30x游戏速度修正回合内，研发下一个时代的某个随机科技）；奖励吃游戏速度修正的文化[NEWLINE]模拟场景：发布任务的城邦希望我们在该领域取得关键突破；[NEWLINE]（7）派驻一位间谍到该城邦完成一次选举操控任务（不必成功，失败也算，启蒙时代后才会发布）；奖励吃游戏速度修正的现金[NEWLINE]模拟场景：发布任务的城邦希望我们打击它们境内的其他政党；[NEWLINE]（8）对指定玩家宣战（只有该玩家对该城邦宣战时触发，且对所有未与城邦和该文明宣战的文明发布）；奖励吃游戏速度修正的[NEWLINE]模拟场景：发布任务的城邦希望我们加入他们对敌对文明的战争；[NEWLINE]（9）攻占某个玩家的原始首都（对所有与该城邦不处于交战且与该文明宣战的文明发布）；唯一奖励-一个王牌间谍，[NEWLINE]当某个玩家完成该任务后此任务本局游戏不会再被发布，所有未完成该任务的玩家被回收该任务。[NEWLINE]模拟场景：发布任务的城邦希望我们彻底击败他们的敌国；[NEWLINE]（10）在世界议会上宣布该城邦受国际法保护（该城邦境内的他国敌军可以被任何文明攻击，而无需对军队所属国宣战），[NEWLINE]世界议会开启后才能触发，任务持续到下次提案结束。奖励：2张额外世界议会选票；[NEWLINE]模拟场景：发布任务的城邦希望我们保护他们的国土免遭战火；[NEWLINE]（11）在世界议会上对某个文明提起贸易制裁（同8.）。奖励吃游戏速度修正的现金[NEWLINE]模拟场景：发布任务的城邦希望我们对敌对文明进行经济施压；[NEWLINE]（12）在世界议会提议废除城邦禁运（只在城邦禁运生效时触发）。奖励吃游戏速度修正的现金[NEWLINE]模拟场景：发布任务的城邦希望我们可以帮助他们打通外汇路径；[NEWLINE]（13）在任务期限内对该城邦完成一次巨额捐赠（5000金钱或者甘托克盟友用信仰替代）。奖励吃游戏速度修正的文化和30援助点数[NEWLINE]模拟场景：发布任务的城邦希望我们提供援助以帮助其度过难关。[NEWLINE]（14）与指定文明签订科研协定（双方未开战且对该城邦影响力均大于60时触发）。奖励吃游戏速度修正的文化[NEWLINE]模拟场景：发布任务的城邦希望我们更多参与前沿科技研发；[NEWLINE]f.城邦相关文明修正：[NEWLINE]（1）威尼斯商人收购城邦后，将永久获得该城邦的盟友级独特能力；[NEWLINE]（2）希腊UA新增外交威望+2，但获得影响力的效果下调；[NEWLINE]（3）罗马新增UA：征服城邦原始首都后永久获得该城邦的盟友级独特能力；[NEWLINE]（4）奥地利UA改动：吞并城邦现在需要额外花费50援建点数，[NEWLINE]吞并后将永久获得该城邦的盟友级独特能力；[NEWLINE]二.间谍系统扩充[NEWLINE]1.新增第4级间谍等级——王牌间谍：[NEWLINE]间谍等级现为「新进间谍→正式探员→高级特工→王牌间谍」;[NEWLINE]高级特工必须已经完成过以下三件事，才能晋升为王牌间谍：[NEWLINE]（1）成功窃取过一项科技；[NEWLINE]（2）击杀过一名敌方间谍；[NEWLINE]（3）成功策划过一次城邦政变。[NEWLINE]每当有文明诞生王牌间谍时，都会向所有文明发出公告；除晋升外，也可通过城邦任务奖励直接获得王牌间谍；间谍总览界面中，王牌间谍以最高等级的金色图标显示。[NEWLINE]2.王牌间谍的谍战能力：[NEWLINE]a.政变强化：由王牌间谍发动的城邦政变，影响力赤字减半；[NEWLINE]b.政变防御：盟友的王牌间谍在该城邦担任反间谍时，敌方对该城邦的政变必定失败；[NEWLINE]c.从容脱身：王牌间谍执行任务时，被发现的判定-100；[NEWLINE]d.反间谍：己方每有1名王牌间谍担任反间谍，我方对敌方间谍的侦测判定+10。[NEWLINE]3.王牌间谍的跨领域能力：[NEWLINE]a.选票议价：驻在他国首都的王牌间谍外交官，使该国出售世界议会选票的价格降低80%；[NEWLINE]b.整肃吏治：己方每有1名王牌间谍担任反间谍，全国城市腐败-5%；[NEWLINE]c.移民引导：驻在移民来源国的王牌间谍外交官，使该国流向我国的移民速度+100%；[NEWLINE]d.外交威望：驻外的王牌间谍外交官每人提供+1外交威望；[NEWLINE]e.议会话语权：王牌间谍外交官在世界议会中价值3张选票（外交官选票未解锁时不提供）。[NEWLINE]4.间谍点数机制：[NEWLINE]（1）新增间谍点数，类似大军事家点数，由建筑、政策、信条、领袖特性每回合提供；[NEWLINE]（2）累积达到阈值后自动获得一名新间谍，每获得一名间谍阈值都会提高，[NEWLINE]且提高幅度随累计间谍数分段加大，第一个间谍阈值为100，后续每次需求+50；[NEWLINE]（3）间谍总览界面新增间谍点数进度条，建筑提示框中也会显示间谍点数产出。[NEWLINE]5.咨询外交官：[NEWLINE]与AI的交易界面新增【咨询外交官】按钮，可揭示该国对本交易的底线评估，详细程度取决于驻扎在该国首都的外交官等级：[NEWLINE]正式探员显示价值比值，高级特工显示总评分与差额，王牌间谍显示完整的逐项明细。[NEWLINE]6.外交谈判：[NEWLINE]派驻外交官到某国首都后，可在交易界面发起【外交谈判】，有概率触发外交合作，使本回合我方回合金对该国的价值提升20%，触发后进入冷却；[NEWLINE]若通过外交谈判达成的交易被判定为不正当获利，驻该国的外交官将被降级为最低等级的新进间谍。[NEWLINE]7.选举操控按间谍等级缩放：[NEWLINE]（1）赢得城邦选举的影响力奖励为「40 + 间谍等级²×5」（正式探员45、高级特工60、王牌间谍85）；[NEWLINE]（2）落败方的影响力损失为「5 + 自身影响力×2%×获胜间谍等级」；[NEWLINE]（3）永久盟友城邦不再参与选举结算，胜负双方均不受影响。[NEWLINE]8.情报搜集明细：[NEWLINE]间谍总览界面重做，间谍在敌方城市搜集情报时，每回合产出的来源会逐项列出[NEWLINE]（基础产出、该城市建筑、该文明建筑/奇观、该文明政策、我方政策、城邦UA、间谍等级、间谍速度等）。[NEWLINE]三.功能整合[NEWLINE]1.专家槽位整合(MPDLL)[NEWLINE]同类建筑可以同时提供专家槽了，现在专家槽不再绑定建筑类；[NEWLINE]2.空战整合[NEWLINE]现在点击游猎按钮看到的是真实的游猎VS拦截的战斗预览，修复了没有远程攻击能力的拦截单位，空战伤害有误的问题，[NEWLINE]修改了游猎拦截的战斗力计算规则：[NEWLINE]（1）游猎与拦截统一按「远程攻击」结算（原版拦截方按域使用防御值，导致海上拦截单位被一击秒杀、而游猎飞机毫发无损）；[NEWLINE]（2）没有远程攻击力的单位，以自身基础近战力量的50%进行拦截；[NEWLINE]（3）游猎与拦截的晋升加成改为与其它修正加法叠加（原先乘在最终力量上，会连带放大域加成、战略资源惩罚等修正）；[NEWLINE]（4）游猎规则从Lua移入DLL，预览给出双向伤害，并列出游猎/拦截力量修正的明细；[NEWLINE]（5）空优战机、舰载战机、攻击机、战略轰炸机新增：与空军单位作战时，射程每多1点+10%远程压制；[NEWLINE]（6）游猎飞机从拦截单位受到的伤害降为正常的50%；游猎方获得4点攻击经验（对空中拦截、地面防空、地面目标三条路径均适用）；[NEWLINE]（7）修复了地面单位的叠打会误伤空袭方航母的问题；[NEWLINE]（8）修正了多项防空与空中作战晋升的说明文本，使其与实际数值一致（如空优战机每回合可拦截两次、空中游猎的+400%游猎力量、反直升机对直升机的加成等）。[NEWLINE]（9）防空火力晋升新增：拦截时增加100%战斗力；[NEWLINE]3.国际移民整合[NEWLINE]现在国际移民已内置进入MPDLL实现，同时修改了国际移民的进度UI；[NEWLINE]4.建筑升级整合[NEWLINE]现在建筑升级改为MPDLL实现，且不再逐个城市逐个建筑通知玩家，只会在右侧统一通知有哪些建筑升级了。[NEWLINE]测试：现在八级难度的AI也能自动触发建筑升级效果；[NEWLINE]四.新增UI[NEWLINE]1.悬浮顶部科研将展示科研阈值来源，悬浮文化将展示政策阈值来源，悬浮快乐中增加部分快乐UI；[NEWLINE]2.没有人口位于专家槽位时，也能正确展示城市每回合伟人进度了；[NEWLINE]3.游戏百科主页内置超级大国更新日志；[NEWLINE]4.预览商路时将展示更详细的金钱收益来源；[NEWLINE]5.信息报表可以查看各项数据的完整排名表了；[NEWLINE]五.奢侈品贬值[NEWLINE]部分奢侈品的快乐将随时代推进降低，至多降低为1。此改动为后续奢侈品加工引入的前置1；[NEWLINE]六.平民通行规则修改[NEWLINE]1.平民无限堆叠维持不变；[NEWLINE]2.移民和威尼斯商人现在视为“扩张单位”；[NEWLINE]3.所有正规军单位现在可以和以前一样阻拦其他国家的“扩张单位”了；[NEWLINE]4.同队玩家、城邦盟友、城邦朋友不会阻拦玩家的“扩张单位”；[NEWLINE]5.其他平民单位维持自由通行不变；[NEWLINE]6.海运时规则维持现状；[NEWLINE]七.新增的其他内容[NEWLINE]1.新世界奇观：阿帕达纳宫，提供3间谍点数；[NEWLINE]2.新增信条：[NEWLINE]（1）德尔斐神谕（神系）：每座信仰该宗教的城市为其所属玩家+1间谍点数，神庙+1文化；[NEWLINE]（2）告解圣事（创立者）：本宗教的创立者每回合+2间谍点数，信仰该宗教的城市管理成本-100；[NEWLINE]（3）宗座特使（创立者）：+1外交威望，对城邦的影响力恢复速度+50%、衰减速度-25%。[NEWLINE]3.虔信、荣誉的政策改动：[NEWLINE]（1）虔信开门新增：与你同主流宗教的城邦的基准影响力提高5；[NEWLINE]（2）虔信关门新增：与信奉自己所创宗教的城邦，每回合影响力+1；[NEWLINE]（3）荣誉开门新增：对军事城邦的基准影响力提高10，城邦赠送的单位额外+10经验；[NEWLINE]（4）荣誉关门新增：城邦赠送的单位获得晋升【境外人力】。[NEWLINE]4.现在玩家创立的宗教对于本国城市宗教压力+33%；[NEWLINE]5.AI不再浪费信仰购买大仙缓解宗教压力，而是使用宗教裁判官；[NEWLINE]6.现在城邦会使用现金购买商路加成建筑和城防建筑了；[NEWLINE]7.现在允许正规军阻挠他国类移民单位（移民、威尼斯商人）通行了；[NEWLINE]8.世界议会新增：世界银行、世界卫生组织、世界海事组织议题。[NEWLINE][NEWLINE]八.bug修复：[NEWLINE]1.现在玩家签订的开放边境条例由队伍级修改为玩家级，队友开边自己不再跟着开边；[NEWLINE]2.修复了自选遗迹导致的联机重载bug；[NEWLINE]3.修复了负数信仰产出的情况下，虔信中二改为降低快乐的bug；[NEWLINE]4.修复了城邦的建筑不会对玩家商路产生收益的bug；[NEWLINE]5.修复了联机读档会空过回合的bug；</Text>
+			<Text>新版本完整名称为Super Power V11 - Pillars of Sovereignty/超级大国V11 — 主权支柱[NEWLINE]本次更新内容较多，主要包含以下内容：[NEWLINE]1.现在58个城邦全部拥有独特UA，可以为其盟友或朋友在游戏中提供强大助力；[NEWLINE]游戏百科、悬停城邦城市条等各处新增了城邦UA的展示，城邦在游戏中的重要性将大幅提高。[NEWLINE]2.单人游戏开局设置-高级选项新增允许自选本局游戏内必定会出现的城邦；[NEWLINE]3.由于城邦盟友的大幅加强，新增数个对城邦盟友数量的平衡机制：[NEWLINE]a.外交威望机制：[NEWLINE]玩家会根据自身时代获得基础外交威望(远古0，此后每个时代1)[NEWLINE]部分政策、信条、奇观、领袖特性、城邦UA、世界议会项目会提供额外的外交威望；[NEWLINE]当玩家拥有的盟邦数量超过其当前外交威望时，每超限一个，获得惩罚：[NEWLINE]（1）从任何渠道获得的影响力-10%（超限十个后无法提高对任何城邦的影响力）;[NEWLINE]（2）全国来自人口的不满+15%；[NEWLINE]（3）外交超限时，每个额外盟友使城邦影响力自然衰减速度+50%，且不再封顶；[NEWLINE]b.经济援助机制：[NEWLINE]从游戏开局起，所有城邦会持续循环开启经济援助，每轮持续20回合（受游戏速度修正），一轮结束后立即开启下一轮；[NEWLINE]主要文明可在城邦外交界面宣布参与城邦的经济援助（类似宣布保护），参与期间每回合支付回合金（数额随世界时代提升，[NEWLINE]远古时代为1，此后每个时代+1），如果没有手动退出，经济援助会默认自动续约，外交总览——城邦界面可以通过勾选，哪些城邦援助中断后下次开启自动签约；[NEWLINE]（1）非盟友参与：每回合对该城邦+1影响力，中途退出无惩罚；[NEWLINE]（2）盟友参与：每回合维持影响力不衰减，若盟友未参与援助则每回合-1影响力；[NEWLINE]（3）盟友中途退出：立刻-20影响力，此后每回合-1影响力，本轮结束前不可重新参与；[NEWLINE]（4）非盟友中途退出：无惩罚，本轮结束前不可重新参与；[NEWLINE]（5）与城邦开战会自动终止援助并按退出结算；城邦或玩家被灭国则援助关系直接终止；[NEWLINE]（6）经济援助的金钱会进入城邦国库，城邦被勒索时将会额外上供15%国库现金；[NEWLINE]（7）城邦宫殿新增效果：每拥有10现金，境内敌军降低1%战斗力；[NEWLINE]c.动态影响力下限机制：[NEWLINE]（1）成为城邦盟友需要的影响力不再是固定60点，而是会随时代提升；[NEWLINE]（2）当前门槛：远古60，古典90，中古150，启蒙240，工业300，电气400，全战500，原子600，信息750，未来900；[NEWLINE]（3）在所有影响力达到盟友门槛的文明中，影响力最高的文明会成为城邦盟友；[NEWLINE]（4）现在大商业家和威尼斯商人提供的影响力随时代增加（40），郑和宝船为10；[NEWLINE]（5）紫禁城现在会降低15%成为城邦盟友需要的影响力下限，作为平衡，其降低腐败不满的效果从50%削弱为25%；[NEWLINE]d.援建点数机制：[NEWLINE]（1）为城邦提供经济援助期间，玩家可以每回合获得1点援建点数；[NEWLINE]（2）援建点数约等于另类的影响力，但仅限于在该城邦消费；[NEWLINE]（3）完成城邦的现金需求任务，可以额外获得大量援建点数；[NEWLINE]（4）援建点数的用途包括：刷新该城邦给予的任务、抵消勒索城邦带来的不良影响、[NEWLINE]指定城邦下次赠送的单位、 推动世界议会/联合国加速进行；[NEWLINE]（5）以城邦名义谴责一个你已经谴责的文明（20点），目标对所有城邦的影响力下降5%；同一城邦对同一目标20回合内只能买一次，但可以同时在多个城邦买入；[NEWLINE]（6）请中立城邦斡旋停战（40点），要求交战双方均未与该城邦交战；[NEWLINE]（7）购买永久选票（60点），世界议会/联合国投票永久+1，每个城邦限一次，复国不刷新；议会开会期间不可购买（需等下一次大会）；[NEWLINE]（8）要求应急提案（40点），大会前3回合且无提案权时获得一个额外提案位，每次大会仅一个。[NEWLINE]e.新的城邦任务（游戏百科已增加说明）：[NEWLINE]（1）完成指定国家奇观；[NEWLINE]（2）全国x个城市普及某个建筑（不会随机到需要沿海/沿河或者特殊资源的建筑）；[NEWLINE]（3）发现指定城市/城邦（工业时代后不再触发）；奖励吃游戏速度修正的现金[NEWLINE]（4）断绝和某城邦的商路（有商路通往城邦时才可能触发，且判定同索取贡礼）；[NEWLINE]（5）希望玩家成为指定城邦的盟友(玩家外交威望余量&gt;=2时才能触发）；[NEWLINE]（6）在任务期限内研发某个指定科技（30x游戏速度修正回合内，研发下一个时代的某个随机科技）；[NEWLINE]（7）派驻一位间谍到该城邦完成一次选举操控任务（不必成功，失败也算，启蒙时代后才会发布）；[NEWLINE]（8）对指定玩家宣战（只有该玩家对该城邦宣战时触发，且对所有未与城邦和该文明宣战的文明发布）；[NEWLINE]（9）攻占某个玩家的原始首都（对所有与该城邦不处于交战且与该文明宣战的文明发布）；唯一奖励-一个王牌间谍，[NEWLINE]当某个玩家完成该任务后此任务本局游戏不会再被发布，所有未完成该任务的玩家被回收该任务。[NEWLINE]（10）在世界议会上宣布该城邦受国际法保护（该城邦境内的他国敌军可以被任何文明攻击，而无需对军队所属国宣战），[NEWLINE]世界议会开启后才能触发，任务持续到下次提案结束。[NEWLINE]（11）在世界议会上对某个文明提起贸易制裁（同8.）。[NEWLINE]（12）在世界议会提议废除城邦禁运（只在城邦禁运生效时触发）。[NEWLINE]（13）在任务期限内对该城邦完成一次巨额捐赠（5000金钱或者甘托克盟友用信仰替代）。[NEWLINE]（14）与指定文明签订科研协定（双方未开战、对该城邦影响力均大于30且双方个人任务均未满时触发，双方都会收到该任务；持有任务的AI会主动宣友和签订科研协定）。[NEWLINE]（15）建立通往指定城市的国际商路（只由商业城邦发布，且你的至少一座城市能建立通往该城市的国际商路；[NEWLINE]f.城邦相关文明修正：[NEWLINE]（1）威尼斯商人收购城邦后，将永久获得该城邦的盟友级独特能力；[NEWLINE]（2）希腊UA新增外交威望+2，但获得影响力的效果下调；[NEWLINE]（3）罗马新增UA：征服城邦原始首都后永久获得该城邦的盟友级独特能力；[NEWLINE]（4）奥地利UA改动：吞并城邦现在需要额外花费50援建点数，吞并后将永久获得该城邦的盟友级独特能力；[NEWLINE]4.城邦影响力自然衰减：[NEWLINE]城邦影响力超过基准影响力时，按当前影响力的1%/回合自然衰减（最低1点）；未达到盟友门槛时减半为0.5%/回合；敌对城邦和侵略者仍按更高的衰减倍率计算。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_1_HELP">
+			<Text>1.新增第4级间谍等级——王牌间谍：[NEWLINE]间谍等级现为「新进间谍→正式探员→高级特工→王牌间谍」;[NEWLINE]高级特工必须已经完成过以下三件事，才能晋升为王牌间谍：[NEWLINE]（1）成功窃取过一项科技；[NEWLINE]（2）击杀过一名敌方间谍；[NEWLINE]（3）成功策划过一次城邦政变。[NEWLINE]每当有文明诞生王牌间谍时，都会向所有文明发出公告；除晋升外，也可通过城邦任务奖励直接获得王牌间谍；间谍总览界面中，王牌间谍以最高等级的金色图标显示。[NEWLINE]2.王牌间谍的谍战能力：[NEWLINE]a.政变强化：由王牌间谍发动的城邦政变，影响力赤字减半；[NEWLINE]b.政变防御：盟友的王牌间谍在该城邦担任反间谍时，敌方对该城邦的政变必定失败；[NEWLINE]c.从容脱身：王牌间谍执行任务时，被发现的判定-100；[NEWLINE]d.反间谍：己方每有1名王牌间谍担任反间谍，我方对敌方间谍的侦测判定+10。[NEWLINE]3.王牌间谍的跨领域能力：[NEWLINE]a.选票议价：驻在他国首都的王牌间谍外交官，使该国出售世界议会选票的价格降低80%；[NEWLINE]b.整肃吏治：己方每有1名王牌间谍担任反间谍，全国城市腐败-5%；[NEWLINE]c.移民引导：驻在移民来源国的王牌间谍外交官，使该国流向我国的移民速度+100%；[NEWLINE]d.外交威望：驻外的王牌间谍外交官每人提供+1外交威望；[NEWLINE]e.议会话语权：王牌间谍外交官在世界议会中价值3张选票（外交官选票未解锁时不提供）。[NEWLINE]4.间谍点数机制：[NEWLINE]（1）新增间谍点数，类似大军事家点数，由建筑、政策、信条、领袖特性每回合提供；[NEWLINE]（2）累积达到阈值后自动获得一名新间谍，每获得一名间谍阈值都会提高，[NEWLINE]且提高幅度随累计间谍数分段加大，第一个间谍阈值为100，后续每次需求+50；[NEWLINE]（3）间谍总览界面新增间谍点数进度条，建筑提示框中也会显示间谍点数产出。[NEWLINE]5.咨询外交官：[NEWLINE]与AI的交易界面新增【咨询外交官】按钮，可揭示该国对本交易的底线评估，详细程度取决于驻扎在该国首都的外交官等级：[NEWLINE]正式探员显示价值比值，高级特工显示总评分与差额，王牌间谍显示完整的逐项明细。[NEWLINE]6.外交谈判：[NEWLINE]派驻外交官到某国首都后，可在交易界面发起【外交谈判】，有概率触发外交合作，使本回合我方回合金对该国的价值提升20%，触发后进入冷却；[NEWLINE]若通过外交谈判达成的交易被判定为不正当获利，驻该国的外交官将被降级为最低等级的新进间谍。[NEWLINE]7.选举操控按间谍等级缩放：[NEWLINE]（1）赢得城邦选举的影响力奖励为「40 + 间谍等级²×5」（正式探员45、高级特工60、王牌间谍85）；[NEWLINE]（2）落败方的影响力损失为「5 + 自身影响力×2%×获胜间谍等级」；[NEWLINE]（3）永久盟友城邦不再参与选举结算，胜负双方均不受影响。[NEWLINE]8.情报搜集明细：[NEWLINE]间谍总览界面重做，间谍在敌方城市搜集情报时，每回合产出的来源会逐项列出[NEWLINE]（基础产出、该城市建筑、该文明建筑/奇观、该文明政策、我方政策、城邦UA、间谍等级、间谍速度等）。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_2_HELP">
+			<Text>1.专家槽位整合(MPDLL)[NEWLINE]同类建筑可以同时提供专家槽了，现在专家槽不再绑定建筑类；[NEWLINE]2.空战整合[NEWLINE]现在点击游猎按钮看到的是真实的游猎VS拦截的战斗预览，修复了没有远程攻击能力的拦截单位，空战伤害有误的问题，[NEWLINE]修改了游猎拦截的战斗力计算规则：[NEWLINE]（1）游猎与拦截统一按「远程攻击」结算（原版拦截方按域使用防御值，导致海上拦截单位被一击秒杀、而游猎飞机毫发无损）；[NEWLINE]（2）没有远程攻击力的单位，以自身基础近战力量的50%进行拦截；[NEWLINE]（3）游猎与拦截的晋升加成改为与其它修正加法叠加（原先乘在最终力量上，会连带放大域加成、战略资源惩罚等修正）；[NEWLINE]（4）游猎规则从Lua移入DLL，预览给出双向伤害，并列出游猎/拦截力量修正的明细；[NEWLINE]（5）空优战机、舰载战机、攻击机、战略轰炸机新增：与空军单位作战时，射程每多1点+10%远程压制；[NEWLINE]（6）游猎飞机从拦截单位受到的伤害降为正常的50%；游猎方获得4点攻击经验（对空中拦截、地面防空、地面目标三条路径均适用）；[NEWLINE]（7）修复了地面单位的叠打会误伤空袭方航母的问题；[NEWLINE]（8）修正了多项防空与空中作战晋升的说明文本，使其与实际数值一致（如空优战机每回合可拦截两次、空中游猎的+400%游猎力量、反直升机对直升机的加成等）。[NEWLINE]3.国际移民整合[NEWLINE]现在国际移民已内置进入MPDLL实现，同时修改了国际移民的进度UI；[NEWLINE]4.建筑升级整合[NEWLINE]现在建筑升级改为MPDLL实现，且不再逐个城市逐个建筑通知玩家，只会在右侧统一通知有哪些建筑升级了。[NEWLINE]测试：现在八级难度的AI也能自动触发建筑升级效果；[NEWLINE]5.建筑类效果统计整合(MPDLL)[NEWLINE]政策、信条、城邦UA中按建筑类统计的效果，现在会统计该类下所有未过期的建筑（包括独特建筑/替代建筑），不再只统计文明默认建筑。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_3_HELP">
+			<Text>1.悬浮顶部科研将展示科研阈值来源，悬浮文化将展示政策阈值来源，悬浮快乐中增加部分快乐UI；[NEWLINE]2.没有人口位于专家槽位时，也能正确展示城市每回合伟人进度了；[NEWLINE]3.游戏百科主页内置超级大国更新日志；[NEWLINE]4.预览商路时将展示更详细的金钱收益来源；[NEWLINE]5.游戏百科新增「城邦任务图鉴」：按个人任务、全球任务、紧急任务分类，列出全部38个城邦任务的要求与奖励；[NEWLINE]6.尚未获得第一名间谍时，间谍总览会显示提示，不再空白。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_4_HELP">
+			<Text>部分奢侈品的快乐将随时代推进降低，至多降低为1。此改动为后续奢侈品加工引入的前置1；</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_5_HELP">
+			<Text>1.新世界奇观：阿帕达纳宫，提供3间谍点数；[NEWLINE]2.新增信条：[NEWLINE]（1）德尔斐神谕（神系）：每座信仰该宗教的城市为其所属玩家+1间谍点数，神庙+1文化；[NEWLINE]（2）告解圣事（创立者）：本宗教的创立者每回合+2间谍点数，信仰该宗教的城市管理成本-100；[NEWLINE]（3）宗座特使（创立者）：+1外交威望，对城邦的影响力恢复速度+50%、衰减速度-25%。[NEWLINE]3.虔信、荣誉、赞助的政策改动：[NEWLINE]（1）虔信开门新增：与你同主流宗教的城邦的基准影响力提高5；[NEWLINE]（2）虔信关门新增：与信奉自己所创宗教的城邦，每回合影响力+1；[NEWLINE]（3）荣誉开门新增：对军事城邦的基准影响力提高10，城邦赠送的单位额外+10经验；[NEWLINE]（4）荣誉关门新增：城邦赠送的单位获得晋升【境外人力】。[NEWLINE]（5）赞助开门修改：对所有城邦基准影响力+5，+1外交威望[NEWLINE]（6）赞助关门新增：购买永久选票与以城邦名义谴责需要的援建点数-20%，+1外交威望[NEWLINE]（7）教法社会削弱：5%的信仰产出转化为全局快乐；城市每10点非快乐转化的信仰产出+1本地快乐；[NEWLINE]（8）慈善事业削弱：赠送城邦金钱提升的影响力（+100%-&gt;+50%)；[NEWLINE]（9）炮舰外交削弱：对可勒索城邦每回合获得影响力(5-&gt;4)[NEWLINE]（10）商人工会修改：连有商路的城邦每回合影响力(+4-&gt;+2），获得的产出（10%-&gt;15%)[NEWLINE]4.现在玩家创立的宗教对于本国城市宗教压力+33%；[NEWLINE]5.AI不再浪费信仰购买大仙缓解宗教压力，而是使用宗教裁判官；[NEWLINE]6.现在城邦会使用现金购买商路加成建筑和城防建筑了；[NEWLINE]7.新增交易项：互不侵犯协定[NEWLINE]交易界面新增「互不侵犯协定」，签订后10回合内双方不能互相宣战，再次签订需间隔15回合；[NEWLINE]签订条件：双方未交战、互设大使馆、发起方在对方首都驻有担任外交官的间谍、双方无共同防御协定；[NEWLINE]AI已支持该交易项；同一对文明不会重复签订，生效期间宣战会被阻止并提示剩余回合，到期会给出通知。[NEWLINE]8.新增交易项：贸易协定[NEWLINE]交易界面新增「贸易协定」，签订后30回合（标准速度）内，双方互通商路金钱收益+20%[NEWLINE]签订条件：双方未交战、互设大使馆、双方宣友。[NEWLINE]9.AI调整：[NEWLINE]（1）AI在玩家分数达到平均1.6倍时获得的隐藏Boss加成新增：影响力衰减速度-25%、完成城邦任务获得的影响力+25%。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_6_HELP">
+			<Text>1.现在玩家签订的开放边境条例由队伍级修改为玩家级，队友开边自己不再跟着开边；[NEWLINE]2.修复了自选遗迹导致的联机重载bug；[NEWLINE]3.修复了负数信仰产出的情况下，虔信中二改为降低快乐的bug；[NEWLINE]4.修复了城邦的建筑不会对玩家商路产生收益的bug；</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_7_HELP">
+			<Text>1.现在拥有最新版本游戏的玩家可以启用64位版本的SP了[NEWLINE]2.启用/关闭方法：启动游戏前，打开"MODS\(1) CIV5MPDLL\DLL\sp64helper.exe"，点击右侧按钮，直到上方变为“当前状态：已启用”[NEWLINE]3.如何判断：游戏窗口前缀新增[SP64]/任务管理器出现SP64 server.exe与游戏一起运行[NEWLINE]4.注意：修改过游戏本体的盗版无法使用，内存&lt;4G的电脑使用补丁可能加剧卡顿，AMD显卡可能闪屏。[NEWLINE]5.提醒：对于性能不够的电脑，开启补丁过回合速度不一定加快，开关补丁不影响该版本存档读取。[NEWLINE]6.其他问题：开启补丁单位动画、迷雾遮挡可能有延迟，属于新引擎正常现象。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>{3_MinorCivName:textkey}的民众渴望亲眼见证人类文明的宏伟造物，以此作为评断一个民族智慧的标尺。谁能在{2_TurnsDuration}回合内建成最多的[ICON_GOLDEN_AGE]世界奇观，便能获得他们的[ICON_INFLUENCE]友谊与丰厚的赏金。[COLOR_POSITIVE_TEXT]剩余{1_TurnsRemaining}回合。[ENDCOLOR]</Text>
@@ -19767,223 +19930,223 @@
 			<Text>城邦会周期性向已与其接触的文明发布任务。完成任务可获得影响力，部分任务还会提供金币、文化、信仰、科技、人口、单位经验或特殊单位等额外奖励。[NEWLINE][NEWLINE]任务按发布方式分为三类：个人任务只发布给你一人；全球任务对已接触该城邦的所有文明发布，所有参与者共享同一进度与结果；紧急求援在城邦遇险时临时发布，不占用常规任务名额。金币、文化与信仰奖励会随当前时代和游戏速度提高；其他奖励为固定值。竞争任务持续 30 回合，由增长或成果最多的一方独得，允许并列。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE">
-			<Text>建立道路连接</Text>
+			<Text>[ICON_CONNECTED] 建立道路连接</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_ROUTE_HELP">
 			<Text>要求：在该城邦附近（同区域且距离 8 格以内）拥有城市，并用道路将你的[ICON_CAPITAL]首都与该城邦的首都连接起来。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP">
-			<Text>清除蛮族营地</Text>
+			<Text>[ICON_WAR] 清除蛮族营地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CAMP_HELP">
 			<Text>要求：摧毁该城邦附近的一处蛮族营地，任务会标记营地的位置。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE">
-			<Text>连接资源</Text>
+			<Text>[ICON_TRADE] 连接资源</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONNECT_RESOURCE_HELP">
 			<Text>要求：将该城邦指定的一种资源接入你的贸易网络。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER">
-			<Text>建造世界奇观</Text>
+			<Text>[ICON_GOLDEN_AGE] 建造世界奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_WONDER_HELP">
 			<Text>要求：建造该城邦指定的世界奇观（从你尚可建造的奇观中选择）。[NEWLINE]奖励：影响力 +100[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON">
-			<Text>培养伟人</Text>
+			<Text>[ICON_GREAT_PEOPLE] 培养伟人</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GREAT_PERSON_HELP">
 			<Text>要求：培养该城邦指定类型的伟人。[NEWLINE]奖励：影响力 +90[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE">
-			<Text>摧毁城邦</Text>
+			<Text>[ICON_RAZING] 摧毁城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_KILL_CITY_STATE_HELP">
 			<Text>要求：摧毁该城邦指定的另一座城邦。[NEWLINE]备注：此任务在当前模组中已禁用。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER">
-			<Text>寻找文明</Text>
+			<Text>[ICON_CITY_STATE] 寻找文明</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_PLAYER_HELP">
 			<Text>要求：找到并接触该城邦指定的主要文明。[NEWLINE]奖励：影响力 +30[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER">
-			<Text>发现自然奇观</Text>
+			<Text>[ICON_HAPPINESS_1] 发现自然奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_NATURAL_WONDER_HELP">
 			<Text>要求：发现一处自然奇观。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD">
-			<Text>赠送金币</Text>
+			<Text>[ICON_GOLD] 赠送金币</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_GIVE_GOLD_HELP">
 			<Text>要求：在 30 回合内向该城邦赠送金币，累计达到其要求的数额。[NEWLINE]奖励：影响力 +20[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT">
-			<Text>宣誓保护</Text>
+			<Text>[ICON_STRENGTH] 宣誓保护</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_PLEDGE_TO_PROTECT_HELP">
 			<Text>要求：在 30 回合内宣誓保护该城邦。[NEWLINE]奖励：影响力 +20[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE">
-			<Text>文化竞赛</Text>
+			<Text>[ICON_CULTURE] 文化竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CULTURE_HELP">
 			<Text>要求：在 30 回合内取得最多的文化增长。[NEWLINE]只有领先者获得奖励；若多人并列领先，则并列者均可获奖。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH">
-			<Text>信仰竞赛</Text>
+			<Text>[ICON_PEACE] 信仰竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_FAITH_HELP">
 			<Text>要求：在 30 回合内取得最多的信仰增长。只有领先者获奖，允许并列。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS">
-			<Text>科技竞赛</Text>
+			<Text>[ICON_RESEARCH] 科技竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_TECHS_HELP">
 			<Text>要求：在 30 回合内研究最多的科技。只有领先者获奖，允许并列。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST">
-			<Text>投资城邦</Text>
+			<Text>[ICON_INVEST] 投资城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_INVEST_HELP">
 			<Text>要求：在任务期间向该城邦赠送金币进行投资，任务到期时自动结算。[NEWLINE]奖励：任务期间金币赠礼带来的影响力收益暂时提高（无额外结算奖励）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE">
-			<Text>勒索城邦</Text>
+			<Text>[ICON_PIRATE] 勒索城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BULLY_CITY_STATE_HELP">
 			<Text>要求：在 30 回合内成功向该城邦指定的城邦索要贡礼。[NEWLINE]奖励：影响力 +40[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR">
-			<Text>谴责文明</Text>
+			<Text>[ICON_DENOUNCE] 谴责文明</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DENOUNCE_MAJOR_HELP">
 			<Text>要求：在 30 回合内公开谴责该城邦指定的主要文明。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION">
-			<Text>传播宗教</Text>
+			<Text>[ICON_MISSIONARY] 传播宗教</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_RELIGION_HELP">
 			<Text>要求：让你创立的宗教成为该城邦首都的主流宗教。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE">
-			<Text>建立商路</Text>
+			<Text>[ICON_INTERNATIONAL_TRADE] 建立商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_HELP">
 			<Text>要求：建立一条通往该城邦的陆路或海路商路。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH">
-			<Text>研发科技</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_TECH] 研发科技</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_TECH_HELP">
 			<Text>要求：在 30 回合内研发该城邦指定的科技。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER">
-			<Text>建造国家奇观</Text>
+			<Text>[ICON_SP_QUEST_NATIONAL_WONDER] 建造国家奇观</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONSTRUCT_NATIONAL_WONDER_HELP">
 			<Text>要求：在 30 回合内建造该城邦指定的国家奇观（从你尚可建造的国家奇观中选择）。[NEWLINE]奖励：影响力 +100[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING">
-			<Text>普及建筑</Text>
+			<Text>[ICON_SP_QUEST_SPREAD_BUILDING] 普及建筑</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_SPREAD_BUILDING_HELP">
 			<Text>要求：在 30 回合内，于该城邦指定数量的城市中建造指定建筑。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE">
-			<Text>发现城邦</Text>
+			<Text>[ICON_SP_QUEST_FIND_CITY_STATE] 发现城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_FIND_CITY_STATE_HELP">
 			<Text>要求：在工业时代之前找到该城邦指定城邦的领土。[NEWLINE]奖励：影响力 +30[ICON_INFLUENCE]，金币 +30[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE">
-			<Text>切断商路</Text>
+			<Text>[ICON_SP_QUEST_DISCONNECT_ROUTE] 切断商路</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DISCONNECT_TRADE_ROUTE_HELP">
 			<Text>要求：在 30 回合内切断你与该城邦指定城邦之间的商路。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY">
-			<Text>成为盟友</Text>
+			<Text>[ICON_SP_QUEST_BECOME_ALLY] 成为盟友</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_BECOME_ALLY_HELP">
 			<Text>要求：在 30 回合内成为该城邦的盟友。发布时你需拥有至少 2 点富余外交威望，且该城邦当前已有其他盟友。[NEWLINE]奖励：影响力 +80[ICON_INFLUENCE]，金币 +50[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION">
-			<Text>操纵选举</Text>
+			<Text>[ICON_SP_QUEST_RIG_ELECTION] 操纵选举</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RIG_ELECTION_HELP">
 			<Text>要求：在 30 回合内派间谍对该城邦进行一次选举操纵，成功或失败均计入。需处于启蒙时代或更晚。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR">
-			<Text>加入战争</Text>
+			<Text>[ICON_SP_QUEST_DECLARE_WAR] 加入战争</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DECLARE_WAR_HELP">
-			<Text>要求：在 30 回合内向该城邦指定的敌国宣战。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +50[ICON_GOLD]（随时代与游戏速度提高），援建点数 +5。</Text>
+			<Text>要求：在 30 回合内向该城邦指定的敌国宣战。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +50[ICON_GOLD]（随时代与游戏速度提高），[ICON_AID_POINT]援建点数 +5。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL">
-			<Text>攻占原始首都</Text>
+			<Text>[ICON_SP_QUEST_CAPTURE_CAPITAL] 攻占原始首都</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CAPTURE_ORIGINAL_CAPITAL_HELP">
 			<Text>要求：在 60 回合内攻占该城邦指定文明的原始首都。[NEWLINE]王牌间谍奖励全游戏仅发放一次，任何文明率先完成即独占。[NEWLINE]奖励：影响力 +120[ICON_INFLUENCE]，并获得 1 名王牌间谍[ICON_SPY]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE">
-			<Text>国际法保护</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_PROTECT] 国际法保护</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_PROTECT_CITY_STATE_HELP">
 			<Text>要求：在世界议会通过决议，将该城邦置于国际法保护之下。你需为议会成员，且该城邦尚未受保护。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，世界议会额外 2 票。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION">
-			<Text>贸易制裁</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_SANCTION] 贸易制裁</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_SANCTION_HELP">
 			<Text>要求：在世界议会通过针对该城邦指定文明的贸易制裁决议。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO">
-			<Text>废除城邦禁运</Text>
+			<Text>[ICON_SP_QUEST_LEAGUE_REPEAL] 废除城邦禁运</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_LEAGUE_REPEAL_EMBARGO_HELP">
 			<Text>要求：在世界议会通过废除城邦禁运的决议。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，金币 +40[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD">
-			<Text>巨额捐赠</Text>
+			<Text>[ICON_SP_QUEST_DONATE_GOLD] 巨额捐赠</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_DONATE_GOLD_HELP">
-			<Text>要求：在 30 回合内累计向该城邦捐赠 5000[ICON_GOLD]。发布时你需拥有至少 5000[ICON_GOLD]。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高），援建点数 +30。</Text>
+			<Text>要求：在 30 回合内累计向该城邦捐赠 5000[ICON_GOLD]。发布时你需拥有至少 5000[ICON_GOLD]。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高），[ICON_AID_POINT]援建点数 +30。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT">
-			<Text>签订科研协定</Text>
+			<Text>[ICON_SP_QUEST_RESEARCH_AGREEMENT] 签订科研协定</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_RESEARCH_AGREEMENT_HELP">
-			<Text>要求：在 30 回合内与该城邦指定的文明签订科研协定。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高）。</Text>
+			<Text>要求：双方对该城邦影响力均大于30、双方个人任务均未满；在 30 回合内与该城邦指定的文明签订科研协定，双方都会收到该任务。[NEWLINE]奖励：影响力 +60[ICON_INFLUENCE]，文化 +50[ICON_CULTURE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS">
-			<Text>世界奇观竞赛</Text>
+			<Text>[ICON_GOLDEN_AGE] 世界奇观竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_WORLD_WONDERS_HELP">
 			<Text>要求：在 30 回合内建成世界奇观数量最多（按任务期间新建成数计算）。[NEWLINE]只有领先者获得奖励；若多人并列领先，则并列者均可获奖。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，金币 +100[ICON_GOLD]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS">
-			<Text>传教竞赛</Text>
+			<Text>[ICON_MISSIONARY] 传教竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CONVERTS_HELP">
 			<Text>要求：在 30 回合内用传教士或大先知转化最多信徒（按本教信徒净增数计算）。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，信仰 +50[ICON_PEACE]（随时代与游戏速度提高）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE">
-			<Text>伟人竞赛</Text>
+			<Text>[ICON_GREAT_PEOPLE] 伟人竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_GREAT_PEOPLE_HELP">
 			<Text>要求：在 30 回合内诞生的伟人数量最多（生产、购买、免费获得与城邦馈赠均计入）。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，1 项免费科技[ICON_RESEARCH]。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED">
-			<Text>建城竞赛</Text>
+			<Text>[ICON_PROMOTION_SIEGE_3] 建城竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_FOUNDED_HELP">
 			<Text>要求：在 30 回合内建立的新城市数量最多。[NEWLINE]只有航海型城邦在其首个全球任务中可能发布此竞赛，错过则本局不再出现。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，你的每座城市 +1[ICON_FOOD]人口。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED">
-			<Text>攻城竞赛</Text>
+			<Text>[ICON_WAR] 攻城竞赛</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_CONTEST_CITIES_CAPTURED_HELP">
 			<Text>要求：在 30 回合内攻占的他国城市数量最多（城邦城市计入；夺回自己的城市不计）。[NEWLINE]仅军事型城邦会发布此竞赛。[NEWLINE]只有领先者获得奖励；允许并列。[NEWLINE]奖励：影响力 +50[ICON_INFLUENCE]，所有现存军事单位获得 +100 经验。</Text>
@@ -19996,6 +20159,42 @@
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_QUEST_GROUP_EMERGENCY">
 			<Text>紧急求援</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_DIPLO_TRADE_AGREEMENT_TT">
+			<Text>协定双方互通的[ICON_INTERNATIONAL_TRADE]国际商路[ICON_GOLD]金钱收益+20%。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLO_TRADE_AGREEMENT_NO_TECH">
+			<Text>[NEWLINE][NEWLINE]双方均未获得达成这项交易所需的科技（货币）。</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
+			<Text>我们两国之间的贸易还有很大潜力。签下这份贸易协定，双方的国际商路都能获得更多金钱。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
+			<Text>{1}与{2}签订了贸易协定！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_TT_TRADE_AGREEMENT">
+			<Text>贸易协定加成: +{1_Num}%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CITY_STATE_QUEST_TRADE_ROUTE_TO_CITY_FORMAL">
+			<Text>他们听闻{1}物产丰富、特色鲜明，希望你建立一条通往该城市的国际商路，带回一些货物满足市民的好奇心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>{2}的商人听闻{1}物产丰富、特色鲜明，希望你能建立一条通往该城市的国际商路，带回一些货物满足市民的好奇心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>{2}希望与{1}建立商路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_COMPLETE_TRADE_ROUTE_TO_CITY">
+			<Text>你已建立通往{1}的国际商路，{2}的市民十分满意。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_QUEST_COMPLETE_TRADE_ROUTE_TO_CITY">
+			<Text>已与{1}建立商路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY">
+			<Text>[ICON_SP_QUEST_TRADE_ROUTE] 建立通往指定城市的商路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
+			<Text>要求：只能由商业城邦发布；该城邦指定的城市必须能与你的至少一座城市建立国际商路。[NEWLINE]奖励：影响力 +25，金钱 +50（随时代与游戏速度提高）。</Text>
 		</Row>
 	</Language_zh_CN>
 </GameData>

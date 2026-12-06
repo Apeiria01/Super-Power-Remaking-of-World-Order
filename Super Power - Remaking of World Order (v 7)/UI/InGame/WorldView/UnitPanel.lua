@@ -280,12 +280,32 @@ function UpdateUnitActions(unit)
 
 	local buildCityButtonActive = false;
 
+	-- SP64: one batch test instead of a Game.CanHandleAction call per action for every selection change
+	-- (the engine's interface state is read once per batch). Falls back to the per-action call on a DLL
+	-- without Game.CanHandleActions.
+	local actionsCould, actionsNow;
+	if (Game.CanHandleActions ~= nil) then
+		actionsCould = Game.CanHandleActions(nil, true);
+		actionsNow = Game.CanHandleActions(nil, false);
+	end
+	local function CanHandleActionCould(iAction)
+		if (actionsCould ~= nil) then
+			return actionsCould[iAction] == true;
+		end
+		return Game.CanHandleAction(iAction, 0, 1);
+	end
+	local function CanHandleActionNow(iAction)
+		if (actionsNow ~= nil) then
+			return actionsNow[iAction] == true;
+		end
+		return Game.CanHandleAction(iAction);
+	end
 	-- loop over all the game actions
 	for iAction = 0, #GameInfoActions, 1 do
 		local action = GameInfoActions[iAction];
 
 		-- test CanHandleAction w/ visible flag (ie COULD train if ... )
-		if (action.Visible and Game.CanHandleAction(iAction, 0, 1)) then
+		if (action.Visible and CanHandleActionCould(iAction)) then
 			if (action.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION) then
 				hasPromotion = true;
 			end
@@ -311,7 +331,7 @@ function UpdateUnitActions(unit)
 		end
 
 		-- test CanHandleAction w/ visible flag (ie COULD train if ... )
-		if (bShowActionButton and action.Visible and Game.CanHandleAction(iAction, 0, 1))
+		if (bShowActionButton and action.Visible and CanHandleActionCould(iAction))
 		then
 			local instance;
 			local extraXOffset = 0;
@@ -373,7 +393,7 @@ function UpdateUnitActions(unit)
 			end
 
 			-- test w/o visible flag (ie can train right now)
-			if not Game.CanHandleAction(iAction) then
+			if not CanHandleActionNow(iAction) then
 				bDisabled = true;
 				instance.UnitActionButton:SetAlpha(0.4);
 				instance.UnitActionButton:SetDisabled(true);

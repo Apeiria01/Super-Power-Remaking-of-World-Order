@@ -242,56 +242,7 @@
         <Stack ID="AidSpendStack" Anchor="C,T" Offset="0,0" Size="0,0" StackGrowth="Bottom" Padding="0" Hidden="1">
           <Box Anchor="C,C" Offset="0,0" Size="500,14" Color="White.0"/>
           <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-          <!-- REROLL QUESTS -->
-          <Button Size="500,32" Hidden="1" Anchor="C,C" Offset="0,0" ID="RerollQuestButton" ToolTip="TXT_KEY_POP_CSTATE_AID_REROLL_TT">
-            <Label Anchor="C,C" Offset="0,0" ID="RerollQuestLabel" String="TXT_KEY_POP_CSTATE_AID_REROLL"/>
-            <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-            <ShowOnMouseOver>
-              <AlphaAnim ID="RerollQuestAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-                <Grid ID="RerollQuestButtonHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
-              </AlphaAnim>
-            </ShowOnMouseOver>
-          </Button>
-          <!-- BULLY GOLD WITH AID POINTS -->
-          <Button Size="500,32" Hidden="1" Anchor="C,C" Offset="0,0" ID="BullyAidButton" ToolTip="TXT_KEY_POP_CSTATE_AID_BULLY_TT">
-            <Label Anchor="C,C" Offset="0,0" ID="BullyAidLabel" String="TXT_KEY_POP_CSTATE_AID_BULLY"/>
-            <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-            <ShowOnMouseOver>
-              <AlphaAnim ID="BullyAidAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-                <Grid ID="BullyAidButtonHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
-              </AlphaAnim>
-            </ShowOnMouseOver>
-          </Button>
-          <!-- PRESELECT GIFT UNIT -->
-          <Button Size="500,32" Hidden="1" Anchor="C,C" Offset="0,0" ID="GiftUnitAidButton" ToolTip="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT_TT">
-            <Label Anchor="C,C" Offset="0,0" ID="GiftUnitAidLabel" String="TXT_KEY_POP_CSTATE_AID_GIFT_UNIT"/>
-            <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-            <ShowOnMouseOver>
-              <AlphaAnim ID="GiftUnitAidAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-                <Grid ID="GiftUnitAidButtonHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
-              </AlphaAnim>
-            </ShowOnMouseOver>
-          </Button>
-          <!-- PRESELECT NEXT GREAT PERSON -->
-          <Button Size="500,32" Hidden="1" Anchor="C,C" Offset="0,0" ID="NextGPButton" ToolTip="TXT_KEY_POP_CSTATE_AID_NEXT_GP_TT">
-            <Label Anchor="C,C" Offset="0,0" ID="NextGPLabel" String="TXT_KEY_POP_CSTATE_AID_NEXT_GP"/>
-            <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-            <ShowOnMouseOver>
-              <AlphaAnim ID="NextGPAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-                <Grid ID="NextGPButtonHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
-              </AlphaAnim>
-            </ShowOnMouseOver>
-          </Button>
-          <!-- HASTEN NEXT WORLD CONGRESS / UNITED NATIONS SESSION -->
-          <Button Size="500,32" Hidden="1" Anchor="C,C" Offset="0,0" ID="HastenCongressButton" ToolTip="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS_TT">
-            <Label Anchor="C,C" Offset="0,0" ID="HastenCongressLabel" String="TXT_KEY_POP_CSTATE_AID_HASTEN_CONGRESS"/>
-            <Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
-            <ShowOnMouseOver>
-              <AlphaAnim ID="HastenCongressAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-                <Grid ID="HastenCongressButtonHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
-              </AlphaAnim>
-            </ShowOnMouseOver>
-          </Button>
+          <Stack ID="AidSpendRows" Anchor="C,T" Offset="0,0" Size="0,0" StackGrowth="Bottom" Padding="0"/>
           <!-- EXIT AID SPEND BUTTON (Back to Main Menu)-->
           <Button Size="500,32" Hidden="0" Anchor="C,C" Offset="0,0" ID="ExitAidSpendButton">
             <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_BACK_BUTTON"/>
@@ -557,4 +508,15 @@
       </Stack>
     </Grid>
   </Box>
+	<Instance Name="AidSpendInstance">
+		<Button Size="500,32" Hidden="0" Anchor="C,C" Offset="0,0" ID="ActionButton">
+			<Label Anchor="C,C" Offset="0,0" ID="ActionLabel" String=""/>
+			<Image Anchor="C,B" Offset="0,0" Texture="bar500x2.dds" Size="500.1"/>
+			<ShowOnMouseOver>
+				<AlphaAnim ID="ActionAnim" Anchor="C,C" Offset="0,0" Size="500,35" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+					<Grid ID="ActionHL" Size="500,35" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
+				</AlphaAnim>
+			</ShowOnMouseOver>
+		</Button>
+	</Instance>
 </Context>
