@@ -201,5 +201,11 @@
 			<CityStateFriendshipModifier>50</CityStateFriendshipModifier>
 			<Founder>true</Founder>
 		</Row>
+		<Row>
+			<Type>BELIEF_MOTHER_RIVER</Type>
+			<Description>TXT_KEY_BELIEF_MOTHER_RIVER</Description>
+			<ShortDescription>TXT_KEY_BELIEF_MOTHER_RIVER_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
 	</Beliefs>
 </GameData>

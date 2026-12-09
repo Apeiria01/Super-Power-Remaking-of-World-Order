@@ -20002,5 +20002,11 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>要求：只能由商業城邦發佈；該城邦指定的城市必須能與你的至少一座城市建立國際商路。[NEWLINE]獎勵：影響力 +25，金錢 +50（隨時代與遊戲速度提高）。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER_SHORT">
+			<Text>母親河</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER">
+			<Text>沿河城市+1[ICON_PEACE]信仰、+1[ICON_FOOD]食物；沿河地塊+1[ICON_GOLD]金錢</Text>
+		</Row>
 	</Language_zh_Hant_HK>
 </GameData>

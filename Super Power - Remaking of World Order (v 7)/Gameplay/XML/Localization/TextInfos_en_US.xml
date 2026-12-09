@@ -21726,5 +21726,11 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>Requirement: only mercantile City-States issue this quest; the specified city must be reachable by an international trade route from at least one of your cities.[NEWLINE]Reward: +25 [ICON_INFLUENCE] Influence and +50 [ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER_SHORT">
+			<Text>Mother River</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER">
+			<Text>Cities on a river gain +1 [ICON_PEACE] Faith and +1 [ICON_FOOD] Food. River tiles gain +1 [ICON_GOLD] Gold.</Text>
+		</Row>
 	</Language_en_US>
 </GameData>

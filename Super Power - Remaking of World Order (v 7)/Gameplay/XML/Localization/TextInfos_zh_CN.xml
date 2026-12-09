@@ -20196,5 +20196,11 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>要求：只能由商业城邦发布；该城邦指定的城市必须能与你的至少一座城市建立国际商路。[NEWLINE]奖励：影响力 +25，金钱 +50（随时代与游戏速度提高）。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER_SHORT">
+			<Text>母亲河</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER">
+			<Text>沿河城市+1[ICON_PEACE]信仰、+1[ICON_FOOD]食物；沿河地块+1[ICON_GOLD]金钱</Text>
+		</Row>
 	</Language_zh_CN>
 </GameData>
