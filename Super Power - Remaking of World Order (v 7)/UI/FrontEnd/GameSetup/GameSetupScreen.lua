@@ -326,21 +326,23 @@ end
 function SetMapSizeForScript()
 	Controls.MapSizeButton:SetHide(false);
 	Controls.MapSizeButton:SetDisabled(false);
-	if( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
-		PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
-	end
+
 	if PreGame.IsRandomMapScript() or GameInfo.Worlds.WORLDSIZE_GIANT == nil then
+		if( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
+			PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
+		end
 	elseif( Path.GetFileNameWithoutExtension(PreGame.GetMapScript()) == "WORLD_Deluxe" or Path.GetFileNameWithoutExtension(PreGame.GetMapScript()) == "EASIA_Realis" ) then
 		Controls.MapSizeButton:SetDisabled(true);
 		PreGame.SetRandomWorldSize(false);
 		PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_GIANT.ID);
-		PreGame.SetNumMinorCivs(40);
 	elseif( Path.GetFileNameWithoutExtension(PreGame.GetMapScript()) == "EUROPE_Large" ) then
 		Controls.MapSizeButton:SetDisabled(true);
 		PreGame.SetRandomWorldSize(false);
 		PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_LARGE.ID);
-		PreGame.SetNumMinorCivs(12);
+	elseif( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
+		PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
 	end
+
 	if( not PreGame.IsRandomWorldSize() ) then
 		local info = GameInfo.Worlds[ PreGame.GetWorldSize() ];
 		if ( info ~= nil ) then

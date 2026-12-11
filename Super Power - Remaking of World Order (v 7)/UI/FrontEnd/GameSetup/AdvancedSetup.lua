@@ -753,10 +753,11 @@ ScreenOptions = {
 		end
 		
 		Controls.MapSizePullDown:GetButton():SetDisabled(bDisableMapSize);
-		if( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
-			PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
-		end
+		
 		if PreGame.IsRandomMapScript() or GameInfo.Worlds.WORLDSIZE_GIANT == nil then
+			if( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
+				PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
+			end
 		elseif( Path.GetFileNameWithoutExtension(PreGame.GetMapScript()) == "WORLD_Deluxe" or Path.GetFileNameWithoutExtension(PreGame.GetMapScript()) == "EASIA_Realis" ) then
 			Controls.MapSizePullDown:GetButton():SetDisabled(true);
 			PreGame.SetRandomWorldSize(false);
@@ -765,7 +766,10 @@ ScreenOptions = {
 			Controls.MapSizePullDown:GetButton():SetDisabled(true);
 			PreGame.SetRandomWorldSize(false);
 			PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_LARGE.ID);
+		elseif( GameInfo.Worlds.WORLDSIZE_GIANT and PreGame.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_GIANT.ID ) then
+			PreGame.SetWorldSize(GameInfo.Worlds.WORLDSIZE_HUGE.ID);
 		end
+
 		if( not PreGame.IsRandomWorldSize() ) then
 			local info = GameInfo.Worlds[ PreGame.GetWorldSize() ];
 			Controls.MapSizePullDown:GetButton():LocalizeAndSetText(info.Description);
