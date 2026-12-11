@@ -201,7 +201,7 @@ function SPPreGameInitialize()
 			end
 		end
 		for option in GameInfo.GameOptions{Visible = 1} do
-			if option.Type ~= "GAMEOPTION_QUICK_COMBAT" and option.Type ~= "GAMEOPTION_QUICK_MOVEMENT" then
+			if option.Type ~= "GAMEOPTION_QUICK_COMBAT" and option.Type ~= "GAMEOPTION_QUICK_MOVEMENT" and SPData.SPGameOptions[option.Type] ~= nil then
 				PreGame.SetGameOption(option.Type, SPData.SPGameOptions[option.Type]);
 			end
 		end
