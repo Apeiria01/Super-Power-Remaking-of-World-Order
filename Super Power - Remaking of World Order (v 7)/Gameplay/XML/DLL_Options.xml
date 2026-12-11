@@ -423,6 +423,10 @@
 			<Set Value="1"/>
 		</Update>
 		<Update>
+			<Where Name="SP_NEW_AI_CITIZEN_VALUE"/>
+			<Set Value="1"/>
+		</Update>
+		<Update>
 			<Where Name="LUXURY_ERA_DECAY"/>
 			<Set Value="1"/>
 		</Update>
